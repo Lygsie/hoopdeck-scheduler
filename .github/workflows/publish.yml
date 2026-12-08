@@ -2,7 +2,7 @@ name: Publish due posts
 
 on:
   schedule:
-    - cron: "3,18,33,48 * * * *"   # every 15 minutes (GitHub can run a few minutes late)
+    - cron: "4,19,34,49 * * * *"   # every 15 minutes (GitHub can run a few minutes late)
   workflow_dispatch:
     inputs:
       mode:
