@@ -211,6 +211,7 @@
       <h2 id="vJobTitle">Video</h2>
       <div id="vStatus" class="muted"></div>
       <video id="vPreview" controls playsinline class="hidden"></video>
+      <div class="actions" id="vDelWrap"><button class="btn ghost small" id="vDelete" style="color:var(--bad);border-color:var(--bad)">Delete video</button></div>
       <div id="vEdit" class="hidden">
         <label for="vCaption">Caption</label>
         <textarea id="vCaption"></textarea>
@@ -484,8 +485,9 @@ function updateCount() {
   $('capCount').textContent = `${c.length}/2200 · ${tags}/30 hashtags`;
   $('capCount').style.color = c.length > 2200 || tags > 30 ? 'var(--bad)' : '';
 }
+let fromJob = null;   // video-maker job that this post came from
 function resetForm() {
-  editingId = null; draftMedia = []; renderMedia(); $('caption').value = ''; $('ptitle').value = ''; updateCount();
+  fromJob = null; editingId = null; draftMedia = []; renderMedia(); $('caption').value = ''; $('ptitle').value = ''; updateCount();
   $('pIG').checked = $('pTT').checked = true;
   const t = melbParts(Date.now() + 86400000); $('date').value = t.date; $('time').value = '18:00';
   $('formTitle').textContent = 'New post'; $('cancelEdit').classList.add('hidden'); $('formErr').textContent = '';
@@ -516,6 +518,7 @@ async function submit(now) {
       const i = list.findIndex(p => p.id === post.id);
       if (i >= 0) { post.created_at = list[i].created_at; list[i] = post; } else list.push(post);
     }, `${editingId ? 'Edit' : 'Schedule'} post ${post.id}`);
+    if (fromJob) { const jid = fromJob; markJobScheduled(jid, post.id).catch(e => toast('Scheduled, but could not tidy Create video: ' + e.message, 6000)); }
     if (now) { await dispatch('publish'); toast('Posting now. Check History in a few minutes.'); }
     else { toast(`Scheduled for ${fmt(when)}`); selDay = melbParts(new Date(when).getTime()).date; calMonth = selDay.slice(0, 7); }
     resetForm(); show(now ? 'history' : 'queue');
@@ -805,13 +808,41 @@ $('vSchedule').onclick = () => {
   draftMedia = [{ url: vJob.video_url, type: 'video', name: vJob.video_name || 'video.mp4' }];
   renderMedia();
   $('caption').value = $('vCaption').value; $('ptitle').value = (vJob.title || '').slice(0, 60); updateCount();
+  fromJob = vJob.id;
   show('new'); toast('Pick a time and press Schedule');
+};
+async function markJobScheduled(id, postId) {
+  const { data } = await getJson(SCHED_REPO, `data/videos/${id}.json`);
+  if (!data) return;
+  data.scheduled_post_id = postId; data.scheduled_on = new Date().toISOString();
+  await saveJob(data, `Video ${id}: scheduled as ${postId}`);
+  if (vJob && vJob.id === id) { vJob = null; $('vJobCard').classList.add('hidden'); }
+}
+$('vDelete').onclick = async () => {
+  if (!vJob) return;
+  if (!['done', 'failed'].includes(vJob.status)) return toast('Wait until it finishes, then delete');
+  if (!confirm('Delete this video?')) return;
+  const job = vJob;
+  try {
+    const path = `data/videos/${job.id}.json`;
+    const { sha } = await getJson(SCHED_REPO, path);
+    if (sha) await gh(`/repos/${SCHED_REPO}/contents/${path}`, { method: 'DELETE', body: JSON.stringify({ message: `Delete video ${job.id}`, sha, branch: 'main' }) });
+    // remove the MP4 too, unless a post still uses it
+    const used = posts.some(p => (p.media || []).some(m => m.url === job.video_url));
+    const m = (job.video_url || '').match(/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/main\/(.+)$/i);
+    if (m && !used) {
+      const repo = m[1].toLowerCase() === MEDIA_REPO.toLowerCase() ? MEDIA_REPO : SCHED_REPO;
+      try { const f = await gh(`/repos/${repo}/contents/${m[2]}?ref=main`);
+        await gh(`/repos/${repo}/contents/${m[2]}`, { method: 'DELETE', body: JSON.stringify({ message: `Delete ${m[2]}`, sha: f.sha, branch: 'main' }) }); } catch {}
+    }
+    vJob = null; clearInterval(vPoll); $('vJobCard').classList.add('hidden'); toast('Deleted'); loadJobs();
+  } catch (e) { toast(e.message, 6000); }
 };
 async function loadJobs() {
   let files = [];
   try { files = await gh(`/repos/${SCHED_REPO}/contents/data/videos?ref=main&t=${Date.now()}`); } catch (e) { if (e.status !== 404) throw e; }
-  files = (Array.isArray(files) ? files : []).filter(f => f.name.endsWith('.json')).sort((a, b) => b.name.localeCompare(a.name)).slice(0, 12);
-  const jobs = (await Promise.all(files.map(f => getJson(SCHED_REPO, f.path).then(r => r.data).catch(() => null)))).filter(Boolean)
+  files = (Array.isArray(files) ? files : []).filter(f => f.name.endsWith('.json')).sort((a, b) => b.name.localeCompare(a.name)).slice(0, 30);
+  const jobs = (await Promise.all(files.map(f => getJson(SCHED_REPO, f.path).then(r => r.data).catch(() => null)))).filter(j => j && !j.scheduled_post_id)
     .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
   $('vList').innerHTML = jobs.length ? jobs.map(j => `<div class="vjob" data-id="${esc(j.id)}">
       ${j.video_url ? `<video src="${esc(j.video_url)}#t=1" muted preload="metadata" playsinline></video>` : '<div class="ph"></div>'}
