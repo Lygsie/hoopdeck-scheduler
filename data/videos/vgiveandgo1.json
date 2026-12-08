@@ -1,0 +1,98 @@
+{
+  "id": "vgiveandgo1",
+  "idea": "Give and go for juniors (made in chat)",
+  "title": "Give and go",
+  "slug": "give-and-go",
+  "mode": "render",
+  "spec": {
+    "title": "Give and go",
+    "scenes": [
+      {
+        "court": false,
+        "headline": "The best pass in junior basketball is the one you get back.",
+        "sub": ""
+      },
+      {
+        "headline": "The give and go",
+        "sub": "Guard at the top, lane cleared for the cut",
+        "offense": {
+          "1": "top",
+          "2": "left_wing",
+          "3": "right_wing",
+          "4": "right_corner",
+          "5": "right_short_corner"
+        },
+        "defense": "auto",
+        "ball": "1"
+      },
+      {
+        "headline": "Give: pass to the wing",
+        "sub": "Then don't stand and watch",
+        "actions": [
+          {
+            "step": 1,
+            "type": "pass",
+            "from": "1",
+            "to": "2"
+          }
+        ]
+      },
+      {
+        "headline": "Go: cut hard to the rim",
+        "sub": "Fake away first, then explode past your defender",
+        "actions": [
+          {
+            "step": 1,
+            "type": "move",
+            "who": "X1",
+            "to": [
+              26,
+              23
+            ]
+          },
+          {
+            "step": 1,
+            "type": "cut",
+            "who": "1",
+            "to": "left_block",
+            "via": [
+              19,
+              20
+            ]
+          },
+          {
+            "step": 2,
+            "type": "call",
+            "who": "1",
+            "text": "Ball!"
+          }
+        ]
+      },
+      {
+        "headline": "Get it back for the layup",
+        "sub": "Bounce pass leads the cutter to the rim",
+        "actions": [
+          {
+            "step": 1,
+            "type": "pass",
+            "from": "2",
+            "to": "1"
+          },
+          {
+            "step": 2,
+            "type": "shot",
+            "who": "1"
+          }
+        ]
+      },
+      {
+        "court": false,
+        "headline": "Run it 2 on 1 at training, then add defence.",
+        "sub": "Plan plays and practice at hoopdeck.app"
+      }
+    ]
+  },
+  "caption": "The best pass in junior basketball is the one you get back. 🏀\n\nThe give and go:\n1️⃣ Pass to the wing\n2️⃣ Fake away, then cut hard to the rim\n3️⃣ Get it back for the layup\n\nMost juniors pass and stand still. Teach them to pass and GO, and your offence opens up overnight. Start 2 on 1 at training, then add defenders.\n\nPlan your plays and practices with HoopDeck 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "status": "queued",
+  "created_at": "2026-12-08T23:19:00Z"
+}
