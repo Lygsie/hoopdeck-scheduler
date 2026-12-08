@@ -174,6 +174,7 @@
       <div class="sec-title"><span class="dot" style="background:var(--tt)"></span><h2 style="margin:0">TikTok</h2></div>
       <div class="tiles" id="ttTiles"></div>
       <p class="muted" id="statsNote" style="margin:10px 0 0"></p>
+      <button class="btn small ghost" id="statsRefresh" style="margin-top:8px">Refresh now</button>
     </div>
   </section>
 
@@ -623,8 +624,24 @@ const nf = n => (n === undefined || n === null) ? '–' : Number(n).toLocaleStri
 function tiles(el, items) {
   el.innerHTML = items.map(([v, l, d]) => `<div class="tile"><div class="v">${nf(v)}</div><div class="l">${l}</div>${d ? `<div class="d muted">${d}</div>` : ''}</div>`).join('');
 }
+let lastStatsAt = null;
+async function refreshStats() {
+  const b = $('statsRefresh'); if (b.disabled) return;
+  b.disabled = true; const before = lastStatsAt;
+  try {
+    await dispatch('stats'); b.textContent = 'Refreshing… (about 1 min)';
+    for (let i = 0; i < 24; i++) {
+      await new Promise(r => setTimeout(r, 10000));
+      await loadStats();
+      if (lastStatsAt && lastStatsAt !== before) { toast('Analytics updated'); return; }
+    }
+    toast('Still running. Check back in a minute.', 5000);
+  } catch (e) { toast(e.message, 6000); }
+  finally { b.disabled = false; b.textContent = 'Refresh now'; }
+}
 async function loadStats() {
   const { data: s } = await getJson(SCHED_REPO, 'data/stats.json').catch(() => ({ data: null }));
+  lastStatsAt = s && s.updated_at;
   const ig = (s && s.instagram) || {}, tt = (s && s.tiktok) || {};
   tiles($('igTiles'), [[ig.followers, 'Followers', ig.posts != null ? `${nf(ig.posts)} posts total` : ''],
                        [ig.likes_30d, 'Likes', 'last 30 days'], [ig.comments_30d, 'Comments', 'last 30 days']]);
@@ -635,6 +652,8 @@ async function loadStats() {
   $('statsNote').innerHTML = s && s.updated_at ? `Updated ${fmt(s.updated_at)}. Refreshes about every hour.` + (errs.length ? `<br><span class="err">${esc(errs.join(' · '))}</span>` : '')
     : 'Analytics appear after the next scheduler run (within 15 minutes).';
 }
+
+$('statsRefresh').onclick = refreshStats;
 
 // ------------------------------------------------------------------ settings
 async function loadStatus() {
