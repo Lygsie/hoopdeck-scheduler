@@ -43,21 +43,20 @@ This lets the page save posts and upload media for you.
 1. In the Instagram app on the HoopDeck account: profile, ☰ menu, **Settings and activity**.
 2. **Account type and tools**, **Switch to professional account**. Pick **Creator** or **Business**. Either works.
 
-**3b. Create the Meta developer app**
+**3b. Create the Meta developer app** (easiest on a computer)
 
-1. Open https://developers.facebook.com/apps and log in with your Facebook account. If asked, register as a developer (free).
-2. Click **Create app**.
-3. App name: `HoopDeck Scheduler`. Contact email: yours.
-4. Use case: choose **Manage messaging and content on Instagram**. Click through the rest (no business portfolio needed) and **Create app**.
-5. In the app dashboard open the Instagram use case (**Use cases**, **Customize** next to the Instagram one), then **API setup with Instagram login**.
-6. Click **Add all required permissions**. Then under **Permissions**, make sure **instagram_business_content_publish** is added too (click **Add** next to it if it isn't).
-7. Under **Generate access tokens**, click **Add account**, log in to the **HoopDeck** Instagram and approve.
-8. Next to the account, click **Generate token**, approve again, tick the box and **copy the token** (it starts with `IG`).
-9. In the scheduler page: **Settings**, **Instagram**, paste the token, **Save Instagram token**.
+1. Open https://developers.facebook.com/apps and log in with your **personal** Facebook. Register as a developer if asked (free).
+2. Click **Create app**. App name: `HoopDeck Scheduler`. Contact email: yours.
+3. Use case: **Manage messaging and content on Instagram**. Click through and **Create app**.
+4. Open the Instagram use case (**Use cases**, **Customize**), then **API setup with Unified login**. (Meta no longer offers "Instagram login" to new apps.)
+5. If it asks for a **business portfolio**, create one (free). Name it `HoopDeck`. Then add the HoopDeck Instagram to it: business.facebook.com, **Settings**, **Accounts**, **Instagram accounts**, **Add**.
+6. If it asks for a **configuration**, create one from the default template and make sure it includes `instagram_content_publish`.
+7. Under **Generate access tokens**, click **Add account** and give HoopDeck the **Instagram Tester** role.
+8. Accept the invite **on instagram.com in a browser** (the app doesn't show it): log in as HoopDeck, **Settings**, **Website permissions**, **Apps and websites**, **Tester invites**, **Accept**.
+9. Back in the Meta dashboard, refresh, click **Generate token**, log in, choose the HoopDeck portfolio and Instagram account (skip the ad account), and copy the token straight away. Meta only shows it once. It starts with `EAA`.
+10. In the scheduler: **Settings**, **Instagram**, paste it, **Save Instagram token**.
 
-Leave the Meta app in Development mode. That's fine because it only posts to your own account. You don't need app review. The scheduler renews this token every Monday so it doesn't expire.
-
-If Meta says the account must be a tester: in the app go to **App roles**, **Roles**, **Add people**, choose **Instagram Tester**, enter the HoopDeck username. Then in Instagram: **Settings**, **Website permissions**, **Apps and websites**, **Tester invites**, accept. Then do step 8 again.
+Leave the Meta app in Development mode and don't submit for review: it only posts to your own account. This kind of token doesn't expire.
 
 ## Step 4. Connect TikTok (15 min)
 
@@ -108,7 +107,7 @@ If something is red, the error message says why. Send a screenshot to Claude.
 - Posts are saved in `data/posts.json` in this repo.
 - Media you upload goes to the public **hoopdeck-media** repo (`videos/` and `images/`), because Instagram needs a public link to fetch it. You can also pick anything already in hoopdeck-media.
 - `.github/workflows/publish.yml` runs every 15 minutes and posts anything due. GitHub sometimes runs it 5 to 15 minutes late.
-- `.github/workflows/weekly.yml` renews the Instagram token every Monday and re-tests both connections.
+- `.github/workflows/weekly.yml` re-tests both connections every Monday (and renews older Instagram tokens).
 
 ## Limits worth knowing
 

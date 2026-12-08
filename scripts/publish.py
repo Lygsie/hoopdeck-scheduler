@@ -23,7 +23,12 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-IG_BASE = "https://graph.instagram.com/v25.0"
+# Two kinds of Instagram token:
+#  - "Unified login" system-user tokens (start with EAA, never expire) -> graph.facebook.com
+#    This is the only option Meta offers to new apps since late 2026.
+#  - older "Instagram login" tokens (start with IG, 60 days) -> graph.instagram.com
+FB_BASE = "https://graph.facebook.com/v26.0"
+IGL_BASE = "https://graph.instagram.com/v25.0"
 TT_BASE = "https://open.tiktokapis.com/v2"
 POSTS_FILE = "data/posts.json"
 STATUS_FILE = "data/status.json"
@@ -170,20 +175,47 @@ def ig_token():
     return t
 
 
+def ig_is_legacy():
+    return ig_token().startswith("IG")
+
+
+def ig_base():
+    return IGL_BASE if ig_is_legacy() else FB_BASE
+
+
+_ig_account = None
+
+
 def ig_me():
-    return http("GET", f"{IG_BASE}/me?" + urllib.parse.urlencode(
-        {"fields": "user_id,username", "access_token": ig_token()}))
+    """Return {"user_id", "username"} of the HoopDeck Instagram account."""
+    global _ig_account
+    if _ig_account:
+        return _ig_account
+    if ig_is_legacy():
+        r = http("GET", f"{IGL_BASE}/me?" + urllib.parse.urlencode(
+            {"fields": "user_id,username", "access_token": ig_token()}))
+        _ig_account = {"user_id": r["user_id"], "username": r.get("username")}
+        return _ig_account
+    r = http("GET", f"{FB_BASE}/me/assigned_instagram_accounts?" + urllib.parse.urlencode(
+        {"fields": "id,username", "access_token": ig_token()}))
+    accounts = r.get("data") or []
+    if not accounts:
+        raise ApiError("the token has no Instagram account attached; generate it again and pick HoopDeck")
+    want = (os.environ.get("IG_USERNAME") or "").lstrip("@").lower()
+    acct = next((a for a in accounts if want and (a.get("username") or "").lower() == want), accounts[0])
+    _ig_account = {"user_id": acct["id"], "username": acct.get("username")}
+    return _ig_account
 
 
 def ig_create(ig_id, params):
     params = dict(params, access_token=ig_token())
-    return http("POST", f"{IG_BASE}/{ig_id}/media", data=params)["id"]
+    return http("POST", f"{ig_base()}/{ig_id}/media", data=params)["id"]
 
 
 def ig_wait(container_id, max_wait=600):
     deadline = time.time() + max_wait
     while True:
-        r = http("GET", f"{IG_BASE}/{container_id}?" + urllib.parse.urlencode(
+        r = http("GET", f"{ig_base()}/{container_id}?" + urllib.parse.urlencode(
             {"fields": "status_code,status", "access_token": ig_token()}))
         code = r.get("status_code")
         if code in ("FINISHED", "PUBLISHED"):
@@ -228,11 +260,11 @@ def ig_publish_post(post):
                                         "children": ",".join(children)})
         ig_wait(creation_id)
 
-    media_id = http("POST", f"{IG_BASE}/{ig_id}/media_publish",
+    media_id = http("POST", f"{ig_base()}/{ig_id}/media_publish",
                     data={"creation_id": creation_id, "access_token": ig_token()})["id"]
     permalink = None
     try:
-        permalink = http("GET", f"{IG_BASE}/{media_id}?" + urllib.parse.urlencode(
+        permalink = http("GET", f"{ig_base()}/{media_id}?" + urllib.parse.urlencode(
             {"fields": "permalink", "access_token": ig_token()})).get("permalink")
     except ApiError:
         pass
@@ -240,6 +272,9 @@ def ig_publish_post(post):
 
 
 def ig_refresh():
+    if not ig_is_legacy():
+        log("Instagram token is a Unified login token, it doesn't expire")
+        return None
     r = http("GET", "https://graph.instagram.com/refresh_access_token?" + urllib.parse.urlencode(
         {"grant_type": "ig_refresh_token", "access_token": ig_token()}))
     new = r.get("access_token")
@@ -456,7 +491,8 @@ def refresh():
     extra = {}
     try:
         days = ig_refresh()
-        extra = {"ig_renewed_at": iso(), "ig_valid_days": days}
+        if days:
+            extra = {"ig_renewed_at": iso(), "ig_valid_days": days}
     except Exception as e:
         extra = {"ig_renew_error": str(e)[:300]}
         log(f"Instagram renew failed: {e}")
