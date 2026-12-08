@@ -119,8 +119,11 @@
     ]
   },
   "caption": "Test video from the new video maker.",
-  "status": "rendering",
+  "status": "done",
   "created_at": "2026-12-08T23:30:00Z",
   "error": null,
-  "updated_at": "2026-12-08T23:03:51+00:00"
+  "updated_at": "2026-12-08T23:04:14+00:00",
+  "video_url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261208-2304-three-defensive-calls.mp4",
+  "video_name": "20261208-2304-three-defensive-calls.mp4",
+  "seconds": 24.9
 }
