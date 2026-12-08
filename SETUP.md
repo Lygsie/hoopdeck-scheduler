@@ -58,31 +58,31 @@ This lets the page save posts and upload media for you.
 
 Leave the Meta app in Development mode and don't submit for review: it only posts to your own account. This kind of token doesn't expire.
 
-## Step 4. Connect TikTok (15 min)
+## Step 4. Connect TikTok through Zernio (5 min)
 
-1. Open https://developers.tiktok.com and log in (your normal TikTok login is fine).
-2. Click your profile icon, **Manage apps**, **Connect an app**. Choose yourself (individual) as the owner.
-3. Fill in:
-   - App icon: the HoopDeck logo (1024x1024)
-   - App name: `HoopDeck Scheduler`
-   - Category: whatever fits (e.g. Business or Productivity)
-   - Description: `Private tool for HoopDeck to send its own videos to TikTok drafts.`
-   - Terms of Service URL: `https://lygsie.github.io/hoopdeck-scheduler/terms.html`
-   - Privacy Policy URL: `https://lygsie.github.io/hoopdeck-scheduler/privacy.html`
-   - Platforms: **Web**, website URL `https://hoopdeck.app`
-4. **Add products**: add **Login Kit** and **Content Posting API**.
-   - In Login Kit, add the **Redirect URI**: `https://lygsie.github.io/hoopdeck-scheduler/` (exactly this, with the slash at the end. It's also shown in the scheduler's Settings tab.)
-   - In Content Posting API, leave **Direct Post** off.
-5. **Scopes**: make sure `user.info.basic` and `video.upload` are ticked.
-6. At the top of the app page, flip the toggle from **Production** to **Sandbox**, click **Create Sandbox**, name it `main`, and choose to clone the production setup.
-7. In the sandbox: **Sandbox settings**, **Target users**, **Add account**, and log in with the **HoopDeck** TikTok account. (It can take up to an hour to show.)
-8. Still in the sandbox, find **Credentials** and copy the **Client key** and **Client secret**. Use the sandbox ones, not the production ones.
-9. In the scheduler page: **Settings**, **TikTok**, paste both, **Save TikTok keys**.
-10. Click **Connect TikTok**, log in as HoopDeck and approve. You'll come back to the scheduler page. Wait a minute, then click **Test connections**.
+TikTok only lets audited apps post publicly, and it won't audit a one-person tool. Zernio is an audited TikTok partner (free for 2 accounts), so the scheduler posts TikToks through it, publicly, with the caption.
 
-You don't need to submit the TikTok app for review. Sandbox is enough for sending drafts to your own account.
+1. Sign up at https://zernio.com (free, no card). Choose **For me or my company**.
+2. Connect the **HoopDeck TikTok** account only (Instagram goes direct through Meta).
+3. Copy your Zernio **API key**.
+4. In the scheduler: **Settings**, **TikTok public posting (Zernio)**, paste the key, leave the account ID empty, **Save Zernio key**.
+5. After a minute TikTok shows green: "public posts via Zernio".
 
-## Step 5. Phone alert for TikTok drafts (optional, 3 min)
+(The old TikTok developer app / drafts route is still in the code as a fallback, but isn't needed.)
+
+## Step 4b. Turn on the 15-minute timer (10 min)
+
+GitHub's built-in schedule never started for this repo, so a free outside timer triggers the publisher every 15 minutes.
+
+1. Make a GitHub token at https://github.com/settings/personal-access-tokens/new: name `cron`, only **hoopdeck-scheduler**, **Actions: Read and write**, nothing else.
+2. At https://cron-job.org, create a cronjob:
+   - URL: `https://api.github.com/repos/Lygsie/hoopdeck-scheduler/actions/workflows/publish.yml/dispatches`
+   - Every 15 minutes
+   - Method **POST**, body `{"ref":"main","inputs":{"mode":"publish"}}`
+   - Headers: `Content-Type: application/json`, `Authorization: Bearer <token>`, `Accept: application/vnd.github+json`
+3. **Test run** should return **204**. Then **Create**.
+
+## Step 5. Phone alert for TikTok drafts (optional, only for the drafts fallback)
 
 TikTok doesn't accept a caption with drafts, so the scheduler can ping your phone with the caption to copy.
 
@@ -106,12 +106,12 @@ If something is red, the error message says why. Send a screenshot to Claude.
 
 - Posts are saved in `data/posts.json` in this repo.
 - Media you upload goes to the public **hoopdeck-media** repo (`videos/` and `images/`), because Instagram needs a public link to fetch it. You can also pick anything already in hoopdeck-media.
-- `.github/workflows/publish.yml` runs every 15 minutes and posts anything due. GitHub sometimes runs it 5 to 15 minutes late.
+- `.github/workflows/publish.yml` posts anything due. cron-job.org starts it every 15 minutes (GitHub's own schedule line is kept as a backup).
 - `.github/workflows/weekly.yml` re-tests both connections every Monday (and renews older Instagram tokens).
 
 ## Limits worth knowing
 
-- **TikTok:** at most 5 drafts waiting in your inbox per 24 hours. Open them in TikTok to clear them. Videos only (no photo posts).
+- **TikTok (via Zernio):** one video, or several photos, per post. Public posts only.
 - **Instagram:** 100 posts per 24 hours. Photos must be JPEG (the page converts them for you). Feed photos must be between 4:5 portrait and 1.91:1 landscape. Carousels: up to 10 items.
 - A post more than 12 hours late (for example if GitHub was down) is marked **missed** instead of going out at a weird time. Use **Retry failed** to send it anyway.
 - If a public repo has no activity for 60 days, GitHub pauses scheduled runs. The weekly check commits a small status update so this doesn't happen.
