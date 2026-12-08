@@ -4,6 +4,7 @@ A personal Buffer replacement for HoopDeck. Schedule Instagram posts (Reels, pho
 
 - Page: https://lygsie.github.io/hoopdeck-scheduler/
 - First-time setup: [SETUP.md](SETUP.md)
+- Status: GitHub Pages must be on (Settings > Pages > main /docs)
 
 | Part | File |
 |---|---|
