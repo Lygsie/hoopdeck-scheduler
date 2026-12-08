@@ -119,6 +119,8 @@
     ]
   },
   "caption": "Test video from the new video maker.",
-  "status": "queued",
-  "created_at": "2026-12-08T23:30:00Z"
+  "status": "rendering",
+  "created_at": "2026-12-08T23:30:00Z",
+  "error": null,
+  "updated_at": "2026-12-08T23:03:51+00:00"
 }
