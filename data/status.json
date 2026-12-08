@@ -1,13 +1,14 @@
 {
-  "checked_at": "2026-12-08T03:49:26+00:00",
+  "checked_at": "2026-12-08T06:08:29+00:00",
   "redirect_uri": "https://lygsie.github.io/hoopdeck-scheduler/",
   "instagram": {
     "ok": true,
     "username": "hoopdeck.app"
   },
   "tiktok": {
-    "ok": false,
-    "error": "TikTok isn't connected yet (press Connect TikTok on the page)"
+    "ok": true,
+    "name": "hoopdeck.app",
+    "via": "zernio"
   },
   "gh_pat": true
 }
