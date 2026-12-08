@@ -1,0 +1,499 @@
+#!/usr/bin/env python3
+"""HoopDeck scheduler: publishes due posts to Instagram and sends TikTok drafts.
+
+Run by GitHub Actions. Standard library only, so nothing to install.
+
+Modes:
+  publish          publish every post in data/posts.json that is due (default)
+  check            test the Instagram and TikTok connections, write data/status.json
+  refresh          renew the Instagram token (run weekly), then check
+  tiktok-connect   swap the TikTok login code for a long-lived token, then check
+
+Secrets (set from the web page, stored as GitHub Actions secrets):
+  IG_ACCESS_TOKEN, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
+  TIKTOK_AUTH_CODE (only during connect), NTFY_TOPIC (optional), GH_PAT
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+IG_BASE = "https://graph.instagram.com/v25.0"
+TT_BASE = "https://open.tiktokapis.com/v2"
+POSTS_FILE = "data/posts.json"
+STATUS_FILE = "data/status.json"
+REPO = os.environ.get("GITHUB_REPOSITORY", "")
+MAX_LATE = timedelta(hours=12)  # posts later than this are marked "missed", not posted
+STUCK_AFTER = timedelta(minutes=30)  # a post left "posting" this long is retried
+
+
+def now_utc():
+    return datetime.now(timezone.utc)
+
+
+def iso(dt=None):
+    return (dt or now_utc()).replace(microsecond=0).isoformat()
+
+
+def log(msg):
+    # The repo is public, so logs never include captions or tokens.
+    print(f"[{iso()}] {msg}", flush=True)
+
+
+def mask(value):
+    if value:
+        print(f"::add-mask::{value}", flush=True)
+
+
+# ---------------------------------------------------------------- HTTP helpers
+
+class ApiError(Exception):
+    pass
+
+
+def http(method, url, data=None, json_body=None, headers=None, raw=None, timeout=120):
+    headers = dict(headers or {})
+    body = None
+    if json_body is not None:
+        body = json.dumps(json_body).encode()
+        headers.setdefault("Content-Type", "application/json; charset=UTF-8")
+    elif data is not None:
+        body = urllib.parse.urlencode(data).encode()
+        headers.setdefault("Content-Type", "application/x-www-form-urlencoded")
+    elif raw is not None:
+        body = raw
+    req = urllib.request.Request(url, data=body, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            text = resp.read().decode() or "{}"
+    except urllib.error.HTTPError as e:
+        text = e.read().decode(errors="replace")
+        raise ApiError(describe_error(text, e.code)) from None
+    try:
+        return json.loads(text)
+    except ValueError:
+        return {"_raw": text}
+
+
+def describe_error(text, code):
+    try:
+        j = json.loads(text)
+    except ValueError:
+        return f"HTTP {code}: {text[:300]}"
+    err = j.get("error")
+    if isinstance(err, dict):
+        msg = err.get("error_user_msg") or err.get("message") or ""
+        return f"HTTP {code}: {msg} ({err.get('code', '')})".strip()
+    if j.get("error_description"):
+        return f"HTTP {code}: {j['error_description']}"
+    return f"HTTP {code}: {text[:300]}"
+
+
+def download(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "hoopdeck-scheduler"})
+    with urllib.request.urlopen(req, timeout=300) as resp:
+        return resp.read()
+
+
+# ---------------------------------------------------------------- git + secrets
+
+def git(*args, check=True):
+    return subprocess.run(["git", *args], check=check, capture_output=True, text=True)
+
+
+def sync():
+    git("fetch", "--depth=1", "origin", "main")
+    git("reset", "--hard", "origin/main")
+
+
+def load(path, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return default
+
+
+def write(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(obj, f, indent=2, ensure_ascii=False)
+        f.write("\n")
+
+
+def commit_change(path, mutate, message):
+    """Re-read the newest file from GitHub, apply mutate(obj), commit and push.
+
+    Retries if the web page saved a change at the same moment.
+    """
+    for attempt in range(5):
+        sync()
+        default = {"posts": []} if path == POSTS_FILE else {}
+        obj = load(path, default)
+        mutate(obj)
+        write(path, obj)
+        git("add", path)
+        if git("diff", "--cached", "--quiet", check=False).returncode == 0:
+            return
+        git("commit", "-m", message)
+        if git("push", "origin", "HEAD:main", check=False).returncode == 0:
+            return
+        log(f"push rejected, retrying ({attempt + 1})")
+        time.sleep(3)
+    raise RuntimeError("could not push changes after 5 tries")
+
+
+def save_secret(name, value):
+    """Store a renewed token as a GitHub secret. Needs GH_PAT with Secrets write."""
+    pat = os.environ.get("GH_PAT")
+    if not pat:
+        raise RuntimeError("GH_PAT secret is missing, so renewed tokens can't be saved")
+    env = dict(os.environ, GH_TOKEN=pat)
+    r = subprocess.run(["gh", "secret", "set", name, "--repo", REPO],
+                       input=value, text=True, env=env, capture_output=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"saving secret {name} failed: {r.stderr.strip()[:200]}")
+    log(f"saved renewed secret {name}")
+
+
+# ---------------------------------------------------------------- Instagram
+
+def ig_token():
+    t = os.environ.get("IG_ACCESS_TOKEN")
+    if not t:
+        raise RuntimeError("Instagram isn't connected (IG_ACCESS_TOKEN secret missing)")
+    return t
+
+
+def ig_me():
+    return http("GET", f"{IG_BASE}/me?" + urllib.parse.urlencode(
+        {"fields": "user_id,username", "access_token": ig_token()}))
+
+
+def ig_create(ig_id, params):
+    params = dict(params, access_token=ig_token())
+    return http("POST", f"{IG_BASE}/{ig_id}/media", data=params)["id"]
+
+
+def ig_wait(container_id, max_wait=600):
+    deadline = time.time() + max_wait
+    while True:
+        r = http("GET", f"{IG_BASE}/{container_id}?" + urllib.parse.urlencode(
+            {"fields": "status_code,status", "access_token": ig_token()}))
+        code = r.get("status_code")
+        if code in ("FINISHED", "PUBLISHED"):
+            return
+        if code in ("ERROR", "EXPIRED"):
+            raise ApiError(f"Instagram couldn't process the media: {r.get('status', code)}")
+        if time.time() > deadline:
+            raise ApiError("Instagram took more than 10 minutes to process the media")
+        time.sleep(10)
+
+
+def ig_publish_post(post):
+    media = post.get("media") or []
+    if not media:
+        raise RuntimeError("post has no media")
+    if len(media) > 10:
+        raise RuntimeError("Instagram carousels allow at most 10 items")
+    me = ig_me()
+    ig_id = me["user_id"]
+    caption = post.get("caption", "")
+
+    if len(media) == 1:
+        m = media[0]
+        if m["type"] == "video":
+            params = {"media_type": "REELS", "video_url": m["url"], "caption": caption,
+                      "share_to_feed": "true"}
+        else:
+            params = {"image_url": m["url"], "caption": caption}
+        creation_id = ig_create(ig_id, params)
+        ig_wait(creation_id)
+    else:
+        children = []
+        for m in media:
+            if m["type"] == "video":
+                p = {"media_type": "VIDEO", "video_url": m["url"], "is_carousel_item": "true"}
+            else:
+                p = {"image_url": m["url"], "is_carousel_item": "true"}
+            children.append(ig_create(ig_id, p))
+        for c in children:
+            ig_wait(c)
+        creation_id = ig_create(ig_id, {"media_type": "CAROUSEL", "caption": caption,
+                                        "children": ",".join(children)})
+        ig_wait(creation_id)
+
+    media_id = http("POST", f"{IG_BASE}/{ig_id}/media_publish",
+                    data={"creation_id": creation_id, "access_token": ig_token()})["id"]
+    permalink = None
+    try:
+        permalink = http("GET", f"{IG_BASE}/{media_id}?" + urllib.parse.urlencode(
+            {"fields": "permalink", "access_token": ig_token()})).get("permalink")
+    except ApiError:
+        pass
+    return {"status": "done", "id": media_id, "permalink": permalink}
+
+
+def ig_refresh():
+    r = http("GET", "https://graph.instagram.com/refresh_access_token?" + urllib.parse.urlencode(
+        {"grant_type": "ig_refresh_token", "access_token": ig_token()}))
+    new = r.get("access_token")
+    if not new:
+        raise ApiError("Instagram didn't return a renewed token")
+    mask(new)
+    save_secret("IG_ACCESS_TOKEN", new)
+    os.environ["IG_ACCESS_TOKEN"] = new
+    days = int(r.get("expires_in", 0)) // 86400
+    log(f"Instagram token renewed, valid {days} days")
+    return days
+
+
+# ---------------------------------------------------------------- TikTok
+
+_tt_access = None
+
+
+def tt_redirect_uri():
+    owner, _, name = REPO.partition("/")
+    return f"https://{owner.lower()}.github.io/{name}/"
+
+
+def tt_client():
+    key, secret = os.environ.get("TIKTOK_CLIENT_KEY"), os.environ.get("TIKTOK_CLIENT_SECRET")
+    if not key or not secret:
+        raise RuntimeError("TikTok app keys missing (TIKTOK_CLIENT_KEY / TIKTOK_CLIENT_SECRET)")
+    return key, secret
+
+
+def tt_token_request(params):
+    key, secret = tt_client()
+    r = http("POST", f"{TT_BASE}/oauth/token/",
+             data=dict(params, client_key=key, client_secret=secret))
+    if "access_token" not in r:
+        raise ApiError(f"TikTok login failed: {r.get('error_description') or r.get('error') or r}")
+    mask(r["access_token"])
+    mask(r.get("refresh_token"))
+    return r
+
+
+def tt_access_token():
+    global _tt_access
+    if _tt_access:
+        return _tt_access
+    refresh = os.environ.get("TIKTOK_REFRESH_TOKEN")
+    if not refresh:
+        raise RuntimeError("TikTok isn't connected yet (press Connect TikTok on the page)")
+    r = tt_token_request({"grant_type": "refresh_token", "refresh_token": refresh})
+    if r.get("refresh_token") and r["refresh_token"] != refresh:
+        save_secret("TIKTOK_REFRESH_TOKEN", r["refresh_token"])
+        os.environ["TIKTOK_REFRESH_TOKEN"] = r["refresh_token"]
+    _tt_access = r["access_token"]
+    return _tt_access
+
+
+def tt_api(path, body):
+    r = http("POST", f"{TT_BASE}{path}", json_body=body,
+             headers={"Authorization": f"Bearer {tt_access_token()}"})
+    err = r.get("error") or {}
+    if err.get("code") not in (None, "ok"):
+        raise ApiError(f"TikTok: {err.get('message') or err.get('code')}")
+    return r.get("data") or {}
+
+
+def tt_send_draft(post):
+    media = post.get("media") or []
+    if len(media) != 1 or media[0]["type"] != "video":
+        raise RuntimeError("TikTok drafts need exactly one video (photos aren't supported here)")
+    url = media[0]["url"]
+    ctype = {"mov": "video/quicktime", "webm": "video/webm"}.get(
+        url.rsplit(".", 1)[-1].lower(), "video/mp4")
+    video = download(url)
+    size = len(video)
+    chunk = 10 * 1024 * 1024
+    if size <= chunk:
+        chunk_size, count = size, 1
+    else:
+        chunk_size, count = chunk, size // chunk
+    data = tt_api("/post/publish/inbox/video/init/", {"source_info": {
+        "source": "FILE_UPLOAD", "video_size": size, "chunk_size": chunk_size,
+        "total_chunk_count": count}})
+    publish_id, upload_url = data["publish_id"], data["upload_url"]
+    for i in range(count):
+        start = i * chunk_size
+        end = size - 1 if i == count - 1 else start + chunk_size - 1
+        part = video[start:end + 1]
+        http("PUT", upload_url, raw=part, timeout=300, headers={
+            "Content-Type": ctype, "Content-Length": str(len(part)),
+            "Content-Range": f"bytes {start}-{end}/{size}"})
+    deadline = time.time() + 300
+    status = "PROCESSING_UPLOAD"
+    while time.time() < deadline:
+        s = tt_api("/post/publish/status/fetch/", {"publish_id": publish_id})
+        status = s.get("status", status)
+        if status in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+            break
+        if status == "FAILED":
+            raise ApiError(f"TikTok rejected the video: {s.get('fail_reason', 'unknown reason')}")
+        time.sleep(10)
+    notify_tiktok(post)
+    return {"status": "sent", "publish_id": publish_id, "tiktok_status": status}
+
+
+def notify_tiktok(post):
+    topic = os.environ.get("NTFY_TOPIC")
+    if not topic:
+        return
+    try:
+        http("POST", f"https://ntfy.sh/{topic}", raw=(post.get("caption") or "").encode(),
+             headers={"Title": "TikTok draft ready - caption below", "Tags": "basketball"})
+    except Exception as e:  # a failed phone alert must not fail the post
+        log(f"phone notification failed: {e}")
+
+
+# ---------------------------------------------------------------- modes
+
+PLATFORMS = {"instagram": ig_publish_post, "tiktok": tt_send_draft}
+
+
+def is_due(p, now):
+    status = p.get("status")
+    at = datetime.fromisoformat(p["scheduled_at"])
+    if status == "scheduled":
+        return at <= now
+    if status == "posting":
+        started = datetime.fromisoformat(p.get("posting_started", p["scheduled_at"]))
+        return now - started > STUCK_AFTER
+    return False
+
+
+def set_post(post_id, **fields):
+    def mutate(obj):
+        for p in obj.get("posts", []):
+            if p["id"] == post_id:
+                p.update(fields)
+    return mutate
+
+
+def set_result(post_id, platform, result):
+    def mutate(obj):
+        for p in obj.get("posts", []):
+            if p["id"] == post_id:
+                p.setdefault("results", {})[platform] = result
+    return mutate
+
+
+def publish():
+    sync()
+    now = now_utc()
+    due = [p for p in load(POSTS_FILE, {"posts": []}).get("posts", []) if is_due(p, now)]
+    log(f"{len(due)} post(s) due")
+    failures = 0
+    for p in due:
+        pid = p["id"]
+        late = now - datetime.fromisoformat(p["scheduled_at"])
+        if p["status"] == "scheduled" and late > MAX_LATE:
+            commit_change(POSTS_FILE, set_post(pid, status="missed", finished_at=iso()),
+                          f"Missed post {pid} (over 12h late)")
+            log(f"{pid}: marked missed, {late} late")
+            continue
+        commit_change(POSTS_FILE, set_post(pid, status="posting", posting_started=iso()),
+                      f"Posting {pid}")
+        results = dict(p.get("results") or {})
+        for platform in p.get("platforms", []):
+            if results.get(platform, {}).get("status") in ("done", "sent"):
+                continue
+            log(f"{pid}: {platform} ...")
+            try:
+                res = PLATFORMS[platform](p)
+                log(f"{pid}: {platform} {res['status']}")
+            except Exception as e:
+                res = {"status": "failed", "error": str(e)[:500]}
+                log(f"{pid}: {platform} failed: {str(e)[:200]}")
+                failures += 1
+            res["at"] = iso()
+            results[platform] = res
+            commit_change(POSTS_FILE, set_result(pid, platform, res), f"{platform} result for {pid}")
+        ok = [r.get("status") in ("done", "sent") for r in results.values()]
+        final = "done" if all(ok) else ("failed" if not any(ok) else "partial")
+        commit_change(POSTS_FILE, set_post(pid, status=final, finished_at=iso()),
+                      f"Finished {pid}: {final}")
+    return failures
+
+
+def check(extra=None):
+    status = {"checked_at": iso(), "redirect_uri": tt_redirect_uri()}
+    status.update(extra or {})
+    try:
+        me = ig_me()
+        status["instagram"] = {"ok": True, "username": me.get("username")}
+    except Exception as e:
+        status["instagram"] = {"ok": False, "error": str(e)[:300]}
+    try:
+        r = http("GET", f"{TT_BASE}/user/info/?fields=display_name",
+                 headers={"Authorization": f"Bearer {tt_access_token()}"})
+        name = ((r.get("data") or {}).get("user") or {}).get("display_name")
+        status["tiktok"] = {"ok": True, "name": name}
+    except Exception as e:
+        status["tiktok"] = {"ok": False, "error": str(e)[:300]}
+    status["gh_pat"] = bool(os.environ.get("GH_PAT"))
+
+    def mutate(obj):
+        prev = dict(obj)
+        obj.clear()
+        if prev.get("ig_renewed_at"):
+            obj["ig_renewed_at"] = prev["ig_renewed_at"]
+        obj.update(status)
+    commit_change(STATUS_FILE, mutate, "Connection check")
+    log(f"check: instagram ok={status['instagram']['ok']} tiktok ok={status['tiktok']['ok']}")
+
+
+def refresh():
+    extra = {}
+    try:
+        days = ig_refresh()
+        extra = {"ig_renewed_at": iso(), "ig_valid_days": days}
+    except Exception as e:
+        extra = {"ig_renew_error": str(e)[:300]}
+        log(f"Instagram renew failed: {e}")
+    check(extra)
+
+
+def tiktok_connect():
+    code = os.environ.get("TIKTOK_AUTH_CODE")
+    if not code:
+        raise RuntimeError("no TikTok login code found; press Connect TikTok on the page again")
+    mask(code)
+    r = tt_token_request({"grant_type": "authorization_code",
+                          "code": urllib.parse.unquote(code),
+                          "redirect_uri": tt_redirect_uri()})
+    save_secret("TIKTOK_REFRESH_TOKEN", r["refresh_token"])
+    os.environ["TIKTOK_REFRESH_TOKEN"] = r["refresh_token"]
+    global _tt_access
+    _tt_access = r["access_token"]
+    log(f"TikTok connected, scopes: {r.get('scope')}")
+    check({"tiktok_connected_at": iso()})
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "publish"
+    git("config", "user.name", "hoopdeck-scheduler")
+    git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+    if mode == "publish":
+        sys.exit(1 if publish() else 0)
+    elif mode == "check":
+        check()
+    elif mode == "refresh":
+        refresh()
+    elif mode == "tiktok-connect":
+        tiktok_connect()
+    else:
+        sys.exit(f"unknown mode {mode}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HoopDeck Scheduler</title>
+<style>
+  :root { --bg:#0f1620; --card:#18222f; --line:#2a3646; --text:#e9eef5; --muted:#93a1b3;
+          --accent:#f26b1d; --ok:#2fbf71; --bad:#e5484d; --warn:#f5a524; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+         background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; } header h1 span { color:var(--accent); }
+  nav { display:flex; gap:4px; margin-left:auto; flex-wrap:wrap; }
+  nav button { background:none; border:0; color:var(--muted); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px; }
+  nav button.on { background:var(--card); color:var(--text); }
+  main { max-width:820px; margin:0 auto; padding:18px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
+  h2 { font-size:16px; margin:0 0 12px; } h3 { font-size:14px; margin:14px 0 6px; color:var(--muted); font-weight:600; }
+  label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  input[type=text], input[type=password], input[type=date], input[type=time], textarea, select {
+    width:100%; background:#0d131b; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:9px 10px; font:inherit; }
+  textarea { min-height:130px; resize:vertical; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; } .row > * { flex:1; min-width:140px; }
+  button.btn { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; }
+  button.btn.ghost { background:transparent; border:1px solid var(--line); color:var(--text); font-weight:500; }
+  button.btn.small { padding:5px 10px; font-size:13px; }
+  button.btn:disabled { opacity:.5; cursor:default; }
+  .muted { color:var(--muted); font-size:13px; }
+  .chk { display:inline-flex; align-items:center; gap:6px; margin-right:16px; color:var(--text); font-size:15px; }
+  .media { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .thumb { position:relative; width:96px; height:120px; border-radius:8px; overflow:hidden; background:#0d131b; border:1px solid var(--line); }
+  .thumb img, .thumb video { width:100%; height:100%; object-fit:cover; }
+  .thumb .x { position:absolute; top:3px; right:3px; background:#000a; color:#fff; border:0; border-radius:50%; width:22px; height:22px; cursor:pointer; }
+  .thumb .n { position:absolute; bottom:3px; left:3px; background:#000a; font-size:11px; padding:1px 5px; border-radius:4px; }
+  .post { border-top:1px solid var(--line); padding:12px 0; display:flex; gap:12px; }
+  .post:first-of-type { border-top:0; }
+  .post .body { flex:1; min-width:0; }
+  .post .cap { white-space:pre-wrap; max-height:4.5em; overflow:hidden; margin:4px 0; }
+  .pill { display:inline-block; font-size:12px; padding:1px 8px; border-radius:20px; border:1px solid var(--line); margin-right:4px; }
+  .pill.ok { border-color:var(--ok); color:var(--ok); } .pill.bad { border-color:var(--bad); color:var(--bad); }
+  .pill.warn { border-color:var(--warn); color:var(--warn); }
+  .actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+  .err { color:var(--bad); font-size:13px; white-space:pre-wrap; }
+  #toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#000; border:1px solid var(--line);
+           padding:10px 16px; border-radius:10px; display:none; max-width:90vw; z-index:9; }
+  .picker { max-height:260px; overflow:auto; border:1px solid var(--line); border-radius:8px; margin-top:8px; }
+  .picker div { padding:7px 10px; cursor:pointer; border-top:1px solid var(--line); font-size:14px; }
+  .picker div:hover { background:#0d131b; }
+  code { background:#0d131b; padding:2px 6px; border-radius:5px; word-break:break-all; }
+  a { color:var(--accent); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1><span>HoopDeck</span> Scheduler</h1>
+  <nav id="nav">
+    <button data-tab="new" class="on">New post</button>
+    <button data-tab="queue">Queue</button>
+    <button data-tab="history">History</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Sign in -->
+  <section id="signin" class="card hidden">
+    <h2>Sign in with your GitHub token</h2>
+    <p class="muted">Paste the fine-grained GitHub token from the setup guide. It is stored only in this browser.</p>
+    <input type="password" id="patInput" placeholder="github_pat_...">
+    <p><button class="btn" id="patSave">Sign in</button></p>
+  </section>
+
+  <!-- New post -->
+  <section id="tab-new" class="tab">
+    <div class="card">
+      <h2 id="formTitle">New post</h2>
+      <label>Media (one video, one photo, or up to 10 for an Instagram carousel)</label>
+      <div class="row">
+        <button class="btn ghost" id="uploadBtn">Upload from device</button>
+        <button class="btn ghost" id="pickBtn">Pick from hoopdeck-media</button>
+      </div>
+      <input type="file" id="fileInput" accept="video/mp4,video/quicktime,image/*" multiple class="hidden">
+      <div id="picker" class="picker hidden"></div>
+      <div id="mediaList" class="media"></div>
+
+      <label for="caption">Caption <span id="capCount" class="muted"></span></label>
+      <textarea id="caption" placeholder="Write the caption. Hashtags go here too."></textarea>
+
+      <label>Post to</label>
+      <span class="chk"><input type="checkbox" id="pIG" checked> Instagram</span>
+      <span class="chk"><input type="checkbox" id="pTT" checked> TikTok (sent to your drafts)</span>
+
+      <div class="row">
+        <div><label for="date">Date</label><input type="date" id="date"></div>
+        <div><label for="time">Time (Melbourne)</label><input type="time" id="time" step="300"></div>
+      </div>
+      <p id="formErr" class="err"></p>
+      <div class="actions">
+        <button class="btn" id="scheduleBtn">Schedule</button>
+        <button class="btn ghost" id="nowBtn">Post now</button>
+        <button class="btn ghost hidden" id="cancelEdit">Cancel edit</button>
+      </div>
+      <p class="muted">Posts go out within about 15 minutes of the time you pick. TikTok gets the video in your inbox: open TikTok, add the caption and tap Post.</p>
+    </div>
+  </section>
+
+  <!-- Queue -->
+  <section id="tab-queue" class="tab hidden">
+    <div class="card"><h2>Scheduled</h2><div id="queueList"></div></div>
+  </section>
+
+  <!-- History -->
+  <section id="tab-history" class="tab hidden">
+    <div class="card"><h2>Posted</h2><div id="historyList"></div></div>
+  </section>
+
+  <!-- Settings -->
+  <section id="tab-settings" class="tab hidden">
+    <div class="card">
+      <h2>Connections</h2>
+      <div id="statusBox" class="muted">Loading...</div>
+      <div class="actions">
+        <button class="btn ghost small" id="checkBtn">Test connections</button>
+        <button class="btn ghost small" id="runBtn">Run publisher now</button>
+      </div>
+      <h3>Recent runs</h3>
+      <div id="runs" class="muted"></div>
+    </div>
+
+    <div class="card">
+      <h2>Instagram</h2>
+      <label>Access token (from Meta's "Generate token" button)</label>
+      <input type="password" id="igToken" placeholder="IGAA...">
+      <p><button class="btn small" id="igSave">Save Instagram token</button></p>
+    </div>
+
+    <div class="card">
+      <h2>TikTok</h2>
+      <p class="muted">Redirect URI to paste into the TikTok developer app:<br><code id="redirectUri"></code></p>
+      <label>Client key</label><input type="text" id="ttKey">
+      <label>Client secret</label><input type="password" id="ttSecret">
+      <div class="actions">
+        <button class="btn small" id="ttSave">Save TikTok keys</button>
+        <button class="btn ghost small" id="ttConnect">Connect TikTok</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Phone alert for TikTok drafts (optional)</h2>
+      <p class="muted">Install the free <b>ntfy</b> app and subscribe to the topic below. You'll get a notification with the caption whenever a TikTok draft lands, so you can copy it.</p>
+      <div class="row"><input type="text" id="ntfyTopic"><button class="btn ghost small" id="ntfyGen" style="flex:0">New topic</button></div>
+      <p><button class="btn small" id="ntfySave">Save topic</button></p>
+    </div>
+
+    <div class="card">
+      <h2>GitHub token</h2>
+      <p class="muted">The scheduler needs a copy of your GitHub token to save renewed Instagram and TikTok logins.</p>
+      <div class="actions">
+        <button class="btn small" id="patToSecret">Save my token for the scheduler</button>
+        <button class="btn ghost small" id="signOut">Sign out of this browser</button>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script src="vendor/libsodium.js"></script>
+<script src="vendor/libsodium-wrappers.js"></script>
+<script>
+// ------------------------------------------------------------------ config
+const host = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'Lygsie';
+const pathRepo = location.pathname.split('/').filter(Boolean)[0];
+const OWNER = host;
+const SCHED_REPO = `${OWNER}/${location.hostname.endsWith('.github.io') && pathRepo ? pathRepo : 'hoopdeck-scheduler'}`;
+const MEDIA_REPO = `${OWNER}/hoopdeck-media`;
+const TZ = 'Australia/Melbourne';
+const REDIRECT_URI = location.origin + location.pathname.replace(/index\.html$/, '');
+
+const $ = id => document.getElementById(id);
+let PAT = localStorage.getItem('hd_pat') || '';
+let posts = [];
+let draftMedia = [];   // {url, type, name, preview}
+let editingId = null;
+
+function toast(msg, ms = 3500) {
+  const t = $('toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', ms);
+}
+
+// ------------------------------------------------------------------ GitHub API
+async function gh(path, opts = {}) {
+  const res = await fetch('https://api.github.com' + path, {
+    ...opts, cache: 'no-store',
+    headers: { 'Authorization': 'Bearer ' + PAT, 'Accept': 'application/vnd.github+json',
+               'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
+  });
+  if (res.status === 204) return {};
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) { const e = new Error(body.message || ('GitHub error ' + res.status)); e.status = res.status; throw e; }
+  return body;
+}
+const b64encUtf8 = s => btoa(unescape(encodeURIComponent(s)));
+const b64decUtf8 = s => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+
+async function getJson(repo, path) {
+  try {
+    const f = await gh(`/repos/${repo}/contents/${path}?ref=main&t=${Date.now()}`);
+    return { sha: f.sha, data: JSON.parse(b64decUtf8(f.content)) };
+  } catch (e) { if (e.status === 404) return { sha: null, data: null }; throw e; }
+}
+async function putFile(repo, path, b64, message, sha) {
+  return gh(`/repos/${repo}/contents/${path}`, { method: 'PUT',
+    body: JSON.stringify({ message, content: b64, branch: 'main', ...(sha ? { sha } : {}) }) });
+}
+// Read-modify-write posts.json, retrying if the scheduler changed it meanwhile.
+async function updatePosts(mutate, message) {
+  for (let i = 0; i < 5; i++) {
+    const { sha, data } = await getJson(SCHED_REPO, 'data/posts.json');
+    const obj = data || { posts: [] };
+    mutate(obj.posts);
+    try {
+      await putFile(SCHED_REPO, 'data/posts.json', b64encUtf8(JSON.stringify(obj, null, 2) + '\n'), message, sha);
+      posts = obj.posts; render(); return;
+    } catch (e) { if (e.status !== 409 && e.status !== 422) throw e; await new Promise(r => setTimeout(r, 1500)); }
+  }
+  throw new Error('Could not save, please try again');
+}
+async function dispatch(mode) {
+  await gh(`/repos/${SCHED_REPO}/actions/workflows/publish.yml/dispatches`, { method: 'POST',
+    body: JSON.stringify({ ref: 'main', inputs: { mode } }) });
+}
+async function setSecret(name, value) {
+  await sodium.ready;
+  const key = await gh(`/repos/${SCHED_REPO}/actions/secrets/public-key`);
+  const sealed = sodium.crypto_box_seal(sodium.from_string(value),
+    sodium.from_base64(key.key, sodium.base64_variants.ORIGINAL));
+  await gh(`/repos/${SCHED_REPO}/actions/secrets/${name}`, { method: 'PUT',
+    body: JSON.stringify({ encrypted_value: sodium.to_base64(sealed, sodium.base64_variants.ORIGINAL), key_id: key.key_id }) });
+}
+
+// ------------------------------------------------------------------ time (always Melbourne)
+function tzOffsetMin(utcMs) {
+  const s = new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'longOffset' })
+    .formatToParts(new Date(utcMs)).find(p => p.type === 'timeZoneName').value; // "GMT+11:00"
+  const m = s.match(/GMT([+-])(\d{2}):?(\d{2})?/); if (!m) return 0;
+  return (m[1] === '-' ? -1 : 1) * (parseInt(m[2]) * 60 + parseInt(m[3] || '0'));
+}
+function melbToIso(date, time) {
+  const [y, mo, d] = date.split('-').map(Number), [h, mi] = time.split(':').map(Number);
+  const guess = Date.UTC(y, mo - 1, d, h, mi);
+  let off = tzOffsetMin(guess - tzOffsetMin(guess) * 60000);
+  const sign = off < 0 ? '-' : '+', a = Math.abs(off);
+  return `${date}T${time}:00${sign}${String(Math.floor(a / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
+}
+function melbParts(ms) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit',
+    day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
+}
+const fmt = iso => new Date(iso).toLocaleString('en-AU', { timeZone: TZ, weekday: 'short', day: 'numeric',
+  month: 'short', hour: 'numeric', minute: '2-digit' });
+
+// ------------------------------------------------------------------ media
+const rawUrl = path => `https://raw.githubusercontent.com/${MEDIA_REPO}/main/${path}`;
+const slug = s => s.toLowerCase().replace(/\.[^.]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'post';
+const stamp = () => { const p = melbParts(Date.now()); return p.date.replace(/-/g, '') + '-' + p.time.replace(':', ''); };
+
+function fileToB64(blob) {
+  return new Promise((res, rej) => { const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+}
+// Instagram only accepts JPEG, so photos are converted in the browser.
+async function toJpeg(file) {
+  if (file.type === 'image/jpeg') return file;
+  const img = await createImageBitmap(file);
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', 0.92));
+}
+async function uploadFiles(files) {
+  for (const file of files) {
+    const isVideo = file.type.startsWith('video/');
+    if (file.size > 90 * 1024 * 1024) { toast(`${file.name} is over 90 MB, too big to upload here`); continue; }
+    toast(`Uploading ${file.name}...`, 60000);
+    try {
+      const blob = isVideo ? file : await toJpeg(file);
+      const ext = isVideo ? (file.name.toLowerCase().endsWith('.mov') ? 'mov' : 'mp4') : 'jpg';
+      const path = `${isVideo ? 'videos' : 'images'}/${stamp()}-${slug(file.name)}.${ext}`;
+      await putFile(MEDIA_REPO, path, await fileToB64(blob), `Add ${path.split('/')[1]} (scheduler)`);
+      draftMedia.push({ url: rawUrl(path), type: isVideo ? 'video' : 'image', name: path.split('/')[1],
+                        preview: URL.createObjectURL(blob) });
+      renderMedia(); toast(`Uploaded ${file.name}`);
+    } catch (e) { toast(`Upload failed: ${e.message}`, 6000); }
+  }
+}
+async function openPicker() {
+  const box = $('picker');
+  if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
+  box.innerHTML = '<div class="muted">Loading...</div>'; box.classList.remove('hidden');
+  const lists = await Promise.all(['videos', 'images'].map(d =>
+    gh(`/repos/${MEDIA_REPO}/contents/${d}?ref=main`).catch(() => [])));
+  const files = lists.flat().filter(f => /\.(mp4|mov|jpe?g)$/i.test(f.name)).sort((a, b) => b.name.localeCompare(a.name));
+  box.innerHTML = '';
+  if (!files.length) box.innerHTML = '<div class="muted">No videos or JPEGs found</div>';
+  for (const f of files) {
+    const d = document.createElement('div'); d.textContent = f.path;
+    d.onclick = () => { draftMedia.push({ url: rawUrl(f.path), type: /\.(mp4|mov)$/i.test(f.name) ? 'video' : 'image',
+                         name: f.name }); renderMedia(); box.classList.add('hidden'); };
+    box.appendChild(d);
+  }
+}
+function mediaEl(m) {
+  if (m.type === 'video') { const v = document.createElement('video'); v.src = m.preview || m.url; v.muted = true; v.preload = 'metadata'; return v; }
+  const i = document.createElement('img'); i.src = m.preview || m.url; i.loading = 'lazy'; return i;
+}
+function renderMedia() {
+  const box = $('mediaList'); box.innerHTML = '';
+  draftMedia.forEach((m, idx) => {
+    const t = document.createElement('div'); t.className = 'thumb'; t.title = m.name;
+    t.appendChild(mediaEl(m));
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = m.type === 'video' ? 'video' : 'photo'; t.appendChild(n);
+    const x = document.createElement('button'); x.className = 'x'; x.textContent = '×';
+    x.onclick = () => { draftMedia.splice(idx, 1); renderMedia(); }; t.appendChild(x);
+    box.appendChild(t);
+  });
+}
+
+// ------------------------------------------------------------------ form
+function updateCount() {
+  const c = $('caption').value, tags = (c.match(/#[\w]+/g) || []).length;
+  $('capCount').textContent = `${c.length}/2200 · ${tags}/30 hashtags`;
+  $('capCount').style.color = c.length > 2200 || tags > 30 ? 'var(--bad)' : '';
+}
+function resetForm() {
+  editingId = null; draftMedia = []; renderMedia(); $('caption').value = ''; updateCount();
+  $('pIG').checked = $('pTT').checked = true;
+  const t = melbParts(Date.now() + 86400000); $('date').value = t.date; $('time').value = '18:00';
+  $('formTitle').textContent = 'New post'; $('cancelEdit').classList.add('hidden'); $('formErr').textContent = '';
+}
+function validate(platforms) {
+  if (!draftMedia.length) return 'Add a video or photo first.';
+  if (!platforms.length) return 'Tick Instagram, TikTok or both.';
+  if ($('caption').value.length > 2200) return 'Caption is over 2,200 characters.';
+  if ((($('caption').value.match(/#[\w]+/g)) || []).length > 30) return 'Instagram allows at most 30 hashtags.';
+  if (platforms.includes('instagram') && draftMedia.length > 10) return 'Instagram carousels allow at most 10 items.';
+  if (platforms.includes('tiktok') && (draftMedia.length !== 1 || draftMedia[0].type !== 'video'))
+    return 'TikTok needs exactly one video. Untick TikTok for photos or carousels.';
+  return '';
+}
+async function submit(now) {
+  const platforms = [$('pIG').checked && 'instagram', $('pTT').checked && 'tiktok'].filter(Boolean);
+  const err = validate(platforms); $('formErr').textContent = err; if (err) return;
+  const when = now ? new Date().toISOString().replace(/\.\d+Z$/, 'Z') : melbToIso($('date').value, $('time').value);
+  if (!now && new Date(when) < new Date(Date.now() - 60000)) { $('formErr').textContent = 'That time has already passed. Use Post now instead.'; return; }
+  const post = { id: editingId || `p${Date.now().toString(36)}`, scheduled_at: when, platforms,
+    caption: $('caption').value, media: draftMedia.map(({ url, type, name }) => ({ url, type, name })),
+    status: 'scheduled', created_at: new Date().toISOString(), results: {} };
+  $('scheduleBtn').disabled = $('nowBtn').disabled = true;
+  try {
+    await updatePosts(list => {
+      const i = list.findIndex(p => p.id === post.id);
+      if (i >= 0) { post.created_at = list[i].created_at; list[i] = post; } else list.push(post);
+    }, `${editingId ? 'Edit' : 'Schedule'} post ${post.id}`);
+    if (now) { await dispatch('publish'); toast('Posting now. Check History in a few minutes.'); }
+    else toast(`Scheduled for ${fmt(when)}`);
+    resetForm(); show(now ? 'history' : 'queue');
+  } catch (e) { $('formErr').textContent = e.message; }
+  $('scheduleBtn').disabled = $('nowBtn').disabled = false;
+}
+function edit(p) {
+  editingId = p.id; draftMedia = p.media.map(m => ({ ...m })); renderMedia();
+  $('caption').value = p.caption; updateCount();
+  $('pIG').checked = p.platforms.includes('instagram'); $('pTT').checked = p.platforms.includes('tiktok');
+  const t = melbParts(new Date(p.scheduled_at).getTime()); $('date').value = t.date; $('time').value = t.time;
+  $('formTitle').textContent = 'Edit post'; $('cancelEdit').classList.remove('hidden'); show('new');
+}
+
+// ------------------------------------------------------------------ lists
+function pill(text, cls = '') { return `<span class="pill ${cls}">${text}</span>`; }
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function postRow(p, history) {
+  const row = document.createElement('div'); row.className = 'post';
+  const th = document.createElement('div'); th.className = 'thumb'; if (p.media[0]) th.appendChild(mediaEl(p.media[0]));
+  if (p.media.length > 1) { const n = document.createElement('span'); n.className = 'n'; n.textContent = `+${p.media.length - 1}`; th.appendChild(n); }
+  const body = document.createElement('div'); body.className = 'body';
+  let html = `<div><b>${fmt(p.scheduled_at)}</b> `;
+  if (!history) html += p.platforms.map(x => pill(x === 'instagram' ? 'Instagram' : 'TikTok')).join('') + (p.status === 'posting' ? pill('posting now', 'warn') : '');
+  else html += pill(p.status, p.status === 'done' ? 'ok' : p.status === 'partial' ? 'warn' : 'bad');
+  html += `</div><div class="cap">${esc(p.caption) || '<span class="muted">(no caption)</span>'}</div>`;
+  if (history) {
+    for (const pl of p.platforms) {
+      const r = (p.results || {})[pl] || {};
+      const name = pl === 'instagram' ? 'Instagram' : 'TikTok';
+      if (r.status === 'done') html += `<div>${pill(name, 'ok')} posted ${r.permalink ? `· <a href="${esc(r.permalink)}" target="_blank">view</a>` : ''}</div>`;
+      else if (r.status === 'sent') html += `<div>${pill(name, 'ok')} in your TikTok inbox. Open TikTok, paste the caption, tap Post.</div>`;
+      else if (r.status === 'failed') html += `<div>${pill(name, 'bad')} <span class="err">${esc(r.error)}</span></div>`;
+      else html += `<div>${pill(name)} not attempted</div>`;
+    }
+  }
+  body.innerHTML = html;
+  const act = document.createElement('div'); act.className = 'actions';
+  const btn = (label, fn, ghost = true) => { const b = document.createElement('button'); b.className = 'btn small' + (ghost ? ' ghost' : '');
+    b.textContent = label; b.onclick = fn; act.appendChild(b); };
+  if (!history && p.status === 'scheduled') {
+    btn('Edit', () => edit(p));
+    btn('Post now', async () => { await updatePosts(l => { const x = l.find(q => q.id === p.id); if (x) x.scheduled_at = new Date().toISOString(); }, `Post ${p.id} now`);
+      await dispatch('publish'); toast('Posting now'); });
+    btn('Delete', async () => { if (!confirm('Delete this scheduled post?')) return;
+      await updatePosts(l => { const i = l.findIndex(q => q.id === p.id); if (i >= 0) l.splice(i, 1); }, `Delete post ${p.id}`); toast('Deleted'); });
+  }
+  if (history) {
+    if (p.platforms.includes('tiktok')) btn('Copy caption', async () => { await navigator.clipboard.writeText(p.caption); toast('Caption copied'); }, false);
+    if (p.status !== 'done') btn('Retry failed', async () => {
+      await updatePosts(l => { const x = l.find(q => q.id === p.id); if (x) { x.status = 'scheduled'; x.scheduled_at = new Date().toISOString(); } }, `Retry ${p.id}`);
+      await dispatch('publish'); toast('Retrying now'); });
+    btn('Reuse', () => { edit({ ...p, id: undefined, scheduled_at: new Date(Date.now() + 86400000).toISOString() }); editingId = null; $('formTitle').textContent = 'New post (copy)'; });
+    btn('Remove', async () => { if (!confirm('Remove from history? (Does not delete the real post.)')) return;
+      await updatePosts(l => { const i = l.findIndex(q => q.id === p.id); if (i >= 0) l.splice(i, 1); }, `Remove ${p.id} from history`); });
+  }
+  body.appendChild(act); row.append(th, body); return row;
+}
+function render() {
+  const q = posts.filter(p => ['scheduled', 'posting'].includes(p.status)).sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
+  const h = posts.filter(p => !['scheduled', 'posting'].includes(p.status)).sort((a, b) => b.scheduled_at.localeCompare(a.scheduled_at));
+  const ql = $('queueList'), hl = $('historyList'); ql.innerHTML = hl.innerHTML = '';
+  q.length ? q.forEach(p => ql.appendChild(postRow(p, false))) : ql.innerHTML = '<p class="muted">Nothing scheduled.</p>';
+  h.length ? h.forEach(p => hl.appendChild(postRow(p, true))) : hl.innerHTML = '<p class="muted">Nothing posted yet.</p>';
+  document.querySelector('[data-tab=queue]').textContent = `Queue${q.length ? ` (${q.length})` : ''}`;
+}
+async function loadPosts() {
+  try { const { data } = await getJson(SCHED_REPO, 'data/posts.json'); posts = (data && data.posts) || []; render(); }
+  catch (e) { if (e.status === 401) { signOut(); toast('GitHub token rejected. Sign in again.'); } else toast('Could not load posts: ' + e.message); }
+}
+
+// ------------------------------------------------------------------ settings
+async function loadStatus() {
+  const { data: s } = await getJson(SCHED_REPO, 'data/status.json').catch(() => ({ data: null }));
+  const box = $('statusBox');
+  if (!s || !s.checked_at) box.innerHTML = 'Not tested yet. Save your keys below, then press Test connections.';
+  else {
+    const line = (name, r, okText) => r ? `<div>${pill(name, r.ok ? 'ok' : 'bad')} ${r.ok ? esc(okText) : `<span class="err">${esc(r.error)}</span>`}</div>` : '';
+    box.innerHTML = `<div class="muted">Last checked ${fmt(s.checked_at)}</div>` +
+      line('Instagram', s.instagram, `connected as @${s.instagram?.username}`) +
+      line('TikTok', s.tiktok, `connected as ${s.tiktok?.name || 'your account'}`) +
+      `<div>${pill('Token renewal', s.gh_pat ? 'ok' : 'bad')} ${s.gh_pat ? 'scheduler can save renewed logins' : '<span class="err">press "Save my token for the scheduler" below</span>'}</div>` +
+      (s.ig_renew_error ? `<div class="err">Instagram renewal: ${esc(s.ig_renew_error)}</div>` : '');
+  }
+  try {
+    const r = await gh(`/repos/${SCHED_REPO}/actions/runs?per_page=6`);
+    $('runs').innerHTML = r.workflow_runs.map(w => `<div><a href="${w.html_url}" target="_blank">${fmt(w.created_at)}</a> · ${esc(w.name)} · ${w.status === 'completed' ? (w.conclusion === 'success' ? '<span style="color:var(--ok)">ok</span>' : `<span style="color:var(--bad)">${w.conclusion}</span>`) : w.status}</div>`).join('') || 'No runs yet.';
+  } catch (e) { $('runs').textContent = 'Could not load runs: ' + e.message; }
+}
+async function saveSecretUI(name, value, label) {
+  if (!value) return toast('Paste a value first');
+  try { await setSecret(name, value.trim()); toast(`${label} saved`); }
+  catch (e) { toast(`Could not save ${label}: ${e.message}`, 6000); }
+}
+function randomTopic() { const a = new Uint8Array(9); crypto.getRandomValues(a); return 'hoopdeck-' + Array.from(a, b => b.toString(36).padStart(2, '0')).join('').slice(0, 14); }
+
+async function handleTikTokReturn() {
+  const q = new URLSearchParams(location.search);
+  if (!q.get('code') && !q.get('error')) return;
+  history.replaceState(null, '', location.pathname);
+  show('settings');
+  if (q.get('error')) return toast('TikTok login cancelled: ' + (q.get('error_description') || q.get('error')), 7000);
+  if (q.get('state') !== localStorage.getItem('hd_tt_state')) return toast('TikTok login check failed. Press Connect TikTok again.', 7000);
+  try {
+    await setSecret('TIKTOK_AUTH_CODE', q.get('code'));
+    await dispatch('tiktok-connect');
+    toast('TikTok login received. Finishing the connection, check back in a minute.', 8000);
+    setTimeout(loadStatus, 60000);
+  } catch (e) { toast('Could not finish TikTok connection: ' + e.message, 8000); }
+}
+
+// ------------------------------------------------------------------ wiring
+function show(tab) {
+  document.querySelectorAll('.tab').forEach(s => s.classList.toggle('hidden', s.id !== 'tab-' + tab));
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  if (tab === 'settings') loadStatus();
+}
+function signOut() { localStorage.removeItem('hd_pat'); PAT = ''; boot(); }
+
+$('nav').onclick = e => { if (e.target.dataset.tab) show(e.target.dataset.tab); };
+$('patSave').onclick = () => { PAT = $('patInput').value.trim(); if (!PAT) return; localStorage.setItem('hd_pat', PAT); boot(); };
+$('uploadBtn').onclick = () => $('fileInput').click();
+$('fileInput').onchange = e => { uploadFiles([...e.target.files]); e.target.value = ''; };
+$('pickBtn').onclick = openPicker;
+$('caption').oninput = updateCount;
+$('scheduleBtn').onclick = () => submit(false);
+$('nowBtn').onclick = () => submit(true);
+$('cancelEdit').onclick = resetForm;
+$('checkBtn').onclick = async () => { await dispatch('check'); toast('Testing connections, results in about a minute'); setTimeout(loadStatus, 60000); };
+$('runBtn').onclick = async () => { await dispatch('publish'); toast('Publisher started'); setTimeout(loadStatus, 5000); };
+$('igSave').onclick = () => saveSecretUI('IG_ACCESS_TOKEN', $('igToken').value, 'Instagram token').then(() => $('igToken').value = '');
+$('ttSave').onclick = async () => {
+  const k = $('ttKey').value.trim(); if (!k || !$('ttSecret').value) return toast('Fill in both TikTok keys');
+  localStorage.setItem('hd_tt_key', k);
+  await saveSecretUI('TIKTOK_CLIENT_KEY', k, 'TikTok client key');
+  await saveSecretUI('TIKTOK_CLIENT_SECRET', $('ttSecret').value, 'TikTok client secret'); $('ttSecret').value = '';
+};
+$('ttConnect').onclick = () => {
+  const key = localStorage.getItem('hd_tt_key') || $('ttKey').value.trim();
+  if (!key) return toast('Save your TikTok keys first');
+  const state = randomTopic(); localStorage.setItem('hd_tt_state', state);
+  location.href = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({ client_key: key,
+    scope: 'user.info.basic,video.upload', response_type: 'code', redirect_uri: REDIRECT_URI, state });
+};
+$('ntfyGen').onclick = () => $('ntfyTopic').value = randomTopic();
+$('ntfySave').onclick = () => { localStorage.setItem('hd_ntfy', $('ntfyTopic').value.trim()); saveSecretUI('NTFY_TOPIC', $('ntfyTopic').value, 'Phone alert topic'); };
+$('patToSecret').onclick = () => saveSecretUI('GH_PAT', PAT, 'GitHub token');
+$('signOut').onclick = signOut;
+
+function boot() {
+  const signedIn = !!PAT;
+  $('signin').classList.toggle('hidden', signedIn);
+  $('nav').classList.toggle('hidden', !signedIn);
+  document.querySelectorAll('.tab').forEach(s => s.classList.add('hidden'));
+  if (!signedIn) return;
+  $('redirectUri').textContent = REDIRECT_URI;
+  $('ttKey').value = localStorage.getItem('hd_tt_key') || '';
+  $('ntfyTopic').value = localStorage.getItem('hd_ntfy') || randomTopic();
+  resetForm(); show('new'); loadPosts(); handleTikTokReturn();
+}
+boot();
+setInterval(() => { if (PAT && !document.hidden) loadPosts(); }, 60000);
+</script>
+</body>
+</html>
