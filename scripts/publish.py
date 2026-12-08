@@ -35,6 +35,7 @@ POSTS_FILE = "data/posts.json"
 STATUS_FILE = "data/status.json"
 STATS_FILE = "data/stats.json"
 STATS_EVERY = timedelta(minutes=55)
+INSIGHTS_FILE = "data/insights.json"   # per-post numbers for the "What's working" view
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 MAX_LATE = timedelta(hours=12)  # posts later than this are marked "missed", not posted
 STUCK_AFTER = timedelta(minutes=30)  # a post left "posting" this long is retried
@@ -532,6 +533,76 @@ def tiktok_stats():
     return out
 
 
+def ig_post_insights():
+    acct = ig_me()
+    tok = ig_token()
+    fields = "id,caption,timestamp,media_type,media_product_type,like_count,comments_count,permalink,thumbnail_url,media_url"
+    url = f"{ig_base()}/{acct['user_id']}/media?" + urllib.parse.urlencode({"fields": fields, "limit": 100, "access_token": tok})
+    out = []
+    while url and len(out) < 200:
+        r = http("GET", url)
+        for m in r.get("data") or []:
+            out.append({"id": m.get("id"), "caption": m.get("caption") or "",
+                        "at": m.get("timestamp", "").replace("+0000", "+00:00"),
+                        "type": m.get("media_product_type") or m.get("media_type"),
+                        "likes": m.get("like_count"), "comments": m.get("comments_count"),
+                        "url": m.get("permalink"),
+                        "thumb": m.get("thumbnail_url") or (m.get("media_url") if m.get("media_type") == "IMAGE" else None)})
+        url = (r.get("paging") or {}).get("next")
+    return out
+
+
+def tt_post_insights():
+    today = now_utc().date()
+    out, sample = [], None
+    page = 1
+    while page <= 5:
+        r = zernio("GET", "/analytics?" + urllib.parse.urlencode(
+            {"platform": "tiktok", "fromDate": (today - timedelta(days=365)).isoformat(),
+             "toDate": today.isoformat(), "limit": 100, "page": page}))
+        posts = r if isinstance(r, list) else (_first(r, "posts", "data", "items") or [])
+        if sample is None and posts:
+            sample = {k: (sorted(v.keys()) if isinstance(v, dict) else type(v).__name__) for k, v in posts[0].items()}
+        for p in posts:
+            a = p.get("analytics") or {}
+            plats = p.get("platforms") or []
+            pl = plats[0] if plats and isinstance(plats[0], dict) else {}
+            media = p.get("mediaItems") or p.get("media") or []
+            m0 = media[0] if media and isinstance(media[0], dict) else {}
+            out.append({"id": _first(p, "_id", "id", "postId", "platformPostId"),
+                        "caption": _first(p, "content", "caption", "text", "title") or "",
+                        "at": _first(p, "publishedAt", "createdAt", "scheduledFor") or "",
+                        "views": _num(_first(a, "views", "plays", "videoViews")),
+                        "likes": _num(a.get("likes")), "comments": _num(a.get("comments")),
+                        "shares": _num(a.get("shares")), "saves": _num(_first(a, "saves", "favorites")),
+                        "url": _first(p, "platformPostUrl", "url", "permalink") or _first(pl, "platformPostUrl", "url"),
+                        "thumb": _first(p, "thumbnailUrl", "thumbnail", "coverUrl") or _first(m0, "thumbnail", "thumbnailUrl", "url")})
+        pag = r.get("pagination") if isinstance(r, dict) else None
+        if not posts or not pag or page >= _num(_first(pag, "pages", "totalPages")):
+            break
+        page += 1
+    return out, sample
+
+
+def collect_insights():
+    data = {"updated_at": iso()}
+    if os.environ.get("IG_ACCESS_TOKEN"):
+        try:
+            data["instagram"] = ig_post_insights()
+        except Exception as e:
+            data["instagram_error"] = str(e)[:300]
+    if os.environ.get("ZERNIO_API_KEY"):
+        try:
+            data["tiktok"], data["tiktok_fields"] = tt_post_insights()
+        except Exception as e:
+            data["tiktok_error"] = str(e)[:300]
+
+    def mutate(obj):
+        obj.clear()
+        obj.update(data)
+    commit_change(INSIGHTS_FILE, mutate, "Update post insights")
+
+
 def collect_stats(force=False):
     old = load(STATS_FILE, {})
     if not force and old.get("updated_at") and \
@@ -552,6 +623,10 @@ def collect_stats(force=False):
         obj.clear()
         obj.update(stats)
     commit_change(STATS_FILE, mutate, "Update analytics")
+    try:
+        collect_insights()
+    except Exception as e:
+        log(f"insights skipped: {str(e)[:150]}")
 
 
 # ---------------------------------------------------------------- modes
