@@ -575,6 +575,9 @@ def tt_post_insights():
                         "views": _num(_first(a, "views", "plays", "videoViews")),
                         "likes": _num(a.get("likes")), "comments": _num(a.get("comments")),
                         "shares": _num(a.get("shares")), "saves": _num(_first(a, "saves", "favorites")),
+                        "reach": a.get("reach"), "completion": a.get("completionRate"),
+                        "engagement": a.get("engagementRate"), "follows": a.get("follows"),
+                        "profile_views": a.get("profileViews"), "duration": a.get("videoDurationSeconds"),
                         "url": _first(p, "platformPostUrl", "url", "permalink") or _first(pl, "platformPostUrl", "url"),
                         "thumb": _first(p, "thumbnailUrl", "thumbnail", "coverUrl") or _first(m0, "thumbnail", "thumbnailUrl", "url")})
         pag = r.get("pagination") if isinstance(r, dict) else None

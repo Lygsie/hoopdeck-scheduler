@@ -14,6 +14,19 @@
   header { display:flex; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line); }
   header h1 { font-size:18px; margin:0; } header h1 span { color:var(--accent); }
   nav { display:flex; gap:4px; margin-left:auto; flex-wrap:wrap; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-bottom:12px; }
+  .seg button { background:none; border:0; color:var(--muted); padding:7px 14px; font:inherit; cursor:pointer; }
+  .seg button.on { background:var(--line); color:var(--text); }
+  .take { padding:9px 0; border-top:1px solid var(--line); font-size:14px; } .take:first-child { border-top:0; }
+  .take b { color:var(--text); }
+  .rank { display:flex; gap:10px; padding:10px 0; border-top:1px solid var(--line); align-items:center; }
+  .rank img, .rank .ph { width:54px; height:72px; object-fit:cover; border-radius:6px; background:#0d131b; flex:none; }
+  .rank .n { font-size:13px; color:var(--muted); width:18px; flex:none; }
+  .rank .t { flex:1; font-size:14px; min-width:0; } .rank .t div { overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .rank .m { text-align:right; font-size:13px; flex:none; } .rank .m b { font-size:15px; display:block; }
+  .bars div { display:flex; align-items:center; gap:8px; font-size:13px; margin:4px 0; }
+  .bars span:first-child { width:96px; color:var(--muted); flex:none; } .bars i { height:10px; border-radius:3px; display:block; }
+  .bars span:last-child { color:var(--muted); }
   nav button { background:none; border:0; color:var(--muted); padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px; }
   nav button.on { background:var(--card); color:var(--text); }
   main { max-width:820px; margin:0 auto; padding:18px; }
@@ -97,6 +110,7 @@
   <nav id="nav">
     <button data-tab="new" class="on">New post</button>
     <button data-tab="queue">Scheduled</button>
+    <button data-tab="insights">Insights</button>
     <button data-tab="history">History</button>
     <button data-tab="settings">Settings</button>
   </nav>
@@ -176,6 +190,16 @@
       <p class="muted" id="statsNote" style="margin:10px 0 0"></p>
       <button class="btn small ghost" id="statsRefresh" style="margin-top:8px">Refresh now</button>
     </div>
+  </section>
+
+  <!-- Insights -->
+  <section id="tab-insights" class="tab hidden">
+    <div class="seg" id="insSeg"><button data-p="tiktok" class="on">TikTok</button><button data-p="instagram">Instagram</button></div>
+    <div class="card"><h2>What's working</h2><div id="insTakeaways" class="muted">Loading…</div></div>
+    <div class="card"><h2>Top posts</h2><div id="insTop"></div></div>
+    <div class="card"><h2>Weakest posts</h2><div id="insBottom"></div></div>
+    <div class="card"><h2>Patterns</h2><div id="insPatterns"></div></div>
+    <p class="muted" id="insNote"></p>
   </section>
 
   <!-- History -->
@@ -655,6 +679,77 @@ async function loadStats() {
 
 $('statsRefresh').onclick = refreshStats;
 
+
+// ------------------------------------------------------------------ insights ("what's working")
+let INS = null, insPlat = 'tiktok';
+const PROMO_RX = /hoopdeck|\bapp\b|free to start|\bpro\b|link in bio|download|sign up/i;
+const firstLine = c => (String(c || '').split(/(?<=[.?!])\s|\n/)[0] || '').trim();
+const kind = c => PROMO_RX.test(String(c || '').slice(0, 160)) ? 'App promo' : 'Coaching tip';
+const median = a => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length ? (b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2) : 0; };
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+function insRows() {
+  const L = (INS && INS[insPlat]) || [];
+  return L.filter(p => p.at).map(p => {
+    const score = insPlat === 'tiktok' ? (p.views || 0) : (p.likes || 0) + 2 * (p.comments || 0);
+    const parts = melbParts(new Date(p.at).getTime());
+    const hr = Number(parts.time.slice(0, 2));
+    return { ...p, score, hook: firstLine(p.caption), kind: kind(p.caption),
+             dow: new Date(p.at).toLocaleString('en-AU', { timeZone: TZ, weekday: 'short' }),
+             slot: hr < 12 ? 'Morning' : hr < 17 ? 'Afternoon' : 'Evening', question: /\?/.test(firstLine(p.caption)) ? 'Question hook' : 'Statement hook',
+             len: p.duration ? (p.duration < 15 ? 'Under 15s' : p.duration <= 25 ? '15 to 25s' : 'Over 25s') : null, date: parts.date };
+  });
+}
+function groupBy(rows, key) {
+  const g = {}; rows.forEach(r => { if (r[key] != null) (g[r[key]] = g[r[key]] || []).push(r.score); });
+  return Object.entries(g).map(([k, v]) => ({ k, n: v.length, avg: avg(v) })).sort((a, b) => b.avg - a.avg);
+}
+function renderInsights() {
+  document.querySelectorAll('#insSeg button').forEach(b => b.classList.toggle('on', b.dataset.p === insPlat));
+  const rows = insRows(), unit = insPlat === 'tiktok' ? 'views' : 'engagement';
+  const err = INS && INS[insPlat + '_error'];
+  if (!rows.length) { $('insTakeaways').innerHTML = err ? `<span class="err">${esc(err)}</span>` : 'No posts found yet. Insights appear after the next scheduler run.';
+    ['insTop', 'insBottom', 'insPatterns'].forEach(id => $(id).innerHTML = ''); return; }
+  const sorted = [...rows].sort((a, b) => b.score - a.score), med = median(rows.map(r => r.score));
+  // takeaways: compare groups with at least 3 posts each
+  const takes = [];
+  const cmp = (key, label) => { const g = groupBy(rows, key).filter(x => x.n >= 3); if (g.length < 2) return;
+    const hi = g[0], lo = g[g.length - 1]; if (!lo.avg || hi.avg / lo.avg < 1.3) return;
+    takes.push(`<b>${esc(hi.k)}</b> posts average <b>${nf(Math.round(hi.avg))}</b> ${unit}, ${(hi.avg / lo.avg).toFixed(1)}x more than <b>${esc(lo.k)}</b> (${nf(Math.round(lo.avg))}). <span class="muted">${label}</span>`); };
+  cmp('kind', 'Content type'); cmp('question', 'How the first line opens'); cmp('len', 'Video length'); cmp('slot', 'Time posted (Melbourne)'); cmp('dow', 'Day posted');
+  if (insPlat === 'tiktok') {
+    const top = sorted.slice(0, Math.max(3, Math.ceil(rows.length / 4))), rest = sorted.slice(top.length);
+    const c1 = avg(top.map(r => r.completion).filter(x => x != null)), c2 = avg(rest.map(r => r.completion).filter(x => x != null));
+    if (c1 && c2) takes.push(`Your top posts keep <b>${c1.toFixed(0)}%</b> of viewers to the end, vs ${c2.toFixed(0)}% for the rest. <span class="muted">Watch-through drives TikTok reach, so short and tight wins.</span>`);
+    const fol = rows.reduce((a, r) => a + (r.follows || 0), 0);
+    if (fol) { const best = [...rows].sort((a, b) => (b.follows || 0) - (a.follows || 0))[0];
+      takes.push(`<b>${fol}</b> follows came from these posts. Best follower driver: "${esc(best.hook.slice(0, 70))}" (${best.follows}).`); }
+  }
+  takes.unshift(`Typical post: <b>${nf(Math.round(med))}</b> ${unit}. Best: <b>${nf(sorted[0].score)}</b>, "${esc(sorted[0].hook.slice(0, 80))}".`);
+  $('insTakeaways').innerHTML = takes.map(t => `<div class="take">${t}</div>`).join('') +
+    (rows.length < 30 ? `<div class="take muted">Based on ${rows.length} posts, so treat patterns as early signals rather than rules.</div>` : '');
+  const card = (r, i) => {
+    const m = insPlat === 'tiktok'
+      ? `<b>${nf(r.views)}</b>views · ${nf(r.likes)} likes${r.completion != null ? `<br>${Number(r.completion).toFixed(0)}% watched to end` : ''}`
+      : `<b>${nf(r.likes)}</b>likes · ${nf(r.comments)} comments`;
+    return `<a class="rank" href="${esc(r.url || '#')}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">
+      <span class="n">${i}</span>${r.thumb ? `<img src="${esc(r.thumb)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph'}))">` : '<div class="ph"></div>'}
+      <span class="t"><div>${esc(r.hook || '(no caption)')}</div><span class="muted">${esc(r.kind)} · ${fmt(r.at)}</span></span><span class="m">${m}</span></a>`;
+  };
+  $('insTop').innerHTML = sorted.slice(0, 5).map((r, i) => card(r, i + 1)).join('');
+  $('insBottom').innerHTML = sorted.slice(-3).reverse().map((r, i) => card(r, sorted.length - i)).join('');
+  const bars = (key, title) => { const g = groupBy(rows, key); if (g.length < 2) return '';
+    const max = Math.max(...g.map(x => x.avg)) || 1;
+    return `<h3>${title}</h3><div class="bars">${g.map(x => `<div><span>${esc(x.k)}</span><i style="width:${Math.max(4, x.avg / max * 55)}%;background:var(--${insPlat === 'tiktok' ? 'tt' : 'ig'})"></i><span>${nf(Math.round(x.avg))} avg · ${x.n}</span></div>`).join('')}</div>`; };
+  $('insPatterns').innerHTML = bars('kind', 'Content type') + bars('question', 'First line') + bars('len', 'Video length') + bars('slot', 'Time of day') + bars('dow', 'Day of week') ||
+    '<span class="muted">Not enough posts to compare yet.</span>';
+  $('insNote').textContent = `Average ${unit} per post in each group. ${insPlat === 'instagram' ? 'Instagram score = likes + 2× comments (views need the insights permission). ' : ''}Updated ${fmt(INS.updated_at)}.`;
+}
+async function loadInsights() {
+  const { data } = await getJson(SCHED_REPO, 'data/insights.json').catch(() => ({ data: null }));
+  INS = data; renderInsights();
+}
+$('insSeg').onclick = e => { if (e.target.dataset.p) { insPlat = e.target.dataset.p; renderInsights(); } };
+
 // ------------------------------------------------------------------ settings
 async function loadStatus() {
   const { data: s } = await getJson(SCHED_REPO, 'data/status.json').catch(() => ({ data: null }));
@@ -702,6 +797,7 @@ function show(tab) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   if (tab === 'settings') loadStatus();
   if (tab === 'queue') loadStats();
+  if (tab === 'insights') loadInsights();
 }
 function signOut() { localStorage.removeItem('hd_pat'); PAT = ''; boot(); }
 
