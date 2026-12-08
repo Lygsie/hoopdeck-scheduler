@@ -1,1 +1,13 @@
-{}
+{
+  "checked_at": "2026-12-08T01:50:59+00:00",
+  "redirect_uri": "https://lygsie.github.io/hoopdeck-scheduler/",
+  "instagram": {
+    "ok": false,
+    "error": "Instagram isn't connected (IG_ACCESS_TOKEN secret missing)"
+  },
+  "tiktok": {
+    "ok": false,
+    "error": "TikTok isn't connected yet (press Connect TikTok on the page)"
+  },
+  "gh_pat": false
+}
