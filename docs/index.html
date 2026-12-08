@@ -17,6 +17,11 @@
   .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-bottom:12px; }
   .seg button { background:none; border:0; color:var(--muted); padding:7px 14px; font:inherit; cursor:pointer; }
   .seg button.on { background:var(--line); color:var(--text); }
+  .vjob { display:flex; gap:10px; padding:10px 0; border-top:1px solid var(--line); cursor:pointer; align-items:center; }
+  .vjob video, .vjob .ph { width:54px; height:96px; border-radius:6px; background:#0d131b; object-fit:cover; flex:none; }
+  .scene-ed { border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:8px; }
+  .scene-ed .muted { font-size:12px; }
+  #vPreview { width:100%; max-width:320px; border-radius:10px; background:#000; display:block; margin:8px 0; }
   .take { padding:9px 0; border-top:1px solid var(--line); font-size:14px; } .take:first-child { border-top:0; }
   .take b { color:var(--text); }
   .rank { display:flex; gap:10px; padding:10px 0; border-top:1px solid var(--line); align-items:center; }
@@ -109,6 +114,7 @@
   <h1><span>HoopDeck</span> Scheduler</h1>
   <nav id="nav">
     <button data-tab="new" class="on">New post</button>
+    <button data-tab="create">Create video</button>
     <button data-tab="queue">Scheduled</button>
     <button data-tab="insights">Insights</button>
     <button data-tab="history">History</button>
@@ -192,6 +198,38 @@
     </div>
   </section>
 
+  <!-- Create video -->
+  <section id="tab-create" class="tab hidden">
+    <div class="card">
+      <h2>Make a video</h2>
+      <p class="muted">Describe the video. AI writes the scenes in the HoopDeck court style, using what's been working on your TikTok, then it renders (about 2 to 3 minutes).</p>
+      <textarea id="vIdea" placeholder="e.g. Teach U12s the give and go: pass to the wing, cut hard to the rim, get it back for a layup"></textarea>
+      <div class="actions"><button class="btn" id="vMake">Make video</button></div>
+      <p class="muted" id="vKeyHint"></p>
+    </div>
+    <div class="card hidden" id="vJobCard">
+      <h2 id="vJobTitle">Video</h2>
+      <div id="vStatus" class="muted"></div>
+      <video id="vPreview" controls playsinline class="hidden"></video>
+      <div id="vEdit" class="hidden">
+        <label for="vCaption">Caption</label>
+        <textarea id="vCaption"></textarea>
+        <div class="actions">
+          <button class="btn" id="vSchedule">Schedule this</button>
+          <button class="btn ghost" id="vRerender">Re-render with my edits</button>
+          <button class="btn ghost" id="vRewrite">Rewrite with AI</button>
+        </div>
+        <h3>Scenes</h3>
+        <p class="muted">Change any text, then press Re-render. Player moves are in Advanced.</p>
+        <div id="vScenes"></div>
+        <details style="margin-top:10px"><summary class="muted">Advanced: full scene data</summary>
+          <textarea id="vSpec" style="min-height:220px;font-family:ui-monospace,monospace;font-size:12px"></textarea>
+        </details>
+      </div>
+    </div>
+    <div class="card"><h2>Recent videos</h2><div id="vList" class="muted">Loading…</div></div>
+  </section>
+
   <!-- Insights -->
   <section id="tab-insights" class="tab hidden">
     <div class="seg" id="insSeg"><button data-p="tiktok" class="on">TikTok</button><button data-p="instagram">Instagram</button></div>
@@ -225,6 +263,13 @@
       <label>Access token (from Meta's "Generate token" button, starts with EAA)</label>
       <input type="password" id="igToken" placeholder="EAA...">
       <p><button class="btn small" id="igSave">Save Instagram token</button></p>
+    </div>
+
+    <div class="card">
+      <h2>Video maker (Claude API key)</h2>
+      <p class="muted">Lets "Create video" write scenes with AI. Get a key at console.anthropic.com → API keys. Each video costs roughly 5 to 20 cents.</p>
+      <label>Claude API key</label><input type="password" id="aKey" placeholder="sk-ant-...">
+      <p><button class="btn small" id="aSave">Save Claude key</button></p>
     </div>
 
     <div class="card">
@@ -333,9 +378,9 @@ async function updatePosts(mutate, message) {
   }
   throw new Error('Could not save, please try again');
 }
-async function dispatch(mode) {
-  await gh(`/repos/${SCHED_REPO}/actions/workflows/publish.yml/dispatches`, { method: 'POST',
-    body: JSON.stringify({ ref: 'main', inputs: { mode } }) });
+async function dispatch(mode, workflow = 'publish.yml', inputs = null) {
+  await gh(`/repos/${SCHED_REPO}/actions/workflows/${workflow}/dispatches`, { method: 'POST',
+    body: JSON.stringify({ ref: 'main', inputs: inputs || { mode } }) });
 }
 async function setSecret(name, value) {
   await sodium.ready;
@@ -680,6 +725,106 @@ async function loadStats() {
 $('statsRefresh').onclick = refreshStats;
 
 
+
+// ------------------------------------------------------------------ video maker
+let vJob = null, vPoll = null;
+const V_LABEL = { queued: 'Starting…', writing: 'AI is writing the scenes…', rendering: 'Rendering the video…', done: 'Ready', failed: 'Failed' };
+async function saveJob(job, message) {
+  const path = `data/videos/${job.id}.json`;
+  for (let i = 0; i < 4; i++) {
+    const { sha } = await getJson(SCHED_REPO, path);
+    try { await putFile(SCHED_REPO, path, b64encUtf8(JSON.stringify(job, null, 2) + '\n'), message, sha); return; }
+    catch (e) { if (e.status !== 409 && e.status !== 422) throw e; await new Promise(r => setTimeout(r, 1200)); }
+  }
+  throw new Error('Could not save, please try again');
+}
+async function startJob(job) {
+  job.status = 'queued'; job.error = null; job.updated_at = new Date().toISOString();
+  await saveJob(job, `Video ${job.id}: ${job.mode}`);
+  await dispatch(null, 'render.yml', { job: job.id });
+  showJob(job); pollJob(job.id);
+}
+$('vMake').onclick = async () => {
+  const idea = $('vIdea').value.trim(); if (!idea) return toast('Describe the video first');
+  const b = $('vMake'); b.disabled = true;
+  try { await startJob({ id: 'v' + Date.now().toString(36), idea, mode: 'write', created_at: new Date().toISOString() }); $('vIdea').value = ''; toast('Making your video'); }
+  catch (e) { toast(e.message, 6000); } finally { b.disabled = false; }
+};
+function pollJob(id) {
+  clearInterval(vPoll);
+  let n = 0;
+  vPoll = setInterval(async () => {
+    if (++n > 60) return clearInterval(vPoll);
+    const { data } = await getJson(SCHED_REPO, `data/videos/${id}.json`).catch(() => ({ data: null }));
+    if (!data) return;
+    if (!vJob || vJob.id === id) showJob(data);
+    if (data.status === 'done' || data.status === 'failed') { clearInterval(vPoll); loadJobs(); if (data.status === 'done') toast('Video ready'); }
+  }, 8000);
+}
+function showJob(job) {
+  const same = vJob && vJob.id === job.id && vJob.status === job.status && vJob.video_url === job.video_url;
+  vJob = job;
+  $('vJobCard').classList.remove('hidden');
+  $('vJobTitle').textContent = job.title || job.idea || 'Video';
+  const busy = !['done', 'failed'].includes(job.status);
+  $('vStatus').innerHTML = (busy ? '⏳ ' : '') + esc(V_LABEL[job.status] || job.status) +
+    (job.error ? `<div class="err">${esc(job.error)}</div>` : '') +
+    (job.status === 'done' && job.seconds ? ` · ${job.seconds}s${job.ai_cost_usd ? ` · AI cost about US$${job.ai_cost_usd}` : ''}` : '');
+  if (same) return;
+  const v = $('vPreview');
+  if (job.video_url) { v.src = job.video_url + '?t=' + Date.parse(job.updated_at || 0); v.classList.remove('hidden'); } else v.classList.add('hidden');
+  const editable = !!job.spec && !busy;
+  $('vEdit').classList.toggle('hidden', !editable);
+  if (editable) {
+    $('vCaption').value = job.caption || '';
+    $('vSpec').value = JSON.stringify(job.spec, null, 2);
+    $('vScenes').innerHTML = (job.spec.scenes || []).map((sc, i) => `<div class="scene-ed"><span class="muted">Scene ${i + 1}${sc.court === false ? ' · text card' : ''}</span>
+      <input type="text" data-i="${i}" data-k="headline" value="${esc(sc.headline || '')}" placeholder="Headline">
+      <input type="text" data-i="${i}" data-k="sub" value="${esc(sc.sub || '')}" placeholder="Line under it (optional)" style="margin-top:6px"></div>`).join('');
+    $('vSchedule').disabled = !job.video_url;
+  }
+}
+function editedSpec() {
+  let spec; try { spec = JSON.parse($('vSpec').value); } catch { throw new Error('Advanced scene data is not valid JSON'); }
+  $('vScenes').querySelectorAll('input').forEach(inp => { const sc = spec.scenes[+inp.dataset.i]; if (sc) sc[inp.dataset.k] = inp.value; });
+  return spec;
+}
+$('vScenes').oninput = () => { try { const sp = JSON.parse($('vSpec').value);
+  $('vScenes').querySelectorAll('input').forEach(inp => { const sc = sp.scenes[+inp.dataset.i]; if (sc) sc[inp.dataset.k] = inp.value; });
+  $('vSpec').value = JSON.stringify(sp, null, 2); } catch {} };
+$('vRerender').onclick = async () => {
+  try { await startJob({ ...vJob, spec: editedSpec(), caption: $('vCaption').value, mode: 'render' }); toast('Re-rendering'); } catch (e) { toast(e.message, 6000); }
+};
+$('vRewrite').onclick = async () => {
+  if (!confirm('Have AI write this video again from the same idea?')) return;
+  try { await startJob({ ...vJob, mode: 'write', video_url: null }); toast('Rewriting'); } catch (e) { toast(e.message, 6000); }
+};
+$('vSchedule').onclick = () => {
+  if (!vJob || !vJob.video_url) return;
+  resetForm();
+  draftMedia = [{ url: vJob.video_url, type: 'video', name: vJob.video_name || 'video.mp4' }];
+  renderMedia();
+  $('caption').value = $('vCaption').value; $('ptitle').value = (vJob.title || '').slice(0, 60); updateCount();
+  show('new'); toast('Pick a time and press Schedule');
+};
+async function loadJobs() {
+  let files = [];
+  try { files = await gh(`/repos/${SCHED_REPO}/contents/data/videos?ref=main&t=${Date.now()}`); } catch (e) { if (e.status !== 404) throw e; }
+  files = (Array.isArray(files) ? files : []).filter(f => f.name.endsWith('.json')).sort((a, b) => b.name.localeCompare(a.name)).slice(0, 12);
+  const jobs = (await Promise.all(files.map(f => getJson(SCHED_REPO, f.path).then(r => r.data).catch(() => null)))).filter(Boolean)
+    .sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  $('vList').innerHTML = jobs.length ? jobs.map(j => `<div class="vjob" data-id="${esc(j.id)}">
+      ${j.video_url ? `<video src="${esc(j.video_url)}#t=1" muted preload="metadata" playsinline></video>` : '<div class="ph"></div>'}
+      <div style="flex:1;min-width:0"><div>${esc(j.title || j.idea || '')}</div><span class="muted">${esc(V_LABEL[j.status] || j.status)} · ${fmt(j.created_at)}</span></div></div>`).join('')
+    : 'No videos yet.';
+  $('vList').querySelectorAll('.vjob').forEach(el => el.onclick = () => { const j = jobs.find(x => x.id === el.dataset.id); vJob = null; showJob(j);
+    if (!['done', 'failed'].includes(j.status)) pollJob(j.id); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+$('aSave').onclick = async () => {
+  if (!$('aKey').value.trim()) return toast('Paste your Claude API key first');
+  await saveSecretUI('ANTHROPIC_API_KEY', $('aKey').value, 'Claude key'); $('aKey').value = '';
+};
+
 // ------------------------------------------------------------------ insights ("what's working")
 let INS = null, insPlat = 'tiktok';
 const PROMO_RX = /hoopdeck|\bapp\b|free to start|\bpro\b|link in bio|download|sign up/i;
@@ -798,6 +943,7 @@ function show(tab) {
   if (tab === 'settings') loadStatus();
   if (tab === 'queue') loadStats();
   if (tab === 'insights') loadInsights();
+  if (tab === 'create') loadJobs().catch(e => $('vList').textContent = e.message);
 }
 function signOut() { localStorage.removeItem('hd_pat'); PAT = ''; boot(); }
 

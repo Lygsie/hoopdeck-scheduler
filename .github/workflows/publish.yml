@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "publish, check, refresh or tiktok-connect"
+        description: "publish, stats, check, refresh or tiktok-connect"
         default: publish
 
 permissions:

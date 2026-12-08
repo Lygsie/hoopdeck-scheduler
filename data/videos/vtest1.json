@@ -1,0 +1,124 @@
+{
+  "id": "vtest1",
+  "idea": "Three defensive calls (test render)",
+  "title": "Three defensive calls",
+  "mode": "render",
+  "spec": {
+    "title": "Three defensive calls",
+    "scenes": [
+      {
+        "court": false,
+        "headline": "Your defence goes quiet when the ball moves?",
+        "sub": "Teach them three calls."
+      },
+      {
+        "headline": "Silent defence? Teach them three calls.",
+        "sub": "Ball at the top, defence set",
+        "offense": {
+          "1": "top",
+          "2": "left_wing",
+          "3": "right_wing",
+          "4": "right_corner",
+          "5": "left_block"
+        },
+        "defense": "auto",
+        "ball": "1"
+      },
+      {
+        "headline": "Call 1: \"Ball!\"",
+        "sub": "On-ball defender calls it so everyone knows the ball's covered",
+        "actions": [
+          {
+            "step": 1,
+            "type": "dribble",
+            "who": "1",
+            "to": [
+              31,
+              25
+            ]
+          },
+          {
+            "step": 1,
+            "type": "call",
+            "who": "X1",
+            "text": "Ball!"
+          }
+        ]
+      },
+      {
+        "headline": "Call 2: \"Help!\"",
+        "sub": "Far-side defender sinks to the middle",
+        "actions": [
+          {
+            "step": 1,
+            "type": "move",
+            "who": "X2",
+            "to": [
+              20,
+              14
+            ]
+          },
+          {
+            "step": 1,
+            "type": "call",
+            "who": "X2",
+            "text": "Help!"
+          }
+        ]
+      },
+      {
+        "headline": "Call 3: \"Screen!\"",
+        "sub": "Screener's defender calls \"Screen left!\" early",
+        "actions": [
+          {
+            "step": 1,
+            "type": "screen",
+            "who": "3",
+            "to": [
+              33,
+              23
+            ]
+          },
+          {
+            "step": 1,
+            "type": "call",
+            "who": "X3",
+            "text": "Screen!"
+          },
+          {
+            "step": 2,
+            "type": "dribble",
+            "who": "1",
+            "to": [
+              38,
+              20
+            ],
+            "via": [
+              36,
+              27
+            ]
+          },
+          {
+            "step": 3,
+            "type": "pass",
+            "from": "1",
+            "to": "4"
+          },
+          {
+            "step": 4,
+            "type": "shot",
+            "who": "4"
+          }
+        ]
+      },
+      {
+        "court": false,
+        "headline": "Plan your plays in HoopDeck",
+        "sub": "Free to start at hoopdeck.app"
+      }
+    ]
+  },
+  "caption": "Test video from the new video maker.",
+  "status": "queued",
+  "created_at": "2026-12-08T23:30:00Z"
+}
