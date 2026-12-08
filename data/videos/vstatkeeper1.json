@@ -1,0 +1,74 @@
+{
+  "id": "vstatkeeper1",
+  "idea": "Pro: stat keeper link (made in chat)",
+  "title": "Pro: stat keeper link",
+  "slug": "stat-keeper-link",
+  "mode": "render",
+  "spec": {
+    "title": "Stat keeper link",
+    "scenes": [
+      {
+        "court": false,
+        "headline": "Coaching and keeping stats? You can't do both.",
+        "sub": "So stop trying."
+      },
+      {
+        "court": false,
+        "headline": "Send a parent the stat keeper link",
+        "sub": "They tap the stats from the stands. You coach."
+      },
+      {
+        "court": true,
+        "headline": "You watch the floor",
+        "sub": "Subs, timeouts, the next play",
+        "offense": {
+          "1": "top",
+          "2": "left_wing",
+          "3": "right_wing",
+          "4": "left_corner",
+          "5": "right_block"
+        },
+        "defense": "auto",
+        "ball": "1",
+        "actions": [
+          {
+            "step": 1,
+            "type": "pass",
+            "from": "1",
+            "to": "3"
+          },
+          {
+            "step": 2,
+            "type": "cut",
+            "who": "2",
+            "to": "left_block"
+          },
+          {
+            "step": 3,
+            "type": "pass",
+            "from": "3",
+            "to": "5"
+          },
+          {
+            "step": 4,
+            "type": "shot",
+            "who": "5"
+          }
+        ]
+      },
+      {
+        "court": false,
+        "headline": "Every basket lands in your season",
+        "sub": "Game logs and season averages, ready after the buzzer."
+      },
+      {
+        "court": false,
+        "headline": "HoopDeck Pro: $6 a month",
+        "sub": "First 7 days free at hoopdeck.app"
+      }
+    ]
+  },
+  "caption": "Coaching and keeping stats at the same time? You can't do both properly. 📋\n\nSend a parent the HoopDeck stat keeper link. They tap the stats from the stands, and you coach the game in front of you.\n\n✅ Every basket logged live\n✅ Game logs and season averages after the buzzer\n✅ No more scribbled scoresheets\n\nHoopDeck Pro is $6 a month, first 7 days free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "status": "queued",
+  "created_at": "2026-12-08T23:45:00Z"
+}
