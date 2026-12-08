@@ -52,6 +52,43 @@
   code { background:#0d131b; padding:2px 6px; border-radius:5px; word-break:break-all; }
   a { color:var(--accent); }
   .hidden { display:none !important; }
+  :root { --ig:#3b82f6; --tt:#a855f7; }
+  .cal-head { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .cal-head h2 { margin:0; flex:1; text-align:center; font-size:18px; }
+  .cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; }
+  .cal-dow { font-size:11px; color:var(--muted); text-align:center; padding:2px 0; }
+  .cal-day { min-height:74px; background:#0d131b; border:1px solid var(--line); border-radius:6px; padding:3px; overflow:hidden; }
+  .cal-day.other { opacity:.35; }
+  .cal-day.today { border-color:var(--accent); }
+  .cal-num { font-size:11px; color:var(--muted); margin-bottom:2px; }
+  .cal-day.today .cal-num { color:var(--accent); font-weight:700; }
+  .chip { display:flex; align-items:center; gap:3px; font-size:11px; line-height:1.2; color:#fff; border-radius:4px;
+          padding:2px 4px; margin-bottom:2px; cursor:pointer; white-space:nowrap; overflow:hidden; }
+  .chip.instagram { background:var(--ig); } .chip.tiktok { background:var(--tt); }
+  .chip .t { flex:1; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .chip .s { flex:0 0 auto; font-weight:700; }
+  .cal-day { cursor:pointer; } .cal-day.sel { background:#16202c; border-color:#5b6b80; }
+  .dayrow { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; margin-top:6px; color:#fff; cursor:pointer; }
+  .dayrow.instagram { background:var(--ig); } .dayrow.tiktok { background:var(--tt); }
+  .dayrow .tm { font-size:12px; opacity:.9; width:62px; flex:0 0 auto; } .dayrow .t { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ptag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:20px; color:#fff; margin-right:4px; }
+  .ptag.instagram { background:var(--ig); } .ptag.tiktok { background:var(--tt); }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:10px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+  .tiles { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+  .tile { background:#0d131b; border:1px solid var(--line); border-radius:10px; padding:12px 10px; }
+  .tile .v { font-size:22px; font-weight:700; } .tile .l { font-size:12px; color:var(--muted); }
+  .tile .d { font-size:11px; margin-top:2px; }
+  .sec-title { display:flex; align-items:center; gap:8px; margin:0 0 10px; }
+  .sec-title .dot { width:12px; height:12px; border-radius:4px; }
+  #modal { position:fixed; inset:0; background:#000b; display:none; align-items:flex-end; justify-content:center; z-index:8; }
+  #modal.open { display:flex; }
+  #modal .sheet { background:var(--card); border:1px solid var(--line); border-radius:14px 14px 0 0; width:100%; max-width:620px;
+                  max-height:88vh; overflow:auto; padding:16px; }
+  #modal .media-big { display:flex; gap:8px; overflow-x:auto; margin:8px 0; }
+  #modal .media-big video, #modal .media-big img { max-height:46vh; max-width:100%; border-radius:8px; background:#000; }
+  #modal .cap-full { white-space:pre-wrap; background:#0d131b; border:1px solid var(--line); border-radius:8px; padding:10px; margin:8px 0; }
+  @media (min-width:700px) { .cal-day { min-height:96px; } .chip { font-size:12px; } #modal { align-items:center; } #modal .sheet { border-radius:14px; } }
 </style>
 </head>
 <body>
@@ -59,7 +96,7 @@
   <h1><span>HoopDeck</span> Scheduler</h1>
   <nav id="nav">
     <button data-tab="new" class="on">New post</button>
-    <button data-tab="queue">Queue</button>
+    <button data-tab="queue">Scheduled</button>
     <button data-tab="history">History</button>
     <button data-tab="settings">Settings</button>
   </nav>
@@ -87,6 +124,9 @@
       <div id="picker" class="picker hidden"></div>
       <div id="mediaList" class="media"></div>
 
+      <label for="ptitle">Title (only you see this, shown on the calendar)</label>
+      <input type="text" id="ptitle" maxlength="60" placeholder="e.g. Box-out drill reel">
+
       <label for="caption">Caption <span id="capCount" class="muted"></span></label>
       <textarea id="caption" placeholder="Write the caption. Hashtags go here too."></textarea>
 
@@ -110,7 +150,31 @@
 
   <!-- Queue -->
   <section id="tab-queue" class="tab hidden">
-    <div class="card"><h2>Scheduled</h2><div id="queueList"></div></div>
+    <div class="card">
+      <div class="cal-head">
+        <button class="btn ghost small" id="calPrev">‹</button>
+        <h2 id="calTitle">Calendar</h2>
+        <button class="btn ghost small" id="calNext">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div class="legend">
+        <span><i style="background:var(--ig)"></i>Instagram</span>
+        <span><i style="background:var(--tt)"></i>TikTok</span>
+        <span>🕒 waiting</span><span>✔ posted</span><span>✗ failed</span>
+        <a href="#" id="calToday">Today</a>
+      </div>
+      <h3 id="dayTitle"></h3>
+      <div id="dayList"></div>
+    </div>
+    <div class="card">
+      <div class="sec-title"><span class="dot" style="background:var(--ig)"></span><h2 style="margin:0">Instagram</h2></div>
+      <div class="tiles" id="igTiles"></div>
+    </div>
+    <div class="card">
+      <div class="sec-title"><span class="dot" style="background:var(--tt)"></span><h2 style="margin:0">TikTok</h2></div>
+      <div class="tiles" id="ttTiles"></div>
+      <p class="muted" id="statsNote" style="margin:10px 0 0"></p>
+    </div>
   </section>
 
   <!-- History -->
@@ -175,6 +239,7 @@
   </section>
 </main>
 <div id="toast"></div>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
 
 <script src="vendor/libsodium.js"></script>
 <script src="vendor/libsodium-wrappers.js"></script>
@@ -350,7 +415,7 @@ function updateCount() {
   $('capCount').style.color = c.length > 2200 || tags > 30 ? 'var(--bad)' : '';
 }
 function resetForm() {
-  editingId = null; draftMedia = []; renderMedia(); $('caption').value = ''; updateCount();
+  editingId = null; draftMedia = []; renderMedia(); $('caption').value = ''; $('ptitle').value = ''; updateCount();
   $('pIG').checked = $('pTT').checked = true;
   const t = melbParts(Date.now() + 86400000); $('date').value = t.date; $('time').value = '18:00';
   $('formTitle').textContent = 'New post'; $('cancelEdit').classList.add('hidden'); $('formErr').textContent = '';
@@ -373,7 +438,7 @@ async function submit(now) {
   const when = now ? new Date().toISOString().replace(/\.\d+Z$/, 'Z') : melbToIso($('date').value, $('time').value);
   if (!now && new Date(when) < new Date(Date.now() - 60000)) { $('formErr').textContent = 'That time has already passed. Use Post now instead.'; return; }
   const post = { id: editingId || `p${Date.now().toString(36)}`, scheduled_at: when, platforms,
-    caption: $('caption').value, media: draftMedia.map(({ url, type, name }) => ({ url, type, name })),
+    title: $('ptitle').value.trim(), caption: $('caption').value, media: draftMedia.map(({ url, type, name }) => ({ url, type, name })),
     status: 'scheduled', created_at: new Date().toISOString(), results: {} };
   $('scheduleBtn').disabled = $('nowBtn').disabled = true;
   try {
@@ -382,14 +447,14 @@ async function submit(now) {
       if (i >= 0) { post.created_at = list[i].created_at; list[i] = post; } else list.push(post);
     }, `${editingId ? 'Edit' : 'Schedule'} post ${post.id}`);
     if (now) { await dispatch('publish'); toast('Posting now. Check History in a few minutes.'); }
-    else toast(`Scheduled for ${fmt(when)}`);
+    else { toast(`Scheduled for ${fmt(when)}`); selDay = melbParts(new Date(when).getTime()).date; calMonth = selDay.slice(0, 7); }
     resetForm(); show(now ? 'history' : 'queue');
   } catch (e) { $('formErr').textContent = e.message; }
   $('scheduleBtn').disabled = $('nowBtn').disabled = false;
 }
 function edit(p) {
   editingId = p.id; draftMedia = p.media.map(m => ({ ...m })); renderMedia();
-  $('caption').value = p.caption; updateCount();
+  $('caption').value = p.caption; $('ptitle').value = p.title || ''; updateCount();
   $('pIG').checked = p.platforms.includes('instagram'); $('pTT').checked = p.platforms.includes('tiktok');
   const t = melbParts(new Date(p.scheduled_at).getTime()); $('date').value = t.date; $('time').value = t.time;
   $('formTitle').textContent = 'Edit post'; $('cancelEdit').classList.remove('hidden'); show('new');
@@ -443,14 +508,132 @@ function postRow(p, history) {
 function render() {
   const q = posts.filter(p => ['scheduled', 'posting'].includes(p.status)).sort((a, b) => a.scheduled_at.localeCompare(b.scheduled_at));
   const h = posts.filter(p => !['scheduled', 'posting'].includes(p.status)).sort((a, b) => b.scheduled_at.localeCompare(a.scheduled_at));
-  const ql = $('queueList'), hl = $('historyList'); ql.innerHTML = hl.innerHTML = '';
-  q.length ? q.forEach(p => ql.appendChild(postRow(p, false))) : ql.innerHTML = '<p class="muted">Nothing scheduled.</p>';
+  const hl = $('historyList'); hl.innerHTML = '';
+  renderCalendar();
   h.length ? h.forEach(p => hl.appendChild(postRow(p, true))) : hl.innerHTML = '<p class="muted">Nothing posted yet.</p>';
-  document.querySelector('[data-tab=queue]').textContent = `Queue${q.length ? ` (${q.length})` : ''}`;
+  document.querySelector('[data-tab=queue]').textContent = `Scheduled${q.length ? ` (${q.length})` : ''}`;
 }
 async function loadPosts() {
   try { const { data } = await getJson(SCHED_REPO, 'data/posts.json'); posts = (data && data.posts) || []; render(); }
   catch (e) { if (e.status === 401) { signOut(); toast('GitHub token rejected. Sign in again.'); } else toast('Could not load posts: ' + e.message); }
+}
+
+// ------------------------------------------------------------------ calendar
+let selDay = melbParts(Date.now()).date;
+let calMonth = (() => { const p = melbParts(Date.now()); return p.date.slice(0, 7); })(); // "YYYY-MM"
+const PL = { instagram: 'Instagram', tiktok: 'TikTok' };
+function platStatus(p, pl) {
+  const r = (p.results || {})[pl] || {};
+  if (r.status === 'done' || r.status === 'sent') return { icon: '✔', text: r.status === 'sent' ? 'In your TikTok inbox' : 'Posted', cls: 'ok' };
+  if (r.status === 'failed' || p.status === 'missed') return { icon: '✗', text: r.error || 'Missed (more than 12 hours late)', cls: 'bad' };
+  if (p.status === 'posting') return { icon: '🕒', text: 'Posting now', cls: 'warn' };
+  if (['done', 'partial', 'failed'].includes(p.status)) return { icon: '✗', text: 'Not attempted', cls: 'bad' };
+  return { icon: '🕒', text: 'Waiting to post', cls: '' };
+}
+const postTitle = p => p.title || (p.caption || '').split('\n')[0].replace(/#\S+/g, '').trim() || (p.media[0]?.name || 'Post');
+function renderCalendar() {
+  const [y, m] = calMonth.split('-').map(Number);
+  $('calTitle').textContent = new Date(Date.UTC(y, m - 1, 15)).toLocaleString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const grid = $('calGrid'); grid.innerHTML = '';
+  ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(d => { const e = document.createElement('div'); e.className = 'cal-dow'; e.textContent = d; grid.appendChild(e); });
+  const first = new Date(Date.UTC(y, m - 1, 1));
+  const start = new Date(first); start.setUTCDate(1 - ((first.getUTCDay() + 6) % 7));
+  const byDay = {};
+  for (const p of posts) {
+    const d = melbParts(new Date(p.scheduled_at).getTime());
+    (byDay[d.date] = byDay[d.date] || []).push({ p, time: d.time });
+  }
+  const today = melbParts(Date.now()).date;
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setUTCDate(start.getUTCDate() + i);
+    const key = d.toISOString().slice(0, 10);
+    if (i >= 35 && d.getUTCMonth() !== m - 1) break;
+    const cell = document.createElement('div');
+    cell.className = 'cal-day' + (d.getUTCMonth() !== m - 1 ? ' other' : '') + (key === today ? ' today' : '');
+    if (key === selDay) cell.className += ' sel';
+    cell.innerHTML = `<div class="cal-num">${d.getUTCDate()}</div>`;
+    cell.onclick = e => { if (e.target.closest('.chip')) return; selDay = key; renderCalendar(); };
+    (byDay[key] || []).sort((a, b) => a.time.localeCompare(b.time)).forEach(({ p, time }) => {
+      for (const pl of p.platforms) {
+        const st = platStatus(p, pl);
+        const c = document.createElement('div'); c.className = 'chip ' + pl;
+        c.title = `${time} · ${PL[pl]} · ${postTitle(p)} · ${st.text}`;
+        c.innerHTML = `<span class="t">${esc(postTitle(p))}</span><span class="s">${st.icon}</span>`;
+        c.onclick = () => openPost(p.id);
+        cell.appendChild(c);
+      }
+    });
+    grid.appendChild(cell);
+  }
+  const [sy, sm, sd] = selDay.split('-').map(Number);
+  $('dayTitle').textContent = new Date(Date.UTC(sy, sm - 1, sd)).toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const list = $('dayList'); list.innerHTML = '';
+  const items = (byDay[selDay] || []).sort((a, b) => a.time.localeCompare(b.time));
+  if (!items.length) list.innerHTML = '<p class="muted" style="margin:4px 0">Nothing on this day.</p>';
+  items.forEach(({ p, time }) => p.platforms.forEach(pl => {
+    const st = platStatus(p, pl);
+    const r = document.createElement('div'); r.className = 'dayrow ' + pl;
+    const [h, mi] = time.split(':').map(Number);
+    r.innerHTML = `<span class="tm">${((h + 11) % 12) + 1}:${String(mi).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}</span><span class="t">${esc(postTitle(p))}</span><span class="s">${st.icon}</span>`;
+    r.onclick = () => openPost(p.id); list.appendChild(r);
+  }));
+}
+function shiftMonth(n) { const [y, m] = calMonth.split('-').map(Number); const d = new Date(Date.UTC(y, m - 1 + n, 1)); calMonth = d.toISOString().slice(0, 7); renderCalendar(); }
+
+function closeModal() { $('modal').classList.remove('open'); $('sheet').innerHTML = ''; }
+function openPost(id) {
+  const p = posts.find(x => x.id === id); if (!p) return;
+  const sheet = $('sheet');
+  let html = `<div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;flex:1">${esc(postTitle(p))}</h2>
+    <button class="btn ghost small" id="mClose">Close</button></div>
+    <div class="muted">${fmt(p.scheduled_at)} (Melbourne)</div>`;
+  for (const pl of p.platforms) {
+    const st = platStatus(p, pl), r = (p.results || {})[pl] || {};
+    html += `<div style="margin-top:6px"><span class="ptag ${pl}">${PL[pl]}</span> <span class="${st.cls === 'bad' ? 'err' : ''}">${st.icon} ${esc(st.text)}</span>
+      ${r.permalink ? ` · <a href="${esc(r.permalink)}" target="_blank">view post</a>` : ''}</div>`;
+  }
+  sheet.innerHTML = html;
+  const mb = document.createElement('div'); mb.className = 'media-big';
+  p.media.forEach(m => { const el = mediaEl(m); if (m.type === 'video') { el.controls = true; el.playsInline = true; } mb.appendChild(el); });
+  sheet.appendChild(mb);
+  const cap = document.createElement('div'); cap.className = 'cap-full'; cap.textContent = p.caption || '(no caption)'; sheet.appendChild(cap);
+  const act = document.createElement('div'); act.className = 'actions';
+  const btn = (label, fn, ghost = true) => { const b = document.createElement('button'); b.className = 'btn small' + (ghost ? ' ghost' : ''); b.textContent = label;
+    b.onclick = async () => { try { await fn(); } catch (e) { toast(e.message, 6000); } }; act.appendChild(b); };
+  if (p.status === 'scheduled') {
+    btn('Edit', () => { closeModal(); edit(p); }, false);
+    btn('Post now', async () => { await updatePosts(l => { const x = l.find(q => q.id === p.id); if (x) x.scheduled_at = new Date().toISOString(); }, `Post ${p.id} now`);
+      await dispatch('publish'); closeModal(); toast('Posting now'); });
+    btn('Delete', async () => { if (!confirm('Delete this scheduled post?')) return;
+      await updatePosts(l => { const i = l.findIndex(q => q.id === p.id); if (i >= 0) l.splice(i, 1); }, `Delete post ${p.id}`); closeModal(); toast('Deleted'); });
+  } else if (p.status !== 'posting') {
+    if (p.status !== 'done') btn('Retry failed', async () => {
+      await updatePosts(l => { const x = l.find(q => q.id === p.id); if (x) { x.status = 'scheduled'; x.scheduled_at = new Date().toISOString(); } }, `Retry ${p.id}`);
+      await dispatch('publish'); closeModal(); toast('Retrying now'); }, false);
+    btn('Copy caption', async () => { await navigator.clipboard.writeText(p.caption || ''); toast('Caption copied'); });
+    btn('Reuse', () => { closeModal(); edit({ ...p, scheduled_at: new Date(Date.now() + 86400000).toISOString() }); editingId = null; $('formTitle').textContent = 'New post (copy)'; });
+  }
+  sheet.appendChild(act);
+  $('mClose').onclick = closeModal;
+  $('modal').classList.add('open');
+}
+
+// ------------------------------------------------------------------ analytics tiles
+const nf = n => (n === undefined || n === null) ? '–' : Number(n).toLocaleString('en-AU', { notation: n >= 10000 ? 'compact' : 'standard', maximumFractionDigits: 1 });
+function tiles(el, items) {
+  el.innerHTML = items.map(([v, l, d]) => `<div class="tile"><div class="v">${nf(v)}</div><div class="l">${l}</div>${d ? `<div class="d muted">${d}</div>` : ''}</div>`).join('');
+}
+async function loadStats() {
+  const { data: s } = await getJson(SCHED_REPO, 'data/stats.json').catch(() => ({ data: null }));
+  const ig = (s && s.instagram) || {}, tt = (s && s.tiktok) || {};
+  tiles($('igTiles'), [[ig.followers, 'Followers', ig.posts != null ? `${nf(ig.posts)} posts total` : ''],
+                       [ig.likes_30d, 'Likes', 'last 30 days'], [ig.comments_30d, 'Comments', 'last 30 days']]);
+  const growth = tt.followers_growth_30d;
+  tiles($('ttTiles'), [[tt.followers, 'Followers', growth != null ? `${growth >= 0 ? '+' : ''}${nf(growth)} in 30 days` : ''],
+                       [tt.views_30d, 'Views', 'last 30 days'], [tt.likes_30d, 'Likes', 'last 30 days']]);
+  const errs = [ig.error && `Instagram: ${ig.error}`, tt.error && `TikTok: ${tt.error}`, tt.followers_error && `TikTok followers: ${tt.followers_error}`, tt.posts_error && `TikTok views: ${tt.posts_error}`].filter(Boolean);
+  $('statsNote').innerHTML = s && s.updated_at ? `Updated ${fmt(s.updated_at)}. Refreshes about every hour.` + (errs.length ? `<br><span class="err">${esc(errs.join(' · '))}</span>` : '')
+    : 'Analytics appear after the next scheduler run (within 15 minutes).';
 }
 
 // ------------------------------------------------------------------ settings
@@ -499,10 +682,15 @@ function show(tab) {
   document.querySelectorAll('.tab').forEach(s => s.classList.toggle('hidden', s.id !== 'tab-' + tab));
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   if (tab === 'settings') loadStatus();
+  if (tab === 'queue') loadStats();
 }
 function signOut() { localStorage.removeItem('hd_pat'); PAT = ''; boot(); }
 
 $('nav').onclick = e => { if (e.target.dataset.tab) show(e.target.dataset.tab); };
+$('calPrev').onclick = () => shiftMonth(-1);
+$('calNext').onclick = () => shiftMonth(1);
+$('calToday').onclick = e => { e.preventDefault(); selDay = melbParts(Date.now()).date; calMonth = selDay.slice(0, 7); renderCalendar(); };
+$('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
 $('patSave').onclick = () => { PAT = $('patInput').value.trim(); if (!PAT) return; localStorage.setItem('hd_pat', PAT); boot(); };
 $('uploadBtn').onclick = () => $('fileInput').click();
 $('fileInput').onchange = e => { uploadFiles([...e.target.files]); e.target.value = ''; };

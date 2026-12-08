@@ -33,6 +33,8 @@ IGL_BASE = "https://graph.instagram.com/v25.0"
 TT_BASE = "https://open.tiktokapis.com/v2"
 POSTS_FILE = "data/posts.json"
 STATUS_FILE = "data/status.json"
+STATS_FILE = "data/stats.json"
+STATS_EVERY = timedelta(minutes=55)
 REPO = os.environ.get("GITHUB_REPOSITORY", "")
 MAX_LATE = timedelta(hours=12)  # posts later than this are marked "missed", not posted
 STUCK_AFTER = timedelta(minutes=30)  # a post left "posting" this long is retried
@@ -478,6 +480,80 @@ def notify_tiktok(post):
         log(f"phone notification failed: {e}")
 
 
+# ---------------------------------------------------------------- analytics
+
+def ig_stats():
+    acct = ig_me()
+    tok = ig_token()
+    prof = http("GET", f"{ig_base()}/{acct['user_id']}?" + urllib.parse.urlencode(
+        {"fields": "followers_count,media_count", "access_token": tok}))
+    media = http("GET", f"{ig_base()}/{acct['user_id']}/media?" + urllib.parse.urlencode(
+        {"fields": "timestamp,like_count,comments_count", "limit": 50, "access_token": tok})).get("data") or []
+    since = now_utc() - timedelta(days=30)
+    recent = [m for m in media if datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00")) >= since]
+    return {"followers": prof.get("followers_count"), "posts": prof.get("media_count"),
+            "likes_30d": sum(m.get("like_count") or 0 for m in recent),
+            "comments_30d": sum(m.get("comments_count") or 0 for m in recent),
+            "posts_30d": len(recent)}
+
+
+def _num(x):
+    try:
+        return int(x or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def tiktok_stats():
+    acct = zernio_tiktok_account()
+    out = {"name": acct.get("name")}
+    today = now_utc().date()
+    frm = (today - timedelta(days=30)).isoformat()
+    try:
+        r = zernio("GET", "/accounts/follower-stats?" + urllib.parse.urlencode(
+            {"accountIds": acct["id"], "fromDate": frm, "toDate": today.isoformat(), "granularity": "daily"}))
+        a = (r.get("accounts") or [{}])[0]
+        out["followers"] = a.get("currentFollowers")
+        out["followers_growth_30d"] = a.get("growth")
+    except Exception as e:
+        out["followers_error"] = str(e)[:200]
+    try:
+        r = zernio("GET", "/analytics?" + urllib.parse.urlencode(
+            {"platform": "tiktok", "fromDate": frm, "toDate": today.isoformat(), "limit": 100}))
+        posts = r if isinstance(r, list) else (_first(r, "posts", "data", "items") or [])
+        an = [(p.get("analytics") or {}) for p in posts]
+        out.update({"views_30d": sum(_num(a.get("views")) for a in an),
+                    "likes_30d": sum(_num(a.get("likes")) for a in an),
+                    "comments_30d": sum(_num(a.get("comments")) for a in an),
+                    "shares_30d": sum(_num(a.get("shares")) for a in an),
+                    "posts_30d": len(posts)})
+    except Exception as e:
+        out["posts_error"] = str(e)[:200]
+    return out
+
+
+def collect_stats(force=False):
+    old = load(STATS_FILE, {})
+    if not force and old.get("updated_at") and \
+            now_utc() - datetime.fromisoformat(old["updated_at"]) < STATS_EVERY:
+        return
+    stats = {"updated_at": iso()}
+    for name, fn, needed in (("instagram", ig_stats, "IG_ACCESS_TOKEN"),
+                             ("tiktok", tiktok_stats, "ZERNIO_API_KEY")):
+        if not os.environ.get(needed):
+            continue
+        try:
+            stats[name] = fn()
+        except Exception as e:
+            stats[name] = {"error": str(e)[:300]}
+            log(f"{name} stats failed: {str(e)[:150]}")
+
+    def mutate(obj):
+        obj.clear()
+        obj.update(stats)
+    commit_change(STATS_FILE, mutate, "Update analytics")
+
+
 # ---------------------------------------------------------------- modes
 
 PLATFORMS = {"instagram": ig_publish_post, "tiktok": tt_publish}
@@ -612,7 +688,14 @@ def main():
     git("config", "user.name", "hoopdeck-scheduler")
     git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     if mode == "publish":
-        sys.exit(1 if publish() else 0)
+        failures = publish()
+        try:
+            collect_stats()
+        except Exception as e:
+            log(f"stats skipped: {str(e)[:150]}")
+        sys.exit(1 if failures else 0)
+    elif mode == "stats":
+        collect_stats(force=True)
     elif mode == "check":
         check()
     elif mode == "refresh":
