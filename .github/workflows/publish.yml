@@ -34,4 +34,6 @@ jobs:
           TIKTOK_AUTH_CODE: ${{ secrets.TIKTOK_AUTH_CODE }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           GH_PAT: ${{ secrets.GH_PAT }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ZERNIO_TIKTOK_ACCOUNT_ID: ${{ secrets.ZERNIO_TIKTOK_ACCOUNT_ID }}
         run: python3 scripts/publish.py "${{ inputs.mode || 'publish' }}"

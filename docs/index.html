@@ -92,7 +92,7 @@
 
       <label>Post to</label>
       <span class="chk"><input type="checkbox" id="pIG" checked> Instagram</span>
-      <span class="chk"><input type="checkbox" id="pTT" checked> TikTok (sent to your drafts)</span>
+      <span class="chk"><input type="checkbox" id="pTT" checked> <span id="ttLabel">TikTok</span></span>
 
       <div class="row">
         <div><label for="date">Date</label><input type="date" id="date"></div>
@@ -104,7 +104,7 @@
         <button class="btn ghost" id="nowBtn">Post now</button>
         <button class="btn ghost hidden" id="cancelEdit">Cancel edit</button>
       </div>
-      <p class="muted">Posts go out within about 15 minutes of the time you pick. TikTok gets the video in your inbox: open TikTok, add the caption and tap Post.</p>
+      <p class="muted" id="formHint">Posts go out within about 15 minutes of the time you pick.</p>
     </div>
   </section>
 
@@ -139,7 +139,15 @@
     </div>
 
     <div class="card">
-      <h2>TikTok</h2>
+      <h2>TikTok public posting (Zernio)</h2>
+      <p class="muted">Posts TikToks publicly with the caption, through Zernio (free for 2 accounts). Paste your Zernio API key. If you connected more than one TikTok in Zernio, also paste the HoopDeck account ID.</p>
+      <label>Zernio API key</label><input type="password" id="zKey">
+      <label>TikTok account ID in Zernio (optional)</label><input type="text" id="zAcct">
+      <p><button class="btn small" id="zSave">Save Zernio key</button></p>
+    </div>
+
+    <div class="card">
+      <h2>TikTok drafts (fallback, only if not using Zernio)</h2>
       <p class="muted">Redirect URI to paste into the TikTok developer app:<br><code id="redirectUri"></code></p>
       <label>Client key</label><input type="text" id="ttKey">
       <label>Client secret</label><input type="password" id="ttSecret">
@@ -185,6 +193,12 @@ let PAT = localStorage.getItem('hd_pat') || '';
 let posts = [];
 let draftMedia = [];   // {url, type, name, preview}
 let editingId = null;
+let TT_VIA = 'drafts';
+function applyTikTokMode() {
+  $('ttLabel').textContent = TT_VIA === 'zernio' ? 'TikTok' : 'TikTok (sent to your drafts)';
+  $('formHint').textContent = 'Posts go out within about 15 minutes of the time you pick.' +
+    (TT_VIA === 'zernio' ? '' : ' TikTok gets the video in your inbox: open TikTok, add the caption and tap Post.');
+}
 
 function toast(msg, ms = 3500) {
   const t = $('toast'); t.textContent = msg; t.style.display = 'block';
@@ -347,8 +361,10 @@ function validate(platforms) {
   if ($('caption').value.length > 2200) return 'Caption is over 2,200 characters.';
   if ((($('caption').value.match(/#[\w]+/g)) || []).length > 30) return 'Instagram allows at most 30 hashtags.';
   if (platforms.includes('instagram') && draftMedia.length > 10) return 'Instagram carousels allow at most 10 items.';
-  if (platforms.includes('tiktok') && (draftMedia.length !== 1 || draftMedia[0].type !== 'video'))
-    return 'TikTok needs exactly one video. Untick TikTok for photos or carousels.';
+  if (platforms.includes('tiktok') && TT_VIA !== 'zernio' && (draftMedia.length !== 1 || draftMedia[0].type !== 'video'))
+    return 'TikTok drafts need exactly one video. Untick TikTok for photos or carousels.';
+  if (platforms.includes('tiktok') && TT_VIA === 'zernio' && draftMedia.some(m => m.type === 'video') && draftMedia.length > 1)
+    return 'TikTok takes one video, or several photos. Not a mix.';
   return '';
 }
 async function submit(now) {
@@ -396,7 +412,7 @@ function postRow(p, history) {
     for (const pl of p.platforms) {
       const r = (p.results || {})[pl] || {};
       const name = pl === 'instagram' ? 'Instagram' : 'TikTok';
-      if (r.status === 'done') html += `<div>${pill(name, 'ok')} posted ${r.permalink ? `· <a href="${esc(r.permalink)}" target="_blank">view</a>` : ''}</div>`;
+      if (r.status === 'done') html += `<div>${pill(name, 'ok')} posted ${r.permalink ? `· <a href="${esc(r.permalink)}" target="_blank">view</a>` : ''}${r.note ? ` <span class="muted">(${esc(r.note)})</span>` : ''}</div>`;
       else if (r.status === 'sent') html += `<div>${pill(name, 'ok')} in your TikTok inbox. Open TikTok, paste the caption, tap Post.</div>`;
       else if (r.status === 'failed') html += `<div>${pill(name, 'bad')} <span class="err">${esc(r.error)}</span></div>`;
       else html += `<div>${pill(name)} not attempted</div>`;
@@ -414,7 +430,7 @@ function postRow(p, history) {
       await updatePosts(l => { const i = l.findIndex(q => q.id === p.id); if (i >= 0) l.splice(i, 1); }, `Delete post ${p.id}`); toast('Deleted'); });
   }
   if (history) {
-    if (p.platforms.includes('tiktok')) btn('Copy caption', async () => { await navigator.clipboard.writeText(p.caption); toast('Caption copied'); }, false);
+    if ((p.results || {}).tiktok?.status === 'sent') btn('Copy caption', async () => { await navigator.clipboard.writeText(p.caption); toast('Caption copied'); }, false);
     if (p.status !== 'done') btn('Retry failed', async () => {
       await updatePosts(l => { const x = l.find(q => q.id === p.id); if (x) { x.status = 'scheduled'; x.scheduled_at = new Date().toISOString(); } }, `Retry ${p.id}`);
       await dispatch('publish'); toast('Retrying now'); });
@@ -440,13 +456,14 @@ async function loadPosts() {
 // ------------------------------------------------------------------ settings
 async function loadStatus() {
   const { data: s } = await getJson(SCHED_REPO, 'data/status.json').catch(() => ({ data: null }));
+  if (s && s.tiktok && s.tiktok.via) { TT_VIA = s.tiktok.via; applyTikTokMode(); }
   const box = $('statusBox');
   if (!s || !s.checked_at) box.innerHTML = 'Not tested yet. Save your keys below, then press Test connections.';
   else {
     const line = (name, r, okText) => r ? `<div>${pill(name, r.ok ? 'ok' : 'bad')} ${r.ok ? esc(okText) : `<span class="err">${esc(r.error)}</span>`}</div>` : '';
     box.innerHTML = `<div class="muted">Last checked ${fmt(s.checked_at)}</div>` +
       line('Instagram', s.instagram, `connected as @${s.instagram?.username}`) +
-      line('TikTok', s.tiktok, `connected as ${s.tiktok?.name || 'your account'}`) +
+      line('TikTok', s.tiktok, `connected as ${s.tiktok?.name || 'your account'}${s.tiktok?.via === 'zernio' ? ' (public posts via Zernio)' : ' (drafts)'}`) +
       `<div>${pill('Token renewal', s.gh_pat ? 'ok' : 'bad')} ${s.gh_pat ? 'scheduler can save renewed logins' : '<span class="err">press "Save my token for the scheduler" below</span>'}</div>` +
       (s.ig_renew_error ? `<div class="err">Instagram renewal: ${esc(s.ig_renew_error)}</div>` : '');
   }
@@ -512,6 +529,12 @@ $('ttConnect').onclick = () => {
 };
 $('ntfyGen').onclick = () => $('ntfyTopic').value = randomTopic();
 $('ntfySave').onclick = () => { localStorage.setItem('hd_ntfy', $('ntfyTopic').value.trim()); saveSecretUI('NTFY_TOPIC', $('ntfyTopic').value, 'Phone alert topic'); };
+$('zSave').onclick = async () => {
+  if (!$('zKey').value.trim()) return toast('Paste your Zernio API key first');
+  await saveSecretUI('ZERNIO_API_KEY', $('zKey').value, 'Zernio key'); $('zKey').value = '';
+  if ($('zAcct').value.trim()) await saveSecretUI('ZERNIO_TIKTOK_ACCOUNT_ID', $('zAcct').value, 'TikTok account ID');
+  await dispatch('check'); toast('Saved. Testing connections, check back in a minute', 6000); setTimeout(loadStatus, 60000);
+};
 $('patToSecret').onclick = () => saveSecretUI('GH_PAT', PAT, 'GitHub token');
 $('signOut').onclick = signOut;
 
@@ -524,7 +547,8 @@ function boot() {
   $('redirectUri').textContent = REDIRECT_URI;
   $('ttKey').value = localStorage.getItem('hd_tt_key') || '';
   $('ntfyTopic').value = localStorage.getItem('hd_ntfy') || randomTopic();
-  resetForm(); show('new'); loadPosts(); handleTikTokReturn();
+  resetForm(); applyTikTokMode(); show('new'); loadPosts(); handleTikTokReturn();
+  getJson(SCHED_REPO, 'data/status.json').then(({ data }) => { if (data?.tiktok?.via) { TT_VIA = data.tiktok.via; applyTikTokMode(); } }).catch(() => {});
 }
 boot();
 setInterval(() => { if (PAT && !document.hidden) loadPosts(); }, 60000);

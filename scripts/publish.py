@@ -11,7 +11,8 @@ Modes:
 
 Secrets (set from the web page, stored as GitHub Actions secrets):
   IG_ACCESS_TOKEN, TIKTOK_CLIENT_KEY, TIKTOK_CLIENT_SECRET, TIKTOK_REFRESH_TOKEN,
-  TIKTOK_AUTH_CODE (only during connect), NTFY_TOPIC (optional), GH_PAT
+  TIKTOK_AUTH_CODE (only during connect), NTFY_TOPIC (optional), GH_PAT,
+  ZERNIO_API_KEY + ZERNIO_TIKTOK_ACCOUNT_ID (optional: public TikTok posting via Zernio)
 """
 import json
 import os
@@ -340,6 +341,93 @@ def tt_api(path, body):
     return r.get("data") or {}
 
 
+# ---------------------------------------------------------------- TikTok via Zernio
+# TikTok only lets audited apps post publicly, and it won't audit single-user tools.
+# Zernio is an audited TikTok partner: when ZERNIO_API_KEY is set, TikTok posts go
+# out publicly with their caption through Zernio instead of landing in drafts.
+
+ZERNIO_BASE = "https://zernio.com/api/v1"
+
+
+def zernio(method, path, body=None):
+    return http(method, f"{ZERNIO_BASE}{path}", json_body=body,
+                headers={"Authorization": f"Bearer {os.environ['ZERNIO_API_KEY']}"})
+
+
+def _first(d, *keys):
+    for k in keys:
+        if isinstance(d, dict) and d.get(k) not in (None, ""):
+            return d[k]
+    return None
+
+
+_zernio_acct = None
+
+
+def zernio_tiktok_account():
+    global _zernio_acct
+    if _zernio_acct:
+        return _zernio_acct
+    fixed = os.environ.get("ZERNIO_TIKTOK_ACCOUNT_ID")
+    r = zernio("GET", "/accounts")
+    items = r if isinstance(r, list) else (_first(r, "accounts", "data", "items") or [])
+    tiktok = [a for a in items if str(_first(a, "platform", "type") or "").lower() == "tiktok"]
+    if fixed:
+        match = [a for a in tiktok if fixed in (a.get("_id"), a.get("id"), a.get("accountId"))]
+        acct = match[0] if match else {"_id": fixed}
+    elif tiktok:
+        acct = tiktok[0]
+    else:
+        raise ApiError("no TikTok account connected in Zernio yet")
+    _zernio_acct = {"id": _first(acct, "_id", "id", "accountId"),
+                    "name": _first(acct, "username", "displayName", "name")}
+    return _zernio_acct
+
+
+def zernio_post_status(post):
+    plats = post.get("platforms") or []
+    p = plats[0] if plats else {}
+    return (str(_first(p, "status") or _first(post, "status") or "").lower(),
+            _first(p, "platformPostUrl", "url") or _first(post, "platformPostUrl"),
+            _first(p, "errorMessage", "error") or _first(post, "errorMessage", "error"))
+
+
+def tt_zernio_post(post):
+    media = post.get("media") or []
+    if not media:
+        raise RuntimeError("post has no media")
+    acct = zernio_tiktok_account()
+    body = {
+        "content": post.get("caption", ""),
+        "mediaItems": [{"type": m["type"], "url": m["url"]} for m in media],
+        "platforms": [{"platform": "tiktok", "accountId": acct["id"]}],
+        "tiktokSettings": {"privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True,
+                           "allow_duet": True, "allow_stitch": True,
+                           "content_preview_confirmed": True, "express_consent_given": True},
+        "publishNow": True,
+    }
+    r = zernio("POST", "/posts", body)
+    zpost = _first(r, "post") or r
+    post_id = _first(zpost, "_id", "id")
+    status, url, err = zernio_post_status(zpost)
+    deadline = time.time() + 300
+    while status not in ("published", "failed", "error") and post_id and time.time() < deadline:
+        time.sleep(15)
+        g = zernio("GET", f"/posts/{post_id}")
+        status, url, err = zernio_post_status(_first(g, "post") or g)
+    if status in ("failed", "error"):
+        raise ApiError(f"TikTok (via Zernio) failed: {err or 'no reason given'}")
+    if status != "published":
+        return {"status": "done", "zernio_id": post_id, "note": f"still {status or 'processing'} at Zernio"}
+    return {"status": "done", "zernio_id": post_id, "permalink": url}
+
+
+def tt_publish(post):
+    if os.environ.get("ZERNIO_API_KEY"):
+        return tt_zernio_post(post)
+    return tt_send_draft(post)
+
+
 def tt_send_draft(post):
     media = post.get("media") or []
     if len(media) != 1 or media[0]["type"] != "video":
@@ -392,7 +480,7 @@ def notify_tiktok(post):
 
 # ---------------------------------------------------------------- modes
 
-PLATFORMS = {"instagram": ig_publish_post, "tiktok": tt_send_draft}
+PLATFORMS = {"instagram": ig_publish_post, "tiktok": tt_publish}
 
 
 def is_due(p, now):
@@ -469,10 +557,14 @@ def check(extra=None):
     except Exception as e:
         status["instagram"] = {"ok": False, "error": str(e)[:300]}
     try:
-        r = http("GET", f"{TT_BASE}/user/info/?fields=display_name",
-                 headers={"Authorization": f"Bearer {tt_access_token()}"})
-        name = ((r.get("data") or {}).get("user") or {}).get("display_name")
-        status["tiktok"] = {"ok": True, "name": name}
+        if os.environ.get("ZERNIO_API_KEY"):
+            acct = zernio_tiktok_account()
+            status["tiktok"] = {"ok": True, "name": acct.get("name"), "via": "zernio"}
+        else:
+            r = http("GET", f"{TT_BASE}/user/info/?fields=display_name",
+                     headers={"Authorization": f"Bearer {tt_access_token()}"})
+            name = ((r.get("data") or {}).get("user") or {}).get("display_name")
+            status["tiktok"] = {"ok": True, "name": name, "via": "drafts"}
     except Exception as e:
         status["tiktok"] = {"ok": False, "error": str(e)[:300]}
     status["gh_pat"] = bool(os.environ.get("GH_PAT"))
