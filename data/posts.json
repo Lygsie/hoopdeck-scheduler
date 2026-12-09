@@ -48,26 +48,6 @@
       "results": {}
     },
     {
-      "id": "pmxfbyfle",
-      "scheduled_at": "2026-12-09T18:00:00+11:00",
-      "platforms": [
-        "instagram",
-        "tiktok"
-      ],
-      "title": "Three defensive calls",
-      "caption": "Your defence goes quiet the moment the ball moves. Teach them three calls. 🏀\n\n1️⃣ \"Ball!\" from the on-ball defender, so everyone knows the ball is covered\n2️⃣ \"Help!\" from the far-side defender sinking to the middle\n3️⃣ \"Screen!\" from the screener's defender, called early\n\nA talking defence is a connected defence. Make every player say one call at training until it's habit.\n\nPlan your plays and practices with HoopDeck 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
-      "media": [
-        {
-          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261208-2304-three-defensive-calls.mp4",
-          "type": "video",
-          "name": "20261208-2304-three-defensive-calls.mp4"
-        }
-      ],
-      "status": "scheduled",
-      "created_at": "2026-12-08T23:28:22.130Z",
-      "results": {}
-    },
-    {
       "id": "pdec11",
       "scheduled_at": "2026-12-11T18:00:00+11:00",
       "platforms": [
@@ -365,6 +345,26 @@
       ],
       "status": "scheduled",
       "created_at": "2026-12-08T23:55:00Z",
+      "results": {}
+    },
+    {
+      "id": "pdec09",
+      "scheduled_at": "2026-12-09T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Show them the 5 spots",
+      "caption": "Stop yelling \"spread out\". Show them the 5 spots. 🏀\n\nEvery kid runs to the ball because nobody's told them where to stand. Give them five spots: the top, two wings, two corners.\n\nFill the spots and every pass is open. Teach it in one drill: call a spot, they sprint to it, ball moves, refill.\n\nDraw it up on the HoopDeck coach board, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/test-5-spots.mp4",
+          "type": "video",
+          "name": "test-5-spots.mp4"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-09T00:08:00Z",
       "results": {}
     }
   ]
