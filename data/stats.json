@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T12:45:31+00:00",
+  "updated_at": "2026-12-16T13:45:30+00:00",
   "instagram": {
     "followers": 0,
     "posts": 25,
@@ -9,12 +9,12 @@
   },
   "tiktok": {
     "name": "hoopdeck.app",
-    "followers": 28,
-    "followers_growth_30d": 24,
-    "views_30d": 10736,
-    "likes_30d": 246,
+    "followers": 29,
+    "followers_growth_30d": 25,
+    "views_30d": 11073,
+    "likes_30d": 262,
     "comments_30d": 1,
-    "shares_30d": 2,
+    "shares_30d": 3,
     "posts_30d": 18
   }
 }
