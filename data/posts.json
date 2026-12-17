@@ -220,7 +220,14 @@
       ],
       "status": "posting",
       "created_at": "2026-12-08T23:55:00Z",
-      "results": {},
+      "results": {
+        "instagram": {
+          "status": "done",
+          "id": "18207832102331180",
+          "permalink": "https://www.instagram.com/reel/DhCl-OqpTks/",
+          "at": "2026-12-17T07:01:36+00:00"
+        }
+      },
       "posting_started": "2026-12-17T07:00:53+00:00"
     },
     {
