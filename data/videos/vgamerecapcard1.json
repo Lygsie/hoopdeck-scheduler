@@ -1,0 +1,80 @@
+{
+  "id": "vgamerecapcard1",
+  "idea": "Free: game recap card (made in chat)",
+  "title": "Free: game recap card",
+  "slug": "game-recap-card",
+  "mode": "render",
+  "spec": {
+    "title": "Game recap card",
+    "scenes": [
+      {
+        "court": false,
+        "headline": "\"What was the score?\" in the group chat. Again.",
+        "sub": "Send one picture instead."
+      },
+      {
+        "court": true,
+        "headline": "Final buzzer",
+        "sub": "Win, lose or draw, there's a story to tell",
+        "offense": {
+          "1": "top",
+          "2": "left_wing",
+          "3": "right_wing",
+          "4": "left_corner",
+          "5": "right_block"
+        },
+        "defense": "auto",
+        "ball": "1",
+        "actions": [
+          {
+            "step": 1,
+            "type": "pass",
+            "from": "1",
+            "to": "3"
+          },
+          {
+            "step": 2,
+            "type": "cut",
+            "who": "5",
+            "to": "rim"
+          },
+          {
+            "step": 3,
+            "type": "pass",
+            "from": "3",
+            "to": "5"
+          },
+          {
+            "step": 4,
+            "type": "shot",
+            "who": "5"
+          }
+        ]
+      },
+      {
+        "court": false,
+        "headline": "Make a game recap card",
+        "sub": "Final score, player of the game and the box score."
+      },
+      {
+        "court": false,
+        "headline": "Juniors stay private",
+        "sub": "Short names by default: Jack T., not full surnames."
+      },
+      {
+        "court": false,
+        "headline": "Free for every coach",
+        "sub": "Make one in a minute at hoopdeck.app"
+      }
+    ]
+  },
+  "caption": "\"What was the score?\" in the group chat. Again. 📸\n\nSend one picture instead. HoopDeck makes a game recap card in about a minute:\n✅ Final score\n✅ Player of the game\n✅ The box score\n\nShort names by default (Jack T., not full surnames), so your juniors stay private.\n\nFree for every coach, no Pro needed 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "status": "done",
+  "created_at": "2026-12-18T08:53:07Z",
+  "error": null,
+  "updated_at": "2026-12-18T08:53:07Z",
+  "video_url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261220-game-recap-card.mp4",
+  "video_name": "20261220-game-recap-card.mp4",
+  "scheduled_post_id": "pdec20",
+  "scheduled_on": "2026-12-18T08:53:07Z"
+}

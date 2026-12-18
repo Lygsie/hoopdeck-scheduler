@@ -1,0 +1,144 @@
+{
+  "id": "vtriplethreat1",
+  "idea": "Triple threat (made in chat)",
+  "title": "Triple threat",
+  "slug": "triple-threat",
+  "mode": "render",
+  "spec": {
+    "title": "Triple threat",
+    "scenes": [
+      {
+        "court": false,
+        "headline": "Kids catch it and dribble straight away?",
+        "sub": "Teach triple threat."
+      },
+      {
+        "court": true,
+        "headline": "Catch and face the ring",
+        "sub": "Ball on the hip. Now they can shoot, pass or drive.",
+        "offense": {
+          "1": "top",
+          "2": "left_wing",
+          "3": "right_wing",
+          "4": "left_corner",
+          "5": "right_block"
+        },
+        "defense": "auto",
+        "ball": "1",
+        "actions": [
+          {
+            "step": 1,
+            "type": "pass",
+            "from": "1",
+            "to": "2"
+          },
+          {
+            "step": 2,
+            "type": "call",
+            "who": "2",
+            "text": "Triple threat!"
+          }
+        ]
+      },
+      {
+        "court": true,
+        "headline": "Got space? Shoot it",
+        "sub": "Feet set, eyes on the ring",
+        "actions": [
+          {
+            "step": 1,
+            "type": "shot",
+            "who": "2"
+          }
+        ]
+      },
+      {
+        "court": true,
+        "headline": "Defender too close? Drive",
+        "sub": "Rip low and go past the front foot",
+        "offense": {
+          "1": "top",
+          "2": "left_wing",
+          "3": "right_wing",
+          "4": "left_corner",
+          "5": "right_block"
+        },
+        "ball": "2",
+        "actions": [
+          {
+            "step": 1,
+            "type": "dribble",
+            "who": "2",
+            "to": [
+              19,
+              10
+            ],
+            "via": [
+              13,
+              13
+            ]
+          },
+          {
+            "step": 2,
+            "type": "shot",
+            "who": "2"
+          }
+        ]
+      },
+      {
+        "court": true,
+        "headline": "Help comes? Pass",
+        "sub": "Someone's open when the help leaves",
+        "offense": {
+          "1": "top",
+          "2": "left_wing",
+          "3": "right_wing",
+          "4": "left_corner",
+          "5": "right_block"
+        },
+        "ball": "2",
+        "actions": [
+          {
+            "step": 1,
+            "type": "dribble",
+            "who": "2",
+            "to": [
+              16,
+              12
+            ]
+          },
+          {
+            "step": 2,
+            "type": "pass",
+            "from": "2",
+            "to": "4"
+          },
+          {
+            "step": 3,
+            "type": "shot",
+            "who": "4"
+          }
+        ]
+      },
+      {
+        "court": false,
+        "headline": "Drill: catch, face, read",
+        "sub": "Partners pass. Catch on two feet, face up, then shoot, drive or pass."
+      },
+      {
+        "court": false,
+        "headline": "Plan your training on HoopDeck",
+        "sub": "Free at hoopdeck.app"
+      }
+    ]
+  },
+  "caption": "Kids catch it and dribble straight away? Teach triple threat. 🏀\n\nCatch on two feet, face the ring, ball on the hip. Now they've got three options:\n1️⃣ Got space? Shoot it.\n2️⃣ Defender too close? Rip low and drive.\n3️⃣ Help comes? Pass to whoever they left.\n\nDrill it in pairs: pass, catch, face up, read. Ten reps each, then add a defender.\n\nPlan your training on HoopDeck, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "status": "done",
+  "created_at": "2026-12-18T08:53:07Z",
+  "error": null,
+  "updated_at": "2026-12-18T08:53:07Z",
+  "video_url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261219-triple-threat.mp4",
+  "video_name": "20261219-triple-threat.mp4",
+  "scheduled_post_id": "pdec19",
+  "scheduled_on": "2026-12-18T08:53:07Z"
+}

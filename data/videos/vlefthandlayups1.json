@@ -1,0 +1,102 @@
+{
+  "id": "vlefthandlayups1",
+  "idea": "Left side, left hand (made in chat)",
+  "title": "Left side, left hand",
+  "slug": "left-hand-layups",
+  "mode": "render",
+  "spec": {
+    "title": "Left-hand layups",
+    "scenes": [
+      {
+        "court": false,
+        "headline": "Every layup off the right hand?",
+        "sub": "Defenders work that out fast."
+      },
+      {
+        "court": true,
+        "headline": "Left side, left hand",
+        "sub": "Outside hand, away from the defender",
+        "offense": {
+          "2": "left_wing"
+        },
+        "defense": {
+          "X2": [
+            23,
+            12
+          ]
+        },
+        "ball": "2",
+        "actions": [
+          {
+            "step": 1,
+            "type": "dribble",
+            "who": "2",
+            "to": [
+              20,
+              8
+            ],
+            "via": [
+              13,
+              13
+            ]
+          },
+          {
+            "step": 2,
+            "type": "shot",
+            "who": "2"
+          }
+        ]
+      },
+      {
+        "court": false,
+        "headline": "Footwork: left, right, up",
+        "sub": "Jump off the right foot. Left knee and left hand go up together."
+      },
+      {
+        "court": true,
+        "headline": "Drill: two lines, both sides",
+        "sub": "Right side, right hand. Left side, left hand.",
+        "offense": {
+          "1": "right_wing",
+          "2": "left_half"
+        },
+        "defense": "none",
+        "ball": "1",
+        "actions": [
+          {
+            "step": 1,
+            "type": "dribble",
+            "who": "1",
+            "to": [
+              30,
+              8
+            ],
+            "via": [
+              37,
+              13
+            ]
+          },
+          {
+            "step": 2,
+            "type": "shot",
+            "who": "1"
+          }
+        ]
+      },
+      {
+        "court": false,
+        "headline": "Ten makes each side before they leave",
+        "sub": "Plan your sessions free at hoopdeck.app"
+      }
+    ]
+  },
+  "caption": "Every layup off the right hand? Defenders work that out fast. 🏀\n\nLeft side, left hand. The outside hand keeps the ball away from the defender.\nFootwork: left, right, up. Jump off the right foot, left knee and left hand go up together.\n\nDrill: two lines, one each side. Right side, right hand. Left side, left hand. Ten makes each side before anyone goes home.\n\nPlan your sessions on HoopDeck, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "status": "done",
+  "created_at": "2026-12-18T08:53:07Z",
+  "error": null,
+  "updated_at": "2026-12-18T08:53:07Z",
+  "video_url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261226-left-hand-layups.mp4",
+  "video_name": "20261226-left-hand-layups.mp4",
+  "scheduled_post_id": "pdec26",
+  "scheduled_on": "2026-12-18T08:53:07Z"
+}

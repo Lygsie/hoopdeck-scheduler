@@ -28,6 +28,41 @@
       "finished_at": "2026-12-08T07:09:40+00:00"
     },
     {
+      "id": "pdec09",
+      "scheduled_at": "2026-12-09T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Show them the 5 spots",
+      "caption": "Stop yelling \"spread out\". Show them the 5 spots. 🏀\n\nEvery kid runs to the ball because nobody's told them where to stand. Give them five spots: the top, two wings, two corners.\n\nFill the spots and every pass is open. Teach it in one drill: call a spot, they sprint to it, ball moves, refill.\n\nDraw it up on the HoopDeck coach board, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/test-5-spots.mp4",
+          "type": "video",
+          "name": "test-5-spots.mp4"
+        }
+      ],
+      "status": "done",
+      "created_at": "2026-12-09T00:08:00Z",
+      "results": {
+        "instagram": {
+          "status": "done",
+          "id": "18354979744281274",
+          "permalink": "https://www.instagram.com/reel/Dgt_mzEM23c/",
+          "at": "2026-12-09T07:01:35+00:00"
+        },
+        "tiktok": {
+          "status": "done",
+          "zernio_id": "6b18fcd10855ff499ed356b5",
+          "permalink": null,
+          "at": "2026-12-09T07:01:55+00:00"
+        }
+      },
+      "posting_started": "2026-12-09T07:00:50+00:00",
+      "finished_at": "2026-12-09T07:01:57+00:00"
+    },
+    {
       "id": "pmxfbu4p1",
       "scheduled_at": "2026-12-10T18:00:00+11:00",
       "platforms": [
@@ -273,6 +308,46 @@
       "finished_at": "2026-12-18T07:02:06+00:00"
     },
     {
+      "id": "pdec19",
+      "scheduled_at": "2026-12-19T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Triple threat",
+      "caption": "Kids catch it and dribble straight away? Teach triple threat. 🏀\n\nCatch on two feet, face the ring, ball on the hip. Now they've got three options:\n1️⃣ Got space? Shoot it.\n2️⃣ Defender too close? Rip low and drive.\n3️⃣ Help comes? Pass to whoever they left.\n\nDrill it in pairs: pass, catch, face up, read. Ten reps each, then add a defender.\n\nPlan your training on HoopDeck, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261219-triple-threat.mp4",
+          "type": "video",
+          "name": "20261219-triple-threat.mp4"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-18T08:53:07Z",
+      "results": {}
+    },
+    {
+      "id": "pdec20",
+      "scheduled_at": "2026-12-20T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Free: game recap card",
+      "caption": "\"What was the score?\" in the group chat. Again. 📸\n\nSend one picture instead. HoopDeck makes a game recap card in about a minute:\n✅ Final score\n✅ Player of the game\n✅ The box score\n\nShort names by default (Jack T., not full surnames), so your juniors stay private.\n\nFree for every coach, no Pro needed 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261220-game-recap-card.mp4",
+          "type": "video",
+          "name": "20261220-game-recap-card.mp4"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-18T08:53:07Z",
+      "results": {}
+    },
+    {
       "id": "pdec21",
       "scheduled_at": "2026-12-21T18:00:00+11:00",
       "platforms": [
@@ -373,6 +448,46 @@
       "results": {}
     },
     {
+      "id": "pdec26",
+      "scheduled_at": "2026-12-26T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Left side, left hand",
+      "caption": "Every layup off the right hand? Defenders work that out fast. 🏀\n\nLeft side, left hand. The outside hand keeps the ball away from the defender.\nFootwork: left, right, up. Jump off the right foot, left knee and left hand go up together.\n\nDrill: two lines, one each side. Right side, right hand. Left side, left hand. Ten makes each side before anyone goes home.\n\nPlan your sessions on HoopDeck, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261226-left-hand-layups.mp4",
+          "type": "video",
+          "name": "20261226-left-hand-layups.mp4"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-18T08:53:07Z",
+      "results": {}
+    },
+    {
+      "id": "pdec27",
+      "scheduled_at": "2026-12-27T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Pro: parent page",
+      "caption": "Same questions in the group chat every week? \"What time? Which court? Did we win?\" 📱\n\nSend families one HoopDeck team link instead:\n✅ Schedule and results\n✅ Team and player stats\n✅ You choose which sections they see\n\nNo app or login for parents. They tap the link and it's all there. Answer once, then get back to coaching.\n\nHoopDeck Pro is $6 a month, first 7 days free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261227-parent-page.mp4",
+          "type": "video",
+          "name": "20261227-parent-page.mp4"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-18T08:53:07Z",
+      "results": {}
+    },
+    {
       "id": "pdec28",
       "scheduled_at": "2026-12-28T18:00:00+11:00",
       "platforms": [
@@ -451,41 +566,6 @@
       "status": "scheduled",
       "created_at": "2026-12-08T23:55:00Z",
       "results": {}
-    },
-    {
-      "id": "pdec09",
-      "scheduled_at": "2026-12-09T18:00:00+11:00",
-      "platforms": [
-        "instagram",
-        "tiktok"
-      ],
-      "title": "Show them the 5 spots",
-      "caption": "Stop yelling \"spread out\". Show them the 5 spots. 🏀\n\nEvery kid runs to the ball because nobody's told them where to stand. Give them five spots: the top, two wings, two corners.\n\nFill the spots and every pass is open. Teach it in one drill: call a spot, they sprint to it, ball moves, refill.\n\nDraw it up on the HoopDeck coach board, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
-      "media": [
-        {
-          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/test-5-spots.mp4",
-          "type": "video",
-          "name": "test-5-spots.mp4"
-        }
-      ],
-      "status": "done",
-      "created_at": "2026-12-09T00:08:00Z",
-      "results": {
-        "instagram": {
-          "status": "done",
-          "id": "18354979744281274",
-          "permalink": "https://www.instagram.com/reel/Dgt_mzEM23c/",
-          "at": "2026-12-09T07:01:35+00:00"
-        },
-        "tiktok": {
-          "status": "done",
-          "zernio_id": "6b18fcd10855ff499ed356b5",
-          "permalink": null,
-          "at": "2026-12-09T07:01:55+00:00"
-        }
-      },
-      "posting_started": "2026-12-09T07:00:50+00:00",
-      "finished_at": "2026-12-09T07:01:57+00:00"
     }
   ]
 }

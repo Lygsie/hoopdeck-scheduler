@@ -1,0 +1,85 @@
+{
+  "id": "vparentpage1",
+  "idea": "Pro: parent page (made in chat)",
+  "title": "Pro: parent page",
+  "slug": "parent-page",
+  "mode": "render",
+  "spec": {
+    "title": "Parent page",
+    "scenes": [
+      {
+        "court": false,
+        "headline": "Same questions in the group chat every week?",
+        "sub": "What time? Which court? Did we win?"
+      },
+      {
+        "court": false,
+        "headline": "Send families one team link",
+        "sub": "Schedule, results and stats, always up to date."
+      },
+      {
+        "court": true,
+        "headline": "Answer once. Then coach.",
+        "sub": "",
+        "offense": {
+          "1": "top",
+          "2": "left_wing",
+          "3": "right_wing",
+          "4": "left_corner",
+          "5": "right_block"
+        },
+        "defense": "auto",
+        "ball": "1",
+        "actions": [
+          {
+            "step": 1,
+            "type": "pass",
+            "from": "1",
+            "to": "2"
+          },
+          {
+            "step": 2,
+            "type": "cut",
+            "who": "3",
+            "to": "right_elbow"
+          },
+          {
+            "step": 3,
+            "type": "pass",
+            "from": "2",
+            "to": "4"
+          },
+          {
+            "step": 4,
+            "type": "shot",
+            "who": "4"
+          }
+        ]
+      },
+      {
+        "court": false,
+        "headline": "You pick what parents see",
+        "sub": "Turn sections on or off whenever you like."
+      },
+      {
+        "court": false,
+        "headline": "No app or login for parents",
+        "sub": "They tap the link and it's all there."
+      },
+      {
+        "court": false,
+        "headline": "HoopDeck Pro: $6 a month",
+        "sub": "First 7 days free at hoopdeck.app"
+      }
+    ]
+  },
+  "caption": "Same questions in the group chat every week? \"What time? Which court? Did we win?\" 📱\n\nSend families one HoopDeck team link instead:\n✅ Schedule and results\n✅ Team and player stats\n✅ You choose which sections they see\n\nNo app or login for parents. They tap the link and it's all there. Answer once, then get back to coaching.\n\nHoopDeck Pro is $6 a month, first 7 days free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "status": "done",
+  "created_at": "2026-12-18T08:53:07Z",
+  "error": null,
+  "updated_at": "2026-12-18T08:53:07Z",
+  "video_url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261227-parent-page.mp4",
+  "video_name": "20261227-parent-page.mp4",
+  "scheduled_post_id": "pdec27",
+  "scheduled_on": "2026-12-18T08:53:07Z"
+}
