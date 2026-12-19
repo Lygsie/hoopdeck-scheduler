@@ -3,100 +3,114 @@
   "idea": "Left side, left hand (made in chat)",
   "title": "Left side, left hand",
   "slug": "left-hand-layups",
-  "mode": "render",
+  "mode": "ship-video-maker",
   "spec": {
-    "title": "Left-hand layups",
+    "hook": "Every layup off the right hand?",
     "scenes": [
       {
-        "court": false,
-        "headline": "Every layup off the right hand?",
-        "sub": "Defenders work that out fast."
-      },
-      {
-        "court": true,
-        "headline": "Left side, left hand",
-        "sub": "Outside hand, away from the defender",
+        "text": "Defenders work that out fast",
         "offense": {
-          "2": "left_wing"
+          "2": [
+            2.4,
+            5.6
+          ]
         },
         "defense": {
-          "X2": [
-            23,
-            12
+          "2": [
+            3.5,
+            5.0
           ]
         },
         "ball": "2",
-        "actions": [
+        "arrows": [
           {
-            "step": 1,
-            "type": "dribble",
-            "who": "2",
-            "to": [
-              20,
-              8
+            "from": [
+              2.4,
+              5.6
             ],
-            "via": [
-              13,
-              13
-            ]
-          },
-          {
-            "step": 2,
-            "type": "shot",
-            "who": "2"
+            "to": [
+              6.1,
+              2.0
+            ],
+            "type": "dribble"
           }
         ]
       },
       {
-        "court": false,
-        "headline": "Footwork: left, right, up",
-        "sub": "Jump off the right foot. Left knee and left hand go up together."
-      },
-      {
-        "court": true,
-        "headline": "Drill: two lines, both sides",
-        "sub": "Right side, right hand. Left side, left hand.",
+        "text": "Left side, left hand",
+        "body": "Outside hand, so the defender can't reach the ball",
         "offense": {
-          "1": "right_wing",
-          "2": "left_half"
+          "2": [
+            6.1,
+            2.0
+          ]
         },
-        "defense": "none",
+        "defense": {
+          "2": [
+            7.4,
+            3.1
+          ]
+        }
+      },
+      {
+        "court": false,
+        "text": "Footwork: left, right, up",
+        "body": "Jump off the right foot. Left knee and left hand go up together."
+      },
+      {
+        "text": "Drill: two lines, one each side",
+        "body": "Right side, right hand. Left side, left hand.",
+        "offense": {
+          "2": [
+            2.4,
+            5.6
+          ],
+          "1": [
+            12.6,
+            5.6
+          ]
+        },
+        "defense": {
+          "2": null
+        },
         "ball": "1",
-        "actions": [
+        "arrows": [
           {
-            "step": 1,
-            "type": "dribble",
-            "who": "1",
-            "to": [
-              30,
-              8
+            "from": [
+              12.6,
+              5.6
             ],
-            "via": [
-              37,
-              13
-            ]
-          },
-          {
-            "step": 2,
-            "type": "shot",
-            "who": "1"
+            "to": [
+              8.9,
+              2.0
+            ],
+            "type": "dribble"
           }
         ]
       },
       {
-        "court": false,
-        "headline": "Ten makes each side before they leave",
-        "sub": "Plan your sessions free at hoopdeck.app"
+        "offense": {
+          "1": [
+            8.9,
+            2.0
+          ]
+        },
+        "text": "Ten makes each side before anyone goes home",
+        "seconds": 3
       }
-    ]
+    ],
+    "cta": {
+      "line1": "Plan your sessions free",
+      "line2": "hoopdeck.app"
+    }
   },
   "caption": "Every layup off the right hand? Defenders work that out fast. 🏀\n\nLeft side, left hand. The outside hand keeps the ball away from the defender.\nFootwork: left, right, up. Jump off the right foot, left knee and left hand go up together.\n\nDrill: two lines, one each side. Right side, right hand. Left side, left hand. Ten makes each side before anyone goes home.\n\nPlan your sessions on HoopDeck, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
   "status": "done",
   "created_at": "2026-12-18T08:53:07Z",
   "error": null,
   "updated_at": "2026-12-18T08:53:07Z",
-  "video_url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261226-left-hand-layups.mp4",
-  "video_name": "20261226-left-hand-layups.mp4",
+  "video_url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261226-left-hand-layups-v2.mp4",
+  "video_name": "20261226-left-hand-layups-v2.mp4",
   "scheduled_post_id": "pdec26",
   "scheduled_on": "2026-12-18T08:53:07Z"
 }
