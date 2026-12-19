@@ -343,6 +343,26 @@
       "finished_at": "2026-12-19T07:02:02+00:00"
     },
     {
+      "id": "pdec19b",
+      "scheduled_at": "2026-12-19T19:30:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Triple threat (fixed)",
+      "caption": "Kids catch it and dribble straight away? Teach triple threat. 🏀\n\nCatch on two feet, face the ring, ball on the hip. Now they've got three options:\n1️⃣ Got space? Shoot it.\n2️⃣ Defender too close? Rip low and drive.\n3️⃣ Help comes? Pass to whoever they left.\n\nDrill it in pairs: pass, catch, face up, read. Ten reps each, then add a defender.\n\nPlan your training on HoopDeck, free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261219-triple-threat-v2.mp4",
+          "type": "video",
+          "name": "20261219-triple-threat-v2.mp4"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-19T07:20:47Z",
+      "results": {}
+    },
+    {
       "id": "pdec20",
       "scheduled_at": "2026-12-20T18:00:00+11:00",
       "platforms": [
