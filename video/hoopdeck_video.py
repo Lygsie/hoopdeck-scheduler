@@ -445,7 +445,12 @@ def render(spec, out):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                           "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
+    cover_img = None
+    if spec.get("cover"):  # first frame = the cover, so TikTok and the grid show it
+        import cover as _cv; cpath = os.path.join(tmpd, "cover.jpg"); _cv.make(spec, cpath)
+        cover_img = np.asarray(Image.open(cpath).convert("RGB")).tobytes()
     for k in range(int(total*FPS)):
+        if k == 0 and cover_img: p.stdin.write(cover_img); continue
         p.stdin.write(np.asarray(render_frame(spec, ctx, k/FPS).convert("RGB")).tobytes())
     p.stdin.close(); p.wait()
     if p.returncode: raise SystemExit("ffmpeg video failed")

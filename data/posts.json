@@ -463,9 +463,10 @@
       "caption": "3 passes. Only 1 is safe. Which one are you throwing? 🏀\n\nComment A, B or C before you watch the reveal 👇 No changing your answer.\n\nTeach your juniors to read the defender before they pass: if a defender is in the line, the ball's gone.\n\nDraw your own plays free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
       "media": [
         {
-          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261221-3-passes.mp4",
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20261221-3-passes-v2.mp4",
           "type": "video",
-          "name": "20261221-3-passes.mp4"
+          "name": "20261221-3-passes-v2.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20261221-3-passes.jpg"
         }
       ],
       "status": "scheduled",

@@ -187,5 +187,21 @@
   ],
   "line2": "hoopdeck.app",
   "question": "Did you pick A? Be honest."
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Basketball IQ test",
+  "title": "Only 1 pass is safe",
+  "accent": [
+   "1",
+   "safe"
+  ],
+  "court_at": 2.4,
+  "court_crop": [
+   0,
+   700
+  ],
+  "tag": "A B C",
+  "tag_side": "left"
  }
 }
