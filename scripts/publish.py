@@ -246,10 +246,20 @@ def ig_publish_post(post):
         if m["type"] == "video":
             params = {"media_type": "REELS", "video_url": m["url"], "caption": caption,
                       "share_to_feed": "true"}
+            if m.get("cover"):
+                params["cover_url"] = m["cover"]  # custom cover image (public JPEG)
         else:
             params = {"image_url": m["url"], "caption": caption}
-        creation_id = ig_create(ig_id, params)
-        ig_wait(creation_id)
+        try:
+            creation_id = ig_create(ig_id, params)
+            ig_wait(creation_id)
+        except Exception as e:
+            if "cover_url" not in params:
+                raise
+            print(f"cover image rejected ({e}); posting without it", flush=True)
+            params.pop("cover_url")
+            creation_id = ig_create(ig_id, params)
+            ig_wait(creation_id)
     else:
         children = []
         for m in media:
