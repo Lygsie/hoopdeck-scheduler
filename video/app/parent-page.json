@@ -113,5 +113,21 @@
   "line2": "hoopdeck.app/upgrade",
   "sub": "Cancel anytime. A$6 a month after that.",
   "question": "How many 'what time's the game' texts do you get a week?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Pro coach tool",
+  "title": "End the group chat questions",
+  "accent": [
+   "group",
+   "chat"
+  ],
+  "image": "parent_view.png",
+  "image_crop": [
+   0,
+   0,
+   500,
+   560
+  ]
  }
 }

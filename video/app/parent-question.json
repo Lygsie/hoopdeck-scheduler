@@ -147,5 +147,20 @@
   "line2": "hoopdeck.app/upgrade",
   "sub": "Cancel anytime. A$6 a month after that.",
   "question": "Had a parent ask how their kid's really going?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Pro coach tool",
+  "title": "Parent asks why their kid sat?",
+  "accent": [
+   "sat?"
+  ],
+  "image": "mia.png",
+  "image_crop": [
+   60,
+   30,
+   770,
+   510
+  ]
  }
 }

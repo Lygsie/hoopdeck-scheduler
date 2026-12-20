@@ -10,7 +10,9 @@ cover block:
   accent:  title words drawn in the accent colour
   court_at: seconds into the video to grab the court picture from (omit for no court)
   court_crop: [top, bottom] in court pixels to keep (default [0, 640])
-  tag:     big round sticker on the court, e.g. "A B C?" or "2s"
+  court_box: [x0, y0, x1, y1] in court metres, to zoom in on where the players are
+  tag:     big round sticker on the court, e.g. "A B C?" or "2s" (tag_side "left" moves it)
+  image:   instead of court_at, an app screenshot (path relative to the spec), optional image_crop [x0,y0,x1,y1]
 """
 import sys, json, math
 from PIL import Image, ImageDraw, ImageFilter
@@ -61,17 +63,26 @@ def make(spec, out):
         d.rounded_rectangle((W/2 - tw_/2 - 36, y, W/2 + tw_/2 + 36, y + 86), 43, fill=pill_bg)
         d.text((W/2 - tw_/2, y + 14), k, font=f, fill=pill_fg); y += 130
     y = title_block(base, cv["title"], cv.get("accent", []), fg, ac, y) + 60
+    pic = None
     if cv.get("court_at") is not None:
         ctx = hv.context(spec); fr = hv.render_frame(spec, ctx, cv["court_at"])
         top, bot = cv.get("court_crop", [0, 640])
-        court = fr.crop((hv.CX0, hv.CY0 + top, hv.CX0 + hv.CW, hv.CY0 + bot)).convert("RGBA")
-        sc = 880 / court.width; court = court.resize((880, int(court.height * sc)), Image.LANCZOS)
+        bx = cv.get("court_box")  # metres [x0, y0, x1, y1] to zoom in on the players
+        if bx: pic = fr.crop((int(hv.CX0 + bx[0]*hv.CS), int(hv.CY0 + bx[1]*hv.CS), int(hv.CX0 + bx[2]*hv.CS), int(hv.CY0 + bx[3]*hv.CS))).convert("RGBA")
+        else: pic = fr.crop((hv.CX0, hv.CY0 + top, hv.CX0 + hv.CW, hv.CY0 + bot)).convert("RGBA")
+    elif cv.get("image"):
+        import os
+        pic = Image.open(os.path.join(cv.get("_dir", "."), cv["image"])).convert("RGBA")
+        if cv.get("image_crop"): pic = pic.crop(tuple(cv["image_crop"]))
+    if pic is not None:
+        maxw, maxh_ = 880, 1640 - y - 24
+        sc = min(maxw / pic.width, maxh_ / pic.height); court = pic.resize((int(pic.width*sc), int(pic.height*sc)), Image.LANCZOS)
         m = Image.new("L", court.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, *court.size), 34, fill=255)
         court.putalpha(m)
         frame = Image.new("RGBA", (court.width + 24, court.height + 24), (0, 0, 0, 0))
         ImageDraw.Draw(frame).rounded_rectangle((0, 0, *frame.size), 44, fill=hv.WHITE + (255,))
         frame.alpha_composite(court, (12, 12))
-        frame = frame.rotate(-3, resample=Image.BICUBIC, expand=True)
+        frame = frame.rotate(cv.get("tilt", -3), resample=Image.BICUBIC, expand=True)
         sh = Image.new("RGBA", frame.size, (0, 0, 0, 0)); sh.putalpha(frame.split()[3].point(lambda a: a * 0.45))
         sh = sh.filter(ImageFilter.GaussianBlur(18))
         maxh = 1680 - y;
@@ -90,4 +101,5 @@ def make(spec, out):
 
 
 if __name__ == "__main__":
-    make(json.load(open(sys.argv[1])), sys.argv[2])
+    import os
+    sp = json.load(open(sys.argv[1])); sp["cover"]["_dir"] = os.path.dirname(os.path.abspath(sys.argv[1])); make(sp, sys.argv[2])

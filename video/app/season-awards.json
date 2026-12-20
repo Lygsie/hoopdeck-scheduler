@@ -119,5 +119,15 @@
   "line2": "hoopdeck.app/upgrade",
   "sub": "Cancel anytime. A$6 a month after that.",
   "question": "Who picks your MVP: the stats or the coach?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "Awards night",
+  "title": "Can you back up your MVP?",
+  "accent": [
+   "MVP?"
+  ],
+  "image": "card_mvp_2x.png",
+  "tilt": 3
  }
 }

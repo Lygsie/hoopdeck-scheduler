@@ -130,5 +130,20 @@
   "line2": "hoopdeck.app/upgrade",
   "sub": "Cancel anytime. A$6 a month after that.",
   "question": "Who keeps the stats for your team?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "Pro coach tool",
+  "title": "Can't coach and keep stats?",
+  "accent": [
+   "stats?"
+  ],
+  "image": "live_final.jpg",
+  "image_crop": [
+   70,
+   0,
+   780,
+   450
+  ]
  }
 }

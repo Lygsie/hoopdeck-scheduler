@@ -126,5 +126,25 @@
   ],
   "line2": "hoopdeck.app",
   "question": "What's your go-to passing drill? Tell us below."
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "Passing drill",
+  "title": "Stop passing it to the defender",
+  "accent": [
+   "defender"
+  ],
+  "court_at": 6.0,
+  "court_crop": [
+   0,
+   700
+  ],
+  "tag": "2v1",
+  "court_box": [
+   1.5,
+   1.0,
+   13.5,
+   9.5
+  ]
  }
 }

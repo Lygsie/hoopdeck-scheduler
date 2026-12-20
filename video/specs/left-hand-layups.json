@@ -118,5 +118,25 @@
   ],
   "line2": "hoopdeck.app",
   "question": "Can your kids finish with their weak hand? Be honest."
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Layup drill",
+  "title": "Every layup off the right hand?",
+  "accent": [
+   "right"
+  ],
+  "court_at": 6.5,
+  "court_crop": [
+   0,
+   700
+  ],
+  "tag": "L",
+  "court_box": [
+   1.5,
+   0,
+   13.5,
+   7.5
+  ]
  }
 }

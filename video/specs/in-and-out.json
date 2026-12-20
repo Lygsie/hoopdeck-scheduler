@@ -196,5 +196,19 @@
   ],
   "line2": "hoopdeck.app",
   "question": "Merry Christmas, coaches. What's on your list for next season?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "Big man fix",
+  "title": "Stop the 3-second calls",
+  "accent": [
+   "3-second"
+  ],
+  "court_at": 1.8,
+  "court_crop": [
+   0,
+   700
+  ],
+  "tag": "3s"
  }
 }

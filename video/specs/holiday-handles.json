@@ -79,5 +79,25 @@
   "line2": "hoopdeck.app",
   "sub": "Draw up drills on the HoopDeck coach board, free.",
   "question": "How many days off are your kids getting?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Holiday homework",
+  "title": "Don't let their handles go cold",
+  "accent": [
+   "cold"
+  ],
+  "court_at": 3.5,
+  "court_crop": [
+   0,
+   700
+  ],
+  "tag": "10 min",
+  "court_box": [
+   1.5,
+   2.5,
+   13.5,
+   11.5
+  ]
  }
 }

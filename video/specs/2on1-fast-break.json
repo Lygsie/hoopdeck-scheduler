@@ -153,5 +153,19 @@
   ],
   "line2": "hoopdeck.app",
   "question": "Pass or shoot on a 2-on-1? Tell us below."
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Fast break drill",
+  "title": "Kids rushing the fast break?",
+  "accent": [
+   "rushing"
+  ],
+  "court_at": 11.5,
+  "court_crop": [
+   0,
+   760
+  ],
+  "tag": "2v1"
  }
 }

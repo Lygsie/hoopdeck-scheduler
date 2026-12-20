@@ -119,5 +119,21 @@
   "line2": "hoopdeck.app/upgrade",
   "sub": "Cancel anytime. A$6 a month after that.",
   "question": "How do your players remember the plays?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "Pro coach tool",
+  "title": "Taught it Tuesday. Gone by Saturday?",
+  "accent": [
+   "Saturday?"
+  ],
+  "image": "tc_join.png",
+  "image_crop": [
+   120,
+   250,
+   720,
+   640
+  ],
+  "tilt": 3
  }
 }

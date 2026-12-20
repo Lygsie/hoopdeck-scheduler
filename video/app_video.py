@@ -153,7 +153,13 @@ def render(spec, spec_dir, out):
     tmpd = tempfile.mkdtemp(); vid = os.path.join(tmpd, "v.mp4"); aud = os.path.join(tmpd, "a.wav")
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
                           "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
-    for k in range(int(ctx.total*FPS)): p.stdin.write(np.asarray(frame(ctx, k/FPS).convert("RGB")).tobytes())
+    cover_img = None
+    if spec.get("cover"):  # first frame = the cover, so TikTok and the grid show it
+        import cover as _cv; cp = os.path.join(tmpd, "cover.jpg"); _cv.make(dict(spec, cover=dict(spec["cover"], _dir=spec_dir)), cp)
+        cover_img = np.asarray(Image.open(cp).convert("RGB")).tobytes()
+    for k in range(int(ctx.total*FPS)):
+        if k == 0 and cover_img: p.stdin.write(cover_img); continue
+        p.stdin.write(np.asarray(frame(ctx, k/FPS).convert("RGB")).tobytes())
     p.stdin.close(); p.wait()
     if p.returncode: raise SystemExit("video encode failed")
     ev = [(0.45 + j*0.8, "ding") for j in range(len(spec["hook"].get("bubbles", [])))]

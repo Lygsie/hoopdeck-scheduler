@@ -109,5 +109,25 @@
   ],
   "line2": "hoopdeck.app",
   "question": "Happy new year, coaches. What does your warm-up look like?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Game day",
+  "title": "The 10-minute warm-up plan",
+  "accent": [
+   "10-minute"
+  ],
+  "court_at": 1.8,
+  "court_crop": [
+   0,
+   760
+  ],
+  "tag": "10",
+  "court_box": [
+   1.5,
+   3.0,
+   14.0,
+   12.5
+  ]
  }
 }
