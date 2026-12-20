@@ -1,0 +1,123 @@
+{
+ "music_seed": 12,
+ "hook": {
+  "text": "Awards night. Can you back up your MVP?",
+  "accent": [
+   "MVP?"
+  ],
+  "bubbles": [
+   {
+    "sender": "Mia's Dad",
+    "msg": "How did Mia not get MVP??"
+   }
+  ],
+  "seconds": 3.0
+ },
+ "scenes": [
+  {
+   "img": "awards_rank.jpg",
+   "paint": [
+    [
+     208,
+     125,
+     362,
+     167,
+     380,
+     146
+    ]
+   ],
+   "cam": [
+    [
+     415,
+     300,
+     700
+    ],
+    [
+     415,
+     330,
+     640
+    ]
+   ],
+   "boxes": [
+    [
+     0.5,
+     9,
+     98,
+     152,
+     734,
+     202,
+     "green"
+    ]
+   ],
+   "text": "The stats pick it",
+   "accent": [
+    "stats"
+   ],
+   "body": "MVP ranked from every game you tracked.",
+   "seconds": 3.0
+  },
+  {
+   "img": "card_mvp_2x.png",
+   "cam": [
+    [
+     349,
+     436,
+     1000
+    ],
+    [
+     349,
+     436,
+     900
+    ]
+   ],
+   "text": "Every award gets a card",
+   "accent": [
+    "card"
+   ],
+   "body": "Save it and share it to the team chat.",
+   "seconds": 3.0,
+   "chime": true,
+   "enter": true
+  },
+  {
+   "img": "card_def_2x.png",
+   "cam": [
+    [
+     349,
+     436,
+     960
+    ],
+    [
+     349,
+     436,
+     880
+    ]
+   ],
+   "text": "Defence counts too",
+   "accent": [
+    "Defence"
+   ],
+   "body": "Steals, blocks and rebounds, per game.",
+   "seconds": 2.6,
+   "enter": true
+  },
+  {
+   "card": true,
+   "text": "No more gut-feel MVPs.",
+   "accent": [
+    "gut-feel"
+   ],
+   "body": "MVP, Defensive Player, Most Improved and Team Player.",
+   "seconds": 2.4
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "Who picks your MVP: the stats or the coach?"
+ }
+}

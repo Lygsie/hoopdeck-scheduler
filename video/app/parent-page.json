@@ -1,0 +1,117 @@
+{
+ "music_seed": 13,
+ "hook": {
+  "text": "Same questions in the group chat every week?",
+  "accent": [
+   "every",
+   "week?"
+  ],
+  "bubbles": [
+   {
+    "sender": "Tom's Mum",
+    "msg": "What time's the game?"
+   },
+   {
+    "sender": "Sarah's Dad",
+    "msg": "Did we win??"
+   }
+  ],
+  "seconds": 3.2
+ },
+ "scenes": [
+  {
+   "img": "share_off.png",
+   "swap": [
+    [
+     1.0,
+     "share_on.png"
+    ]
+   ],
+   "taps": [
+    [
+     0.8,
+     190,
+     221
+    ]
+   ],
+   "cam": [
+    [
+     422,
+     300,
+     720
+    ],
+    [
+     422,
+     300,
+     720
+    ]
+   ],
+   "text": "One tap. One link.",
+   "accent": [
+    "link."
+   ],
+   "body": "Turn on your Parent Page.",
+   "seconds": 3.0
+  },
+  {
+   "img": "share_on.png",
+   "cam": [
+    [
+     415,
+     560,
+     700
+    ],
+    [
+     415,
+     600,
+     640
+    ]
+   ],
+   "text": "You choose what they see",
+   "accent": [
+    "choose"
+   ],
+   "body": "Results, upcoming games and stats.",
+   "seconds": 3.0
+  },
+  {
+   "img": "parent_view.png",
+   "cam": [
+    [
+     250,
+     400,
+     560
+    ],
+    [
+     250,
+     520,
+     520
+    ]
+   ],
+   "text": "Parents get this",
+   "accent": [
+    "this"
+   ],
+   "body": "No app. No login. They just tap the link.",
+   "seconds": 3.2,
+   "enter": true
+  },
+  {
+   "card": true,
+   "text": "Answer once. Then coach.",
+   "accent": [
+    "coach."
+   ],
+   "seconds": 2.2
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "How many 'what time's the game' texts do you get a week?"
+ }
+}

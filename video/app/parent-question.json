@@ -1,0 +1,151 @@
+{
+ "music_seed": 11,
+ "hook": {
+  "text": "POV: a parent corners you after the game",
+  "accent": [
+   "parent"
+  ],
+  "bubbles": [
+   {
+    "sender": "Mia's Mum",
+    "msg": "How's Mia actually going this season?"
+   }
+  ],
+  "seconds": 3.0
+ },
+ "scenes": [
+  {
+   "img": "mia.png",
+   "paint": [
+    [
+     236,
+     480,
+     283,
+     502,
+     220,
+     490
+    ]
+   ],
+   "cam": [
+    [
+     422,
+     400,
+     720
+    ],
+    [
+     422,
+     350,
+     690
+    ]
+   ],
+   "text": "Open her player page",
+   "accent": [
+    "player"
+   ],
+   "body": "Every game you track saves to each player.",
+   "seconds": 3.0
+  },
+  {
+   "img": "mia.png",
+   "paint": [
+    [
+     236,
+     480,
+     283,
+     502,
+     220,
+     490
+    ]
+   ],
+   "cam": [
+    [
+     422,
+     325,
+     720
+    ],
+    [
+     422,
+     325,
+     690
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     82,
+     270,
+     762,
+     381,
+     "green"
+    ]
+   ],
+   "text": "Season averages, done for you",
+   "accent": [
+    "done"
+   ],
+   "body": "5 points, an assist and a three a game.",
+   "seconds": 3.0
+  },
+  {
+   "img": "mia.png",
+   "paint": [
+    [
+     236,
+     480,
+     283,
+     502,
+     220,
+     490
+    ]
+   ],
+   "cam": [
+    [
+     422,
+     470,
+     720
+    ],
+    [
+     422,
+     470,
+     690
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     82,
+     440,
+     762,
+     508,
+     "green"
+    ]
+   ],
+   "text": "Every game, logged",
+   "accent": [
+    "logged"
+   ],
+   "body": "Tracked courtside on your phone.",
+   "seconds": 2.8
+  },
+  {
+   "card": true,
+   "text": "Facts, not feelings.",
+   "accent": [
+    "Facts,"
+   ],
+   "body": "Answer with the numbers and the chat gets a lot easier.",
+   "seconds": 2.4
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "Had a parent ask how their kid's really going?"
+ }
+}

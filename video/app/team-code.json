@@ -1,0 +1,123 @@
+{
+ "music_seed": 14,
+ "hook": {
+  "text": "Taught the play Tuesday. Gone by Saturday?",
+  "accent": [
+   "Saturday?"
+  ],
+  "bubbles": [
+   {
+    "sender": "Player",
+    "msg": "Coach, what's the play again?"
+   }
+  ],
+  "seconds": 3.0
+ },
+ "scenes": [
+  {
+   "img": "tc_create.png",
+   "swap": [
+    [
+     1.0,
+     "tc_code.png"
+    ]
+   ],
+   "taps": [
+    [
+     0.8,
+     422,
+     320
+    ]
+   ],
+   "cam": [
+    [
+     422,
+     280,
+     720
+    ],
+    [
+     422,
+     280,
+     720
+    ]
+   ],
+   "text": "Make a team code",
+   "accent": [
+    "code"
+   ],
+   "body": "One tap in HoopDeck Pro.",
+   "seconds": 3.0
+  },
+  {
+   "img": "tc_code.png",
+   "cam": [
+    [
+     422,
+     230,
+     640
+    ],
+    [
+     422,
+     225,
+     560
+    ]
+   ],
+   "boxes": [
+    [
+     0.5,
+     9,
+     152,
+     130,
+     692,
+     318,
+     "green"
+    ]
+   ],
+   "text": "Players join with it",
+   "accent": [
+    "join"
+   ],
+   "body": "On their own phone, whenever they like.",
+   "seconds": 2.8
+  },
+  {
+   "img": "tc_join.png",
+   "cam": [
+    [
+     422,
+     450,
+     700
+    ],
+    [
+     422,
+     450,
+     640
+    ]
+   ],
+   "text": "They see stats, schedule and plays",
+   "accent": [
+    "plays"
+   ],
+   "body": "View only. They can't change a thing.",
+   "seconds": 3.2,
+   "enter": true
+  },
+  {
+   "card": true,
+   "text": "Plays stick when kids see them at home.",
+   "accent": [
+    "stick"
+   ],
+   "seconds": 2.6
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "How do your players remember the plays?"
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "music_seed": 15,
+ "hook": {
+  "text": "Coaching and keeping stats at the same time?",
+  "accent": [
+   "same",
+   "time?"
+  ],
+  "bubbles": [
+   {
+    "sender": "Your brain",
+    "msg": "Who scored that? Was that a 2 or a 3?"
+   }
+  ],
+  "seconds": 3.0
+ },
+ "scenes": [
+  {
+   "img": "keeper_link.png",
+   "cam": [
+    [
+     415,
+     790,
+     700
+    ],
+    [
+     415,
+     800,
+     640
+    ]
+   ],
+   "boxes": [
+    [
+     0.6,
+     9,
+     145,
+     752,
+     686,
+     899,
+     "green"
+    ]
+   ],
+   "text": "Send a parent one link",
+   "accent": [
+    "one",
+    "link"
+   ],
+   "body": "No login. Only for your team's games.",
+   "seconds": 3.0
+  },
+  {
+   "img": "live_select.png",
+   "taps": [
+    [
+     0.3,
+     160,
+     183
+    ],
+    [
+     1.2,
+     330,
+     327
+    ]
+   ],
+   "cam": [
+    [
+     415,
+     330,
+     720
+    ],
+    [
+     415,
+     330,
+     680
+    ]
+   ],
+   "text": "They tap a player, then a stat",
+   "accent": [
+    "tap"
+   ],
+   "body": "Points, rebounds, assists, steals, blocks and fouls.",
+   "seconds": 2.8
+  },
+  {
+   "img": "live_final.jpg",
+   "cam": [
+    [
+     415,
+     300,
+     720
+    ],
+    [
+     415,
+     250,
+     660
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     82,
+     62,
+     748,
+     210,
+     "green"
+    ]
+   ],
+   "text": "Every basket, live",
+   "accent": [
+    "live"
+   ],
+   "body": "Saved to each player's game log at the buzzer.",
+   "seconds": 3.0
+  },
+  {
+   "card": true,
+   "text": "You just coach.",
+   "accent": [
+    "coach."
+   ],
+   "seconds": 2.2
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "Who keeps the stats for your team?"
+ }
+}

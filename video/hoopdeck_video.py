@@ -179,7 +179,10 @@ def write_audio(path, music, sfx_events):
         elif kind == "pop": sig = tone(880, 0.12, 30, 0.18) + tone(1320, 0.12, 40, 0.1)
         elif kind == "ding": sig = tone(1320, 0.6, 7, 0.3) + tone(1760, 0.6, 9, 0.18)
         elif kind == "click": sig = tone(2200, 0.05, 90, 0.3)
-        elif kind == "chime": sig = sum(np.pad(tone(f, 0.7, 5, 0.18), (int(i*0.08*SR), 0)) for i, f in enumerate([784, 988, 1175, 1568]))
+        elif kind == "chime":
+            sig = np.zeros(int(1.0*SR))
+            for i, f in enumerate([784, 988, 1175, 1568]):
+                tn = tone(f, 0.7, 5, 0.18); o = int(i*0.08*SR); sig[o:o+len(tn)] += tn
         else: continue
         i = int(t*SR); j = min(len(a), i + len(sig))
         if i < len(a): a[i:j] += sig[:j-i, None]
