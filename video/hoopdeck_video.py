@@ -95,6 +95,10 @@ def check(spec):
                 if not (0 <= p[0] <= 15 and 0 <= p[1] <= 14): errs.append(f"scene {i+1}: arrow point {p} off court")
             if ar.get("type") == "pass" and b is None: warns.append(f"scene {i+1}: pass arrow but no ball holder")
         if len(sc[i].get("text", "")) > 44: warns.append(f"scene {i+1}: headline long ({len(sc[i]['text'])} chars)")
+    fl = spec.get("flash")
+    if fl:
+        if not (HOOK_T + 1 <= fl.get("at", 0) <= total - 1): errs.append("flash frame must sit inside the video, after the hook")
+        if not 2 <= fl.get("frames", 4) <= 6: warns.append("flash frame should be 2-6 frames so it's catchable on replay")
     return errs, warns
 
 # ------------------------------------------------------------------ music (original, synthesised)
@@ -326,6 +330,16 @@ def render_frame(spec, ctx, t):
     res, tl, end, COURT, DARK, WOODBG = ctx
     total = end + 3.2
     if t >= end: return endcard(spec, t - end, WOODBG, total, t)
+    fl = spec.get("flash")
+    if fl and fl["at"] <= t < fl["at"] + fl.get("frames", 4) / FPS:
+        base = Image.new("RGBA", (W, H), RED + (255,)); d = ImageDraw.Draw(base)
+        y = 700
+        for line in wrap(d, fl["text"].upper(), F(ANTON, 150), 940):
+            f = F(ANTON, 150); d.text((W/2 - tw(d, line, f)/2, y), line, font=f, fill=WHITE); y += 175
+        if fl.get("sub"):
+            f = F(INTX, 56)
+            for line in wrap(d, fl["sub"], f, 900): d.text((W/2 - tw(d, line, f)/2, y + 40), line, font=f, fill=WHITE); y += 70
+        brand(base); return base
     i = [k for k, (a, b, _) in enumerate(tl) if a <= t < b][0]; a0, b0, si = tl[i]; sc = spec["scenes"][si]
     lt = t - a0; mv0 = HOOK_T*0.35 if si == 0 else 0.0  # scene 1 movement starts once hook is read
     base = DARK.copy().convert("RGBA")
@@ -352,6 +366,18 @@ def render_frame(spec, ctx, t):
                 bx, by = lerp(sx + 30, hx + 30, ub), lerp(sy - 30, hy - 30, ub) - math.sin(math.pi*ub)*40
             else: bx, by = hx + 30, hy - 30
             ball(d, bx, by)
+        if sc.get("highlight") and sc["highlight"] in eo_:
+            hx_, hy_ = P(*pos(so, eo_, sc["highlight"])); ph = seg(lt, 0.1, 0.5)
+            rr = 58 + 10*math.sin(lt*7) ; w_ = 9
+            if ph > 0:
+                d.ellipse([hx_-rr, hy_-rr, hx_+rr, hy_+rr], outline=GREEN + (int(255*ph),), width=w_)
+                d.ellipse([hx_-rr-22, hy_-rr-22, hx_+rr+22, hy_+rr+22], outline=GREEN + (int(110*ph),), width=4)
+        if sc.get("timer") and (si != 0 or lt >= HOOK_T):
+            tt = t - (a0 + (HOOK_T if si == 0 else 0)); n = int(sc["timer"]) - int(tt)
+            if 0 <= tt < sc["timer"] and n > 0:
+                fr = tt - int(tt); sc2 = 1 + 0.25*(1 - eo(fr*4)); cx, cy = W - 150, CY0 + 110; r = int(78*sc2)
+                d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=RED + (255,), outline=WHITE, width=6)
+                f = F(ANTON, int(100*sc2)); txt = str(n); d.text((cx - tw(d, txt, f)/2, cy - int(72*sc2)), txt, font=f, fill=WHITE)
         # headline
         if si == 0 and lt < HOOK_T:
             pop_words(base, spec["hook"], 170, 0.0, t, 112, spec.get("accent", []))
@@ -420,6 +446,10 @@ def render(spec, out):
     for (a, b, i) in ctx[1]:
         sc = spec["scenes"][i]; m0 = a + (HOOK_T*0.35 if i == 0 else 0)
         if any(ar.get("type") == "pass" for ar in sc.get("arrows", [])): ev.append((m0 + 1.4, "click"))
+        if sc.get("timer"):
+            t0_ = a + (HOOK_T if i == 0 else 0)
+            ev += [(t0_ + k, "click") for k in range(int(sc["timer"]))]
+        if sc.get("highlight"): ev.append((a + 0.1, "ding"))
     write_audio(aud, make_music(total, spec.get("music_seed", 0)), ev)
     tmp = out[:-4] + ".tmp.mp4"
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
@@ -440,6 +470,7 @@ if __name__ == "__main__":
         for (a, b, i) in ctx[1]:
             m0 = a + (HOOK_T if i == 0 else 0); ts += [m0 + 0.3, m0 + 1.6]
         ts += [end + 2.5]
+        if sp.get("flash"): ts.append(sp["flash"]["at"] + 0.01)
         for t in ts: render_frame(sp, ctx, t).convert("RGB").save(f"{od}/t{t:05.1f}.jpg", quality=88)
         print("stills:", len(ts))
     elif cmd == "render":

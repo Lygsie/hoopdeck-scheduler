@@ -1,0 +1,47 @@
+{
+ "hook": "Find the open player. You've got 2 seconds.",
+ "accent": ["open", "2"],
+ "music_seed": 11,
+ "flash": {"at": 9.2, "frames": 4, "text": "You found the hidden frame", "sub": "Comment EYES UP so we know"},
+ "scenes": [
+  {
+   "text": "Who's open?",
+   "accent": ["open?"],
+   "body": "Bonus: there's a hidden frame. Find it.",
+   "timer": 2,
+   "offense": {"1": [7.5, 5.6], "2": [13.1, 6.3], "3": [1.9, 6.3], "4": [0.5, 1.0], "5": [10.5, 1.6]},
+   "defense": {"1": [7.5, 4.3], "2": [12.0, 5.6], "3": [3.0, 5.6], "4": [5.2, 2.5], "5": [9.4, 2.2]},
+   "ball": "1",
+   "seconds": 2.2
+  },
+  {
+   "text": "Left corner. Wide open.",
+   "accent": ["open."],
+   "body": "X4 left to help on the drive",
+   "highlight": "4",
+   "seconds": 2.8
+  },
+  {
+   "text": "Drive, then kick",
+   "accent": ["kick"],
+   "body": "Head down? You never see it.",
+   "ball": "4",
+   "highlight": "4",
+   "arrows": [{"from": [7.5, 5.6], "to": [0.5, 1.0], "type": "pass"}],
+   "seconds": 3.0
+  },
+  {
+   "text": "Train it: eyes up",
+   "accent": ["eyes", "up"],
+   "body": "Kid drives at a cone. Coach points left or right. They call it, then pass that way.",
+   "court": false,
+   "seconds": 3.4
+  }
+ ],
+ "cta": {
+  "line1": "Draw your own plays free",
+  "accent": ["free"],
+  "line2": "hoopdeck.app",
+  "question": "Got it in 2 seconds? Be honest."
+ }
+}
