@@ -1,0 +1,83 @@
+{
+ "hook": "Holiday break? Don't let their handles go cold.",
+ "accent": [
+  "cold."
+ ],
+ "music_seed": 2,
+ "scenes": [
+  {
+   "text": "10 minutes a day on the driveway",
+   "accent": [
+    "10"
+   ],
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ]
+   },
+   "ball": "1",
+   "seconds": 2.2
+  },
+  {
+   "text": "One ball. No hoop needed.",
+   "body": "Three drills, done before dinner",
+   "offense": {
+    "1": [
+     5.1,
+     5.8
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      5.1,
+      5.8
+     ],
+     "type": "dribble"
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "text": "1. Pound dribbles",
+   "accent": [
+    "1."
+   ],
+   "body": "30 seconds each hand. Hard, low, eyes up.",
+   "court": false,
+   "seconds": 3.0
+  },
+  {
+   "text": "2. Figure 8s",
+   "accent": [
+    "2."
+   ],
+   "body": "Through and around the legs. 30 seconds, then switch direction.",
+   "court": false,
+   "seconds": 3.2
+  },
+  {
+   "text": "3. Wall passes",
+   "accent": [
+    "3."
+   ],
+   "body": "Chest pass off a wall. 50 catches, step into every pass.",
+   "court": false,
+   "seconds": 3.0
+  }
+ ],
+ "cta": {
+  "line1": "Send this to your team's parents",
+  "accent": [
+   "parents"
+  ],
+  "line2": "hoopdeck.app",
+  "sub": "Draw up drills on the HoopDeck coach board, free.",
+  "question": "How many days off are your kids getting?"
+ }
+}

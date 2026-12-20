@@ -1,0 +1,122 @@
+{
+ "hook": "Every layup off the right hand?",
+ "accent": [
+  "right"
+ ],
+ "music_seed": 4,
+ "scenes": [
+  {
+   "text": "Defenders work that out fast",
+   "offense": {
+    "2": [
+     1.9,
+     6.3
+    ]
+   },
+   "defense": {
+    "2": [
+     2.9,
+     5.5
+    ]
+   },
+   "ball": "2",
+   "arrows": [
+    {
+     "from": [
+      1.9,
+      6.3
+     ],
+     "to": [
+      6.1,
+      2.0
+     ],
+     "type": "dribble"
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "text": "Left side, left hand",
+   "accent": [
+    "left"
+   ],
+   "body": "Outside hand, so the defender can't reach the ball",
+   "offense": {
+    "2": [
+     6.1,
+     2.0
+    ]
+   },
+   "defense": {
+    "2": [
+     7.3,
+     3.0
+    ]
+   },
+   "seconds": 3.2
+  },
+  {
+   "text": "Footwork: left, right, up",
+   "accent": [
+    "up"
+   ],
+   "body": "Jump off the right foot. Left knee and left hand go up together.",
+   "court": false,
+   "seconds": 3.4
+  },
+  {
+   "text": "Two lines, one each side",
+   "body": "Right side, right hand. Left side, left hand.",
+   "offense": {
+    "2": [
+     1.9,
+     6.3
+    ],
+    "1": [
+     13.1,
+     6.3
+    ]
+   },
+   "defense": {
+    "2": null
+   },
+   "ball": "1",
+   "arrows": [
+    {
+     "from": [
+      13.1,
+      6.3
+     ],
+     "to": [
+      8.9,
+      2.0
+     ],
+     "type": "dribble"
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "text": "Ten makes each side",
+   "accent": [
+    "Ten"
+   ],
+   "body": "Before anyone goes home",
+   "offense": {
+    "1": [
+     8.9,
+     2.0
+    ]
+   },
+   "seconds": 2.8
+  }
+ ],
+ "cta": {
+  "line1": "Plan your sessions free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Can your kids finish with their weak hand? Be honest."
+ }
+}

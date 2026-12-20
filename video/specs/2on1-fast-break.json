@@ -1,0 +1,157 @@
+{
+ "hook": "Kids rushing the fast break?",
+ "accent": [
+  "rushing"
+ ],
+ "music_seed": 5,
+ "scenes": [
+  {
+   "text": "Two attack, one defends",
+   "body": "Start at halfway, one defender back",
+   "offense": {
+    "1": [
+     5.5,
+     12.6
+    ],
+    "2": [
+     10.5,
+     12.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     3.0
+    ]
+   },
+   "ball": "1",
+   "seconds": 2.2
+  },
+  {
+   "text": "Ball to the middle, run wide",
+   "accent": [
+    "wide"
+   ],
+   "offense": {
+    "1": [
+     7.5,
+     8.7
+    ],
+    "2": [
+     12.2,
+     5.5
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      5.5,
+      12.6
+     ],
+     "to": [
+      7.5,
+      8.7
+     ],
+     "type": "dribble"
+    },
+    {
+     "from": [
+      10.5,
+      12.6
+     ],
+     "to": [
+      12.2,
+      5.5
+     ],
+     "type": "cut"
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "text": "Make the defender commit",
+   "body": "Attack until they step up",
+   "offense": {
+    "1": [
+     7.5,
+     7.4
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     6.1
+    ]
+   },
+   "seconds": 2.6
+  },
+  {
+   "text": "Then pass early",
+   "accent": [
+    "early"
+   ],
+   "ball": "2",
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      7.4
+     ],
+     "to": [
+      12.2,
+      5.5
+     ],
+     "type": "pass"
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "text": "Finish before help recovers",
+   "body": "One dribble, straight to the layup",
+   "offense": {
+    "2": [
+     9.3,
+     2.4
+    ]
+   },
+   "defense": {
+    "1": [
+     8.3,
+     4.3
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      12.2,
+      5.5
+     ],
+     "to": [
+      9.3,
+      2.4
+     ],
+     "type": "dribble"
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "text": "Make it a race",
+   "accent": [
+    "race"
+   ],
+   "body": "First pair to 5 baskets wins. Swap roles every rep.",
+   "court": false,
+   "seconds": 2.6
+  }
+ ],
+ "cta": {
+  "line1": "Draw your own plays free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Pass or shoot on a 2-on-1? Tell us below."
+ }
+}

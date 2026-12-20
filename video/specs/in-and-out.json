@@ -1,0 +1,200 @@
+{
+ "hook": "Refs calling 3 seconds on your bigs?",
+ "accent": [
+  "3",
+  "seconds"
+ ],
+ "music_seed": 3,
+ "scenes": [
+  {
+   "text": "Big parked in the key",
+   "accent": [
+    "key"
+   ],
+   "ball_from": "1",
+   "ball": "2",
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     1.9,
+     6.3
+    ],
+    "3": [
+     13.1,
+     6.3
+    ],
+    "4": [
+     14.5,
+     1.0
+    ],
+    "5": [
+     7.5,
+     3.0
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     2.8,
+     5.5
+    ],
+    "3": [
+     12.2,
+     5.5
+    ],
+    "4": [
+     13.3,
+     1.6
+    ],
+    "5": [
+     6.3,
+     2.5
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      1.9,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ],
+   "seconds": 2.6
+  },
+  {
+   "text": "No ball? Get out of the key",
+   "accent": [
+    "out"
+   ],
+   "body": "Step out to the ball-side block",
+   "offense": {
+    "5": [
+     4.5,
+     2.2
+    ]
+   },
+   "defense": {
+    "1": [
+     6.3,
+     7.2
+    ],
+    "5": [
+     5.4,
+     3.2
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      3.0
+     ],
+     "to": [
+      4.5,
+      2.2
+     ],
+     "type": "cut"
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "text": "Post up, show a target",
+   "body": "Wide base, hands up, call for it",
+   "ball": "5",
+   "arrows": [
+    {
+     "from": [
+      1.9,
+      6.3
+     ],
+     "to": [
+      4.5,
+      2.2
+     ],
+     "type": "pass"
+    }
+   ],
+   "seconds": 2.8
+  },
+  {
+   "text": "No shot? Kick it back out",
+   "ball": "2",
+   "arrows": [
+    {
+     "from": [
+      4.5,
+      2.2
+     ],
+     "to": [
+      1.9,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "text": "Then flash across",
+   "accent": [
+    "flash"
+   ],
+   "body": "Cut through to the other block, don't stop",
+   "offense": {
+    "5": [
+     10.4,
+     2.2
+    ]
+   },
+   "defense": {
+    "5": [
+     9.4,
+     3.1
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      4.5,
+      2.2
+     ],
+     "to": [
+      10.4,
+      2.2
+     ],
+     "type": "cut"
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "text": "In the key? 1, 2, out.",
+   "accent": [
+    "out."
+   ],
+   "body": "Call the count at training until they do it on their own.",
+   "court": false,
+   "seconds": 2.6
+  }
+ ],
+ "cta": {
+  "line1": "Draw your own plays free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Merry Christmas, coaches. What's on your list for next season?"
+ }
+}
