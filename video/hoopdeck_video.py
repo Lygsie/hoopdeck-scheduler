@@ -366,6 +366,13 @@ def render_frame(spec, ctx, t):
                 bx, by = lerp(sx + 30, hx + 30, ub), lerp(sy - 30, hy - 30, ub) - math.sin(math.pi*ub)*40
             else: bx, by = hx + 30, hy - 30
             ball(d, bx, by)
+        for ar in sc.get("arrows", []):
+            if ar.get("label") and u_arrow > 0.5:
+                a_ = P(*ar["from"]); b_ = P(*ar["to"]); dx_, dy_ = b_[0]-a_[0], b_[1]-a_[1]; nn = math.hypot(dx_, dy_) or 1; lx, ly = a_[0] + dx_*0.32 - dy_/nn*ar.get("label_off", 52), a_[1] + dy_*0.32 + dx_/nn*ar.get("label_off", 52)
+                rl = int(36*back(seg(u_arrow, 0.5, 1.0))) if u_arrow < 1 else 36
+                if rl > 4:
+                    d.ellipse([lx-rl, ly-rl, lx+rl, ly+rl], fill=WHITE, outline=INK, width=4)
+                    f = F(ANTON, max(10, int(rl*1.3))); d.text((lx - tw(d, ar["label"], f)/2, ly - rl*0.95), ar["label"], font=f, fill=INK)
         if sc.get("highlight") and sc["highlight"] in eo_:
             hx_, hy_ = P(*pos(so, eo_, sc["highlight"])); ph = seg(lt, 0.1, 0.5)
             rr = 58 + 10*math.sin(lt*7) ; w_ = 9
@@ -375,9 +382,9 @@ def render_frame(spec, ctx, t):
         if sc.get("timer") and (si != 0 or lt >= HOOK_T):
             tt = t - (a0 + (HOOK_T if si == 0 else 0)); n = int(sc["timer"]) - int(tt)
             if 0 <= tt < sc["timer"] and n > 0:
-                fr = tt - int(tt); sc2 = 1 + 0.25*(1 - eo(fr*4)); cx, cy = W - 150, CY0 + 110; r = int(78*sc2)
-                d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=RED + (255,), outline=WHITE, width=6)
-                f = F(ANTON, int(100*sc2)); txt = str(n); d.text((cx - tw(d, txt, f)/2, cy - int(72*sc2)), txt, font=f, fill=WHITE)
+                fr = tt - int(tt); sc2 = 1 + 0.25*(1 - eo(fr*4)); cx, cy = (150 if sc.get('timer_side') == 'left' else W - 150), CY0 + 110; r = int(78*sc2)
+                d.ellipse([cx-r, cy-r, cx+r, cy+r], fill=WHITE + (255,), outline=RED, width=10)
+                f = F(ANTON, int(100*sc2)); txt = str(n); d.text((cx - tw(d, txt, f)/2, cy - int(72*sc2)), txt, font=f, fill=RED)
         # headline
         if si == 0 and lt < HOOK_T:
             pop_words(base, spec["hook"], 170, 0.0, t, 112, spec.get("accent", []))

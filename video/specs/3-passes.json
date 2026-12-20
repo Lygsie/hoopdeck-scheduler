@@ -1,0 +1,191 @@
+{
+ "hook": "3 passes. Only 1 is safe.",
+ "accent": [
+  "1",
+  "safe."
+ ],
+ "music_seed": 17,
+ "scenes": [
+  {
+   "text": "A, B or C?",
+   "accent": [
+    "A,",
+    "B",
+    "C?"
+   ],
+   "body": "You've got 3 seconds. Pick one.",
+   "timer": 3,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     14.5,
+     1.0
+    ],
+    "5": [
+     11.2,
+     1.6
+    ]
+   },
+   "defense": {
+    "1": [
+     8.5,
+     4.5
+    ],
+    "2": [
+     12.0,
+     5.3
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     14.1,
+     3.4
+    ],
+    "5": [
+     11.9,
+     3.4
+    ]
+   },
+   "ball": "2",
+   "arrows": [
+    {
+     "from": [
+      13.1,
+      6.3
+     ],
+     "to": [
+      7.5,
+      8.9
+     ],
+     "type": "pass",
+     "label": "A"
+    },
+    {
+     "from": [
+      13.1,
+      6.3
+     ],
+     "to": [
+      11.2,
+      1.6
+     ],
+     "type": "pass",
+     "label": "B"
+    },
+    {
+     "from": [
+      13.1,
+      6.3
+     ],
+     "to": [
+      14.5,
+      1.0
+     ],
+     "type": "pass",
+     "label": "C"
+    }
+   ],
+   "seconds": 3.0,
+   "timer_side": "left"
+  },
+  {
+   "text": "Lock it in.",
+   "accent": [
+    "Lock"
+   ],
+   "body": "Comment your answer before the reveal.",
+   "court": false,
+   "seconds": 1.8
+  },
+  {
+   "text": "B? Picked off.",
+   "accent": [
+    "Picked",
+    "off."
+   ],
+   "body": "X5 is fronting the post.",
+   "arrows": [
+    {
+     "from": [
+      13.1,
+      6.3
+     ],
+     "to": [
+      11.2,
+      1.6
+     ],
+     "type": "pass",
+     "label": "B"
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "text": "C? Straight through X4.",
+   "accent": [
+    "X4."
+   ],
+   "body": "X4 is sitting in the passing lane.",
+   "arrows": [
+    {
+     "from": [
+      13.1,
+      6.3
+     ],
+     "to": [
+      14.5,
+      1.0
+     ],
+     "type": "pass",
+     "label": "C"
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "text": "A. Swing it to the top.",
+   "accent": [
+    "A."
+   ],
+   "body": "X1 sagged off. Nobody's guarding 1.",
+   "ball": "1",
+   "highlight": "1",
+   "arrows": [
+    {
+     "from": [
+      13.1,
+      6.3
+     ],
+     "to": [
+      7.5,
+      8.9
+     ],
+     "type": "pass",
+     "label": "A"
+    }
+   ],
+   "seconds": 3.0
+  }
+ ],
+ "cta": {
+  "line1": "Draw your own plays free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Did you pick A? Be honest."
+ }
+}
