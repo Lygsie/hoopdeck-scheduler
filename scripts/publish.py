@@ -559,6 +559,23 @@ def ig_post_insights():
                         "url": m.get("permalink"),
                         "thumb": m.get("thumbnail_url") or (m.get("media_url") if m.get("media_type") == "IMAGE" else None)})
         url = (r.get("paging") or {}).get("next")
+    # Per-reel numbers (views, watch time, shares) for the newest 30 posts.
+    # Needs the insights permission on the token; if Instagram refuses, the
+    # error is kept on the post and the rest of the run carries on.
+    metrics = "views,reach,shares,saved,ig_reels_avg_watch_time"
+    for item in out[:30]:
+        if item.get("type") != "REELS":
+            continue
+        try:
+            r = http("GET", f"{ig_base()}/{item['id']}/insights?" + urllib.parse.urlencode(
+                {"metric": metrics, "access_token": tok}))
+            for m in r.get("data") or []:
+                vals = m.get("values") or [{}]
+                v = (m.get("total_value") or {}).get("value", vals[0].get("value"))
+                key = {"saved": "saves", "ig_reels_avg_watch_time": "avg_watch_ms"}.get(m.get("name"), m.get("name"))
+                item[key] = v
+        except Exception as e:
+            item["insights_error"] = str(e)[:150]
     return out
 
 
