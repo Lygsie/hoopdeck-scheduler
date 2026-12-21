@@ -373,8 +373,11 @@ def render_frame(spec, ctx, t):
                 if rl > 4:
                     d.ellipse([lx-rl, ly-rl, lx+rl, ly+rl], fill=WHITE, outline=INK, width=4)
                     f = F(ANTON, max(10, int(rl*1.3))); d.text((lx - tw(d, ar["label"], f)/2, ly - rl*0.95), ar["label"], font=f, fill=INK)
-        if sc.get("highlight") and sc["highlight"] in eo_:
-            hx_, hy_ = P(*pos(so, eo_, sc["highlight"])); ph = seg(lt, 0.1, 0.5)
+        hk = sc.get("highlight")  # "4" = attacker 4, "X3" = defender 3
+        hpos = (pos(sd, ed, hk[1:]) if hk and hk.startswith("X") and hk[1:] in ed else
+                pos(so, eo_, hk) if hk and hk in eo_ else None)
+        if hpos:
+            hx_, hy_ = P(*hpos); ph = seg(lt, 0.1, 0.5)
             rr = 58 + 10*math.sin(lt*7) ; w_ = 9
             hc = {"red": (255, 40, 40), "green": GREEN}.get(sc.get("highlight_color", "green"), GREEN)
             if ph > 0:

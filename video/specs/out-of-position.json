@@ -1,0 +1,120 @@
+{
+ "hook": "One defender is in the wrong spot. You've got 3 seconds.",
+ "accent": [
+  "wrong",
+  "3"
+ ],
+ "music_seed": 17,
+ "scenes": [
+  {
+   "text": "Who's out of position?",
+   "accent": [
+    "out"
+   ],
+   "body": "The ball is on the right wing.",
+   "timer": 3,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.2,
+     5.4
+    ],
+    "3": [
+     3.0,
+     5.7
+    ],
+    "4": [
+     4.6,
+     2.2
+    ],
+    "5": [
+     9.3,
+     1.9
+    ]
+   },
+   "ball": "2",
+   "seconds": 3.4
+  },
+  {
+   "text": "X3. Glued to his player.",
+   "accent": [
+    "X3."
+   ],
+   "body": "Ball's on the other side. He should be sagging into help.",
+   "highlight": "X3",
+   "highlight_color": "red",
+   "seconds": 2.8
+  },
+  {
+   "text": "Fixed: one foot in the paint",
+   "accent": [
+    "Fixed:"
+   ],
+   "body": "See the ball and your player. Send this to your assistant coach.",
+   "defense": {
+    "3": [
+     5.0,
+     4.0
+    ]
+   },
+   "highlight": "X3",
+   "seconds": 3.0
+  },
+  {
+   "text": "Drill it: ball, help!",
+   "accent": [
+    "help!"
+   ],
+   "body": "Pass around the outside. On every pass, defenders jump to the ball and the far side shouts \"help\".",
+   "court": false,
+   "seconds": 3.2
+  }
+ ],
+ "cta": {
+  "line1": "Draw your own plays free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Got it in 3 seconds? Comment the number."
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "3-second challenge",
+  "title": "Who's out of position?",
+  "accent": [
+   "out"
+  ],
+  "court_at": 3.2,
+  "court_crop": [
+   0,
+   800
+  ],
+  "tag": "3s"
+ }
+}
