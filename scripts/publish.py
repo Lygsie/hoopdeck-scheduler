@@ -419,6 +419,13 @@ def tt_zernio_post(post):
                            "content_preview_confirmed": True, "express_consent_given": True},
         "publishNow": True,
     }
+    # TikTok cover: Zernio otherwise uses the frame at 1 second, which skips the
+    # cover we bake in as frame 1. Send the same cover JPEG Instagram gets, and
+    # point the frame fallback at the very start of the video.
+    cover = next((m.get("cover") for m in media if m.get("cover")), None)
+    if cover:
+        body["tiktokSettings"]["video_cover_image_url"] = cover
+        body["tiktokSettings"]["video_cover_timestamp_ms"] = 1
     r = zernio("POST", "/posts", body)
     zpost = _first(r, "post") or r
     post_id = _first(zpost, "_id", "id")
