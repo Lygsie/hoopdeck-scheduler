@@ -68,7 +68,8 @@ def check(spec):
     if not spec.get("hook"): errs.append("no hook")
     elif len(spec["hook"].split()) > 12: warns.append("hook over 12 words")
     total = 2.6 + sum(s.get("seconds", 3.2) for s in sc)
-    if not 14 <= total <= 26: errs.append(f"length {total:.1f}s (want 15-25s)")
+    lo = 8 if spec.get("meme") else 14  # memes are short loops
+    if not lo <= total <= 26: errs.append(f"length {total:.1f}s (want {lo+1}-25s)")
     if not sc or not sc[0].get("court", True): errs.append("scene 1 must be a court scene (hook goes over it)")
     for i, (st, en) in enumerate(resolve(spec)):
         if not sc[i].get("court", True): continue

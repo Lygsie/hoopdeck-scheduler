@@ -1,0 +1,239 @@
+{
+ "meme": true,
+ "hook": "U10s at training:",
+ "accent": [
+  "training:"
+ ],
+ "music_seed": 21,
+ "scenes": [
+  {
+   "text": "U10s at training:",
+   "accent": [
+    "training:"
+   ],
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     14.5,
+     1.0
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     13.1,
+     1.9
+    ]
+   },
+   "ball": "2",
+   "seconds": 0.6,
+   "ball_from": "1",
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      13.1,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ]
+  },
+  {
+   "text": "U10s on game day:",
+   "accent": [
+    "game",
+    "day:"
+   ],
+   "offense": {
+    "1": [
+     8.0,
+     5.9
+    ],
+    "2": [
+     9.4,
+     5.9
+    ],
+    "3": [
+     7.3,
+     7.11
+    ],
+    "4": [
+     7.3,
+     4.69
+    ],
+    "5": [
+     5.75,
+     4.6
+    ]
+   },
+   "defense": {
+    "1": [
+     8.7,
+     7.11
+    ],
+    "2": [
+     6.6,
+     5.9
+    ],
+    "3": [
+     8.7,
+     4.69
+    ],
+    "4": [
+     8.0,
+     8.5
+    ],
+    "5": [
+     10.25,
+     4.6
+    ]
+   },
+   "seconds": 2.4,
+   "ball": "1"
+  },
+  {
+   "text": "Coach:",
+   "shouts": [
+    {
+     "text": "Spread out!!",
+     "at": 0.2,
+     "pos": [
+      7.5,
+      11.6
+     ]
+    }
+   ],
+   "seconds": 2.2
+  },
+  {
+   "text": "Them:",
+   "accent": [
+    "Them:"
+   ],
+   "offense": {
+    "1": [
+     10.3,
+     4.9
+    ],
+    "2": [
+     11.7,
+     4.9
+    ],
+    "3": [
+     9.6,
+     6.11
+    ],
+    "4": [
+     9.6,
+     3.69
+    ],
+    "5": [
+     8.05,
+     3.6
+    ]
+   },
+   "defense": {
+    "1": [
+     11.0,
+     6.11
+    ],
+    "2": [
+     8.9,
+     4.9
+    ],
+    "3": [
+     11.0,
+     3.69
+    ],
+    "4": [
+     10.3,
+     7.5
+    ],
+    "5": [
+     12.55,
+     3.6
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      8.0,
+      5.9
+     ],
+     "to": [
+      10.3,
+      4.9
+     ],
+     "type": "dribble"
+    }
+   ],
+   "shouts": [
+    {
+     "text": "Spread out!!",
+     "at": -1,
+     "pos": [
+      7.5,
+      11.6
+     ]
+    }
+   ],
+   "seconds": 2.6
+  }
+ ],
+ "cta": {
+  "line1": "Show them spacing free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "What age did yours finally spread out?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Every U10 coach",
+  "title": "Training vs game day",
+  "accent": [
+   "game",
+   "day"
+  ],
+  "court_at": 5.0,
+  "court_crop": [
+   0,
+   800
+  ]
+ }
+}
