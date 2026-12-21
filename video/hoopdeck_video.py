@@ -376,9 +376,24 @@ def render_frame(spec, ctx, t):
         if sc.get("highlight") and sc["highlight"] in eo_:
             hx_, hy_ = P(*pos(so, eo_, sc["highlight"])); ph = seg(lt, 0.1, 0.5)
             rr = 58 + 10*math.sin(lt*7) ; w_ = 9
+            hc = {"red": (255, 40, 40), "green": GREEN}.get(sc.get("highlight_color", "green"), GREEN)
             if ph > 0:
-                d.ellipse([hx_-rr, hy_-rr, hx_+rr, hy_+rr], outline=GREEN + (int(255*ph),), width=w_)
-                d.ellipse([hx_-rr-22, hy_-rr-22, hx_+rr+22, hy_+rr+22], outline=GREEN + (int(110*ph),), width=4)
+                d.ellipse([hx_-rr, hy_-rr, hx_+rr, hy_+rr], outline=hc + (int(255*ph),), width=w_)
+                d.ellipse([hx_-rr-22, hy_-rr-22, hx_+rr+22, hy_+rr+22], outline=hc + (int(110*ph),), width=4)
+        for sh in sc.get("shouts", []):  # crowd / sideline speech bubbles
+            u = seg(lt, sh["at"], sh["at"] + 0.28)
+            if u <= 0: continue
+            sx_, sy_ = P(*sh["pos"]); f = F(ANTON, 58); txt = sh["text"].upper()
+            bw_ = tw(d, txt, f) + 56; bh_ = 96; k = back(u)
+            lay = Image.new("RGBA", (int(bw_) + 40, bh_ + 50), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+            ld.rounded_rectangle((4, 4, bw_ + 4, bh_ + 4), 30, fill=WHITE + (255,), outline=INK + (255,), width=6)
+            tx = 40 if sh.get("tail", "left") == "left" else bw_ - 40
+            ld.polygon([(tx - 18, bh_), (tx + 18, bh_), (tx + (-10 if tx < 60 else 10), bh_ + 40)], fill=WHITE + (255,))
+            ld.line([(tx - 18, bh_ + 2), (tx + (-10 if tx < 60 else 10), bh_ + 40), (tx + 18, bh_ + 2)], fill=INK + (255,), width=6)
+            ld.text((32, 14), txt, font=f, fill=RED + (255,))
+            if k != 1: lay = lay.resize((max(1, int(lay.width*k)), max(1, int(lay.height*k))), Image.BICUBIC)
+            base.alpha_composite(lay, (int(sx_ - lay.width/2), int(sy_ - lay.height/2)))
+            d = ImageDraw.Draw(base)
         if sc.get("timer") and (si != 0 or lt >= HOOK_T):
             tt = t - (a0 + (HOOK_T if si == 0 else 0)); n = int(sc["timer"]) - int(tt)
             if 0 <= tt < sc["timer"] and n > 0:
@@ -462,6 +477,7 @@ def render(spec, out):
             t0_ = a + (HOOK_T if i == 0 else 0)
             ev += [(t0_ + k, "click") for k in range(int(sc["timer"]))]
         if sc.get("highlight"): ev.append((a + 0.1, "ding"))
+        ev += [(a + (HOOK_T if i == 0 else 0)*0 + sh["at"], "pop") for sh in sc.get("shouts", []) if sh["at"] >= 0]
     write_audio(aud, make_music(total, spec.get("music_seed", 0)), ev)
     tmp = out[:-4] + ".tmp.mp4"
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy",

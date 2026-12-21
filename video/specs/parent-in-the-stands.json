@@ -1,0 +1,194 @@
+{
+ "hook": "POV: a parent is coaching from the stands",
+ "accent": [
+  "parent",
+  "stands"
+ ],
+ "music_seed": 5,
+ "scenes": [
+  {
+   "text": "Simple play. Swing it left.",
+   "accent": [
+    "left."
+   ],
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.0,
+     2.0
+    ]
+   },
+   "ball": "1",
+   "seconds": 1.6
+  },
+  {
+   "text": "Coach says: swing it",
+   "accent": [
+    "swing"
+   ],
+   "body": "Then the stands start yelling.",
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      1.9,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ],
+   "shouts": [
+    {
+     "text": "Shoot it!",
+     "at": 0.7,
+     "pos": [
+      11.6,
+      10.9
+     ],
+     "tail": "right"
+    },
+    {
+     "text": "Drive!",
+     "at": 1.3,
+     "pos": [
+      2.6,
+      11.6
+     ]
+    },
+    {
+     "text": "Pass to the big!",
+     "at": 1.9,
+     "pos": [
+      9.4,
+      12.9
+     ],
+     "tail": "right"
+    }
+   ],
+   "seconds": 3.4
+  },
+  {
+   "text": "3 voices. 1 kid. Frozen.",
+   "accent": [
+    "Frozen."
+   ],
+   "body": "Two seconds of doubt and the trap arrives.",
+   "defense": {
+    "3": [
+     6.0,
+     8.0
+    ]
+   },
+   "seconds": 2.8,
+   "shouts": [
+    {
+     "text": "Shoot it!",
+     "at": -1,
+     "pos": [
+      11.6,
+      10.9
+     ],
+     "tail": "right"
+    },
+    {
+     "text": "Drive!",
+     "at": -1,
+     "pos": [
+      2.6,
+      11.6
+     ]
+    },
+    {
+     "text": "Pass to the big!",
+     "at": -1,
+     "pos": [
+      9.4,
+      12.9
+     ],
+     "tail": "right"
+    }
+   ]
+  },
+  {
+   "text": "Coach was right",
+   "accent": [
+    "right"
+   ],
+   "body": "X3 left to trap. The left wing is wide open.",
+   "highlight": "3",
+   "seconds": 2.6
+  },
+  {
+   "text": "One voice on game day",
+   "accent": [
+    "One"
+   ],
+   "body": "Cheer the effort. Leave the calls to the coach. Send this to your team group chat.",
+   "court": false,
+   "seconds": 3.4
+  }
+ ],
+ "cta": {
+  "line1": "Plan game day free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Parents yelling instructions: help or hurt?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Game day POV",
+  "title": "The parent coaching from the stands",
+  "accent": [
+   "stands"
+  ],
+  "court_at": 9.0,
+  "court_box": [
+   0,
+   3,
+   15,
+   13.6
+  ]
+ }
+}
