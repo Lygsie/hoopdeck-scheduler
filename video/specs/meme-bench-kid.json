@@ -1,0 +1,138 @@
+{
+ "meme": true,
+ "hook": "The bench kid's real stats",
+ "accent": [
+  "real"
+ ],
+ "music_seed": 25,
+ "scenes": [
+  {
+   "text": "Game 6. Down by 20.",
+   "accent": [
+    "20."
+   ],
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.3,
+     1.9
+    ]
+   },
+   "ball": "1",
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      1.9,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ],
+   "ball_from": "1",
+   "seconds": 0.6
+  },
+  {
+   "text": "Meanwhile, on the bench:",
+   "accent": [
+    "bench:"
+   ],
+   "court": false,
+   "stats": {
+    "title": "Bench kid - game 6",
+    "rows": [
+     [
+      "Minutes",
+      4
+     ],
+     [
+      "Points",
+      0
+     ],
+     [
+      "Snacks eaten",
+      11
+     ],
+     [
+      "Waves to mum",
+      23
+     ],
+     [
+      "\"Am I on yet?\"",
+      9
+     ],
+     [
+      "Shoes retied",
+      6
+     ]
+    ]
+   },
+   "seconds": 3.8
+  },
+  {
+   "text": "HoopDeck tracks points and rebounds",
+   "accent": [
+    "HoopDeck"
+   ],
+   "body": "Not waves to mum. Yet.",
+   "court": false,
+   "seconds": 2.4
+  }
+ ],
+ "cta": {
+  "line1": "Coach smarter free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "What's your bench kid's best stat?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Junior coach life",
+  "title": "The bench kid's real stats",
+  "accent": [
+   "real"
+  ]
+ }
+}

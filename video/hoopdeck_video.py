@@ -416,6 +416,39 @@ def render_frame(spec, ctx, t):
                 f = F(INTB, 44); d = ImageDraw.Draw(base)
                 for j, line in enumerate(wrap(d, sc["body"], f, 960)[:2]):
                     d.text((W/2 - tw(d, line, f)/2, CY0 + CH + 40 + j*58), line, font=f, fill=(235, 235, 235, al))
+    elif sc.get("chat"):  # group chat: [{"who", "text", "at", "me": bool}]
+        y = pop_words(base, sc.get("text", ""), 200, a0, t, 96, sc.get("accent", []), per=0.06)
+        d = ImageDraw.Draw(base); y = max(y, 330) + 40; fb = F(INTB, 54); fn = F(INTX, 34)
+        for m in sc["chat"]:
+            u = seg(t - a0, m["at"], m["at"] + 0.25)
+            lines = wrap(d, m["text"], fb, 700); bw = max(tw(d, l, fb) for l in lines) + 60
+            bh = 66*len(lines) + 34 + (40 if not m.get("me") else 0)
+            if u > 0:
+                k = back(u); x0 = W - 60 - bw if m.get("me") else 60
+                lay = Image.new("RGBA", (int(bw) + 8, int(bh) + 8), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+                ld.rounded_rectangle((0, 0, bw, bh), 34, fill=(RED if m.get("me") else (44, 44, 46)) + (255,))
+                ty = 18
+                if not m.get("me"): ld.text((30, 14), m["who"], font=fn, fill=(255, 150, 150, 255)); ty = 56
+                for j, l in enumerate(lines): ld.text((30, ty + j*66), l, font=fb, fill=WHITE + (255,))
+                if k != 1: lay = lay.resize((max(1, int(lay.width*k)), max(1, int(lay.height*k))), Image.BICUBIC)
+                base.alpha_composite(lay, (int(x0 + (0 if not m.get("me") else bw - lay.width)), int(y)))
+            y += bh + 26
+    elif sc.get("stats"):  # stat card: {"title", "rows": [[label, value], ...]}
+        st = sc["stats"]; d = ImageDraw.Draw(base)
+        y = pop_words(base, sc.get("text", ""), 200, a0, t, 96, sc.get("accent", []), per=0.06)
+        top = max(y, 330) + 40; rows = st["rows"]; ch_ = 150 + 112*len(rows)
+        u = back(seg(t - a0, 0.2, 0.6))
+        if u > 0:
+            d.rounded_rectangle((80, top, W - 80, top + ch_), 40, fill=(250, 247, 240))
+            d.rounded_rectangle((80, top, W - 80, top + 120), 40, fill=RED); d.rectangle((80, top + 80, W - 80, top + 120), fill=RED)
+            f = F(ANTON, 64); d.text((W/2 - tw(d, st["title"].upper(), f)/2, top + 22), st["title"].upper(), font=f, fill=WHITE)
+            for j, (lab, val) in enumerate(rows):
+                ry = top + 150 + j*112; rt = 0.6 + j*0.35
+                if t - a0 < rt: continue
+                fl = F(INTB, 50); d.text((130, ry + 18), lab, font=fl, fill=INK)
+                cnt = int(round(val * eo(seg(t - a0, rt, rt + 0.5)))) if isinstance(val, (int, float)) else val
+                fv = F(ANTON, 80); sv = str(cnt); d.text((W - 130 - tw(d, sv, fv), ry), sv, font=fv, fill=RED)
+                if j < len(rows) - 1: d.line((130, ry + 106, W - 130, ry + 106), fill=(225, 220, 210), width=3)
     else:
         tt0 = a0
         y = pop_words(base, sc.get("text", ""), 640, tt0, t, 130, sc.get("accent", []), per=0.08)
@@ -482,6 +515,8 @@ def render(spec, out):
             ev += [(t0_ + k, "click") for k in range(int(sc["timer"]))]
         if sc.get("highlight"): ev.append((a + 0.1, "ding"))
         ev += [(a + (HOOK_T if i == 0 else 0)*0 + sh["at"], "pop") for sh in sc.get("shouts", []) if sh["at"] >= 0]
+        ev += [(a + m["at"], "pop") for m in sc.get("chat", [])]
+        ev += [(a + 0.6 + j*0.35, "click") for j, _ in enumerate((sc.get("stats") or {}).get("rows", []))]
     write_audio(aud, make_music(total, spec.get("music_seed", 0)), ev)
     tmp = out[:-4] + ".tmp.mp4"
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy",

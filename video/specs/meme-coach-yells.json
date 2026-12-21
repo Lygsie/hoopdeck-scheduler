@@ -1,0 +1,190 @@
+{
+ "meme": true,
+ "hook": "Things a junior coach yells 400 times a game",
+ "accent": [
+  "400"
+ ],
+ "music_seed": 23,
+ "scenes": [
+  {
+   "text": "Every. Single. Game.",
+   "accent": [
+    "Game."
+   ],
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.3,
+     1.9
+    ]
+   },
+   "ball": "1",
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      13.1,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ],
+   "seconds": 0.8
+  },
+  {
+   "text": "Every. Single. Game.",
+   "accent": [
+    "Game."
+   ],
+   "ball": "2",
+   "shouts": [
+    {
+     "text": "Spread out!",
+     "at": 0.1,
+     "pos": [
+      4.2,
+      11.0
+     ]
+    },
+    {
+     "text": "Box out!",
+     "at": 0.45,
+     "pos": [
+      11.5,
+      10.4
+     ],
+     "tail": "right"
+    },
+    {
+     "text": "Hands up!",
+     "at": 0.8,
+     "pos": [
+      3.4,
+      3.6
+     ]
+    },
+    {
+     "text": "Look up!",
+     "at": 1.1,
+     "pos": [
+      11.6,
+      4.0
+     ],
+     "tail": "right"
+    },
+    {
+     "text": "Talk!",
+     "at": 1.35,
+     "pos": [
+      7.5,
+      5.2
+     ]
+    },
+    {
+     "text": "Get back!",
+     "at": 1.6,
+     "pos": [
+      5.2,
+      12.9
+     ]
+    },
+    {
+     "text": "Ball!",
+     "at": 1.8,
+     "pos": [
+      10.6,
+      12.6
+     ],
+     "tail": "right"
+    },
+    {
+     "text": "Help!",
+     "at": 2.0,
+     "pos": [
+      7.6,
+      10.7
+     ]
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "text": "Then at full time:",
+   "accent": [
+    "full",
+    "time:"
+   ],
+   "court": false,
+   "seconds": 1.6
+  },
+  {
+   "text": "\"Whose drink bottle is this?\"",
+   "accent": [
+    "bottle"
+   ],
+   "court": false,
+   "seconds": 2.6
+  }
+ ],
+ "cta": {
+  "line1": "Coach smarter free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "What do you yell the most?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "Junior coach life",
+  "title": "Things we yell 400 times a game",
+  "accent": [
+   "400"
+  ],
+  "court_at": 5.6,
+  "court_crop": [
+   0,
+   933
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "meme": true,
+ "hook": "The parent group chat after a 40-10 loss",
+ "accent": [
+  "40-10"
+ ],
+ "music_seed": 27,
+ "scenes": [
+  {
+   "text": "Full time. 40-10.",
+   "accent": [
+    "40-10."
+   ],
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.3,
+     1.9
+    ]
+   },
+   "ball": "1",
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      13.1,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ],
+   "ball_from": "1",
+   "seconds": 0.6
+  },
+  {
+   "text": "U12s Parents",
+   "court": false,
+   "chat": [
+    {
+     "who": "Mum of #7",
+     "text": "Great effort today kids!!",
+     "at": 0.2
+    },
+    {
+     "who": "Dad of #4",
+     "text": "Ref missed about 30 fouls",
+     "at": 1.0
+    },
+    {
+     "who": "Mum of #11",
+     "text": "Why did #11 only play 1 quarter?",
+     "at": 1.9
+    },
+    {
+     "who": "Dad of #9",
+     "text": "Who's on oranges next week?",
+     "at": 2.8
+    },
+    {
+     "who": "Coach",
+     "text": "Training Thursday 5pm. Bring water.",
+     "at": 3.7,
+     "me": true
+    }
+   ],
+   "seconds": 5.4
+  },
+  {
+   "text": "Every. Single. Week.",
+   "accent": [
+    "Week."
+   ],
+   "body": "Send this to your team manager.",
+   "court": false,
+   "seconds": 2.0
+  }
+ ],
+ "cta": {
+  "line1": "Coach smarter free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Which parent are you?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "Every team has this chat",
+  "title": "The group chat after a 40-10 loss",
+  "accent": [
+   "40-10"
+  ]
+ }
+}
