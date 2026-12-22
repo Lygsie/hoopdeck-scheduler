@@ -1070,6 +1070,489 @@
       "status": "scheduled",
       "created_at": "2026-12-22T03:20:00Z",
       "results": {}
+    },
+    {
+      "id": "pin-jan01",
+      "scheduled_at": "2027-01-01T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: 8 week training plan",
+      "caption": "New season? Here's a simple order to teach junior basketball: ball handling, passing, layups, shooting, on-ball defence, rebounding, cutting, then help defence. One focus a week, then go around again a little harder. Every session is written out in 8 Ready-to-Run Practices: printable 60-minute plans for U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270101-8-week-training-plan.png",
+          "type": "image",
+          "name": "20270101-8-week-training-plan.png"
+        }
+      ],
+      "pin": {
+        "title": "8-week basketball training plan for juniors",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan04",
+      "scheduled_at": "2027-01-04T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: zigzag dribble drill",
+      "caption": "A zigzag dribbling drill for kids: dribble to each cone, cross over, change speed and finish with a layup. Run two lines so nobody waits long. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270104-zigzag-dribble-drill.png",
+          "type": "image",
+          "name": "20270104-zigzag-dribble-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "Zigzag dribble drill for young players",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan05",
+      "scheduled_at": "2027-01-05T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: basketball play sheets",
+      "caption": "Blank basketball play sheets for junior coaches: four play cards per page to cut out, plus a set play sheet that breaks a play into three steps with a job for each player. Correct half court markings. Part of the Practice & Playbook Kit, A4 and US Letter, instant download, A$7.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270105-basketball-play-sheets.png",
+          "type": "image",
+          "name": "20270105-basketball-play-sheets.png"
+        }
+      ],
+      "pin": {
+        "title": "Printable basketball play sheets for your clipboard",
+        "link": "https://payhip.com/b/ewhVO"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan06",
+      "scheduled_at": "2027-01-06T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: two line layup drill",
+      "caption": "The classic two-line layup drill: one line shoots, the other rebounds and passes to the next shooter. Do both sides so players learn to finish with either hand. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270106-two-line-layup-drill.png",
+          "type": "image",
+          "name": "20270106-two-line-layup-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "Two-line layup drill for junior teams",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan07",
+      "scheduled_at": "2027-01-07T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: fair playing time chart",
+      "caption": "How to share court time fairly in junior basketball: split each quarter into two blocks, so there are 8 blocks a game with 5 players on court. This chart shows how many blocks each player gets with 6 to 12 on the team. Plan the whole game free with the HoopDeck Rotation Planner at hoopdeck.app.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270107-fair-playing-time-chart.png",
+          "type": "image",
+          "name": "20270107-fair-playing-time-chart.png"
+        }
+      ],
+      "pin": {
+        "title": "Basketball playing time chart: 6 to 12 players",
+        "link": "https://hoopdeck.app/rotation"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan08",
+      "scheduled_at": "2027-01-08T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: team manager checklist",
+      "caption": "A basketball team manager checklist to get through before the first game: contacts, welcome letter, group chat, training details, fees, uniforms, duty roster and the team bag. The Team Manager Kit has printable, fillable sheets for all of it, A4 and US Letter, A$9.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270108-team-manager-checklist.png",
+          "type": "image",
+          "name": "20270108-team-manager-checklist.png"
+        }
+      ],
+      "pin": {
+        "title": "Team manager checklist before round 1",
+        "link": "https://payhip.com/b/q8v6j"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan11",
+      "scheduled_at": "2027-01-11T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: keep away passing drill",
+      "caption": "A fun passing drill for junior basketball: three attackers keep the ball from two defenders with no dribbling. Five passes in a row is a point. Teaches pass fakes, getting open and calm hands. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270111-keep-away-passing-drill.png",
+          "type": "image",
+          "name": "20270111-keep-away-passing-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "Keep-away 3-on-2 passing drill",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan12",
+      "scheduled_at": "2027-01-12T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: 60 minute training breakdown",
+      "caption": "How long should each part of a kids basketball training take? Try this 60-minute split: warm-up 8 minutes, first skill 10, second skill 12, compete 12, game 14 and wrap-up 4. Want it done for you? 8 Ready-to-Run Practices has eight full sessions built this way for U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270112-60-minute-training-breakdown.png",
+          "type": "image",
+          "name": "20270112-60-minute-training-breakdown.png"
+        }
+      ],
+      "pin": {
+        "title": "How to split a 60-minute basketball training",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan13",
+      "scheduled_at": "2027-01-13T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: form shooting drill",
+      "caption": "Fix shooting form up close before moving back. In this basketball shooting drill for kids, players make three from each spot around the ring, then take one small step back. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270113-form-shooting-drill.png",
+          "type": "image",
+          "name": "20270113-form-shooting-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "Form shooting drill: start close to the ring",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan14",
+      "scheduled_at": "2027-01-14T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: basketball scouting report",
+      "caption": "A simple printable basketball scouting report: key players and how to guard them, their offence and defence in tick boxes, a half court for their favourite play, and your three keys to the game. Part of the Practice & Playbook Kit. Fillable PDF, A4 and US Letter, instant download, A$7.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270114-basketball-scouting-report.png",
+          "type": "image",
+          "name": "20270114-basketball-scouting-report.png"
+        }
+      ],
+      "pin": {
+        "title": "Basketball scouting report template for juniors",
+        "link": "https://payhip.com/b/ewhVO"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan15",
+      "scheduled_at": "2027-01-15T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: basketball award ideas",
+      "caption": "15 basketball award ideas for the end of the season, so every kid gets something that's really about them: Rebound Machine, Best Listener, Sharp Shooter, Lockdown Defender and more. Print them on the blank certificate in the Evaluation & Awards Kit, with 6 ready-made awards too. Fillable PDF, A$7.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270115-basketball-award-ideas.png",
+          "type": "image",
+          "name": "20270115-basketball-award-ideas.png"
+        }
+      ],
+      "pin": {
+        "title": "15 basketball award ideas so no kid misses out",
+        "link": "https://payhip.com/b/xyoTt"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan18",
+      "scheduled_at": "2027-01-18T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: close out drill",
+      "caption": "A close-out drill for junior basketball defence: pass to the wing, sprint out, chop the feet and get a hand up, then play 1-on-1. Stops young defenders flying past the shooter. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270118-close-out-drill.png",
+          "type": "image",
+          "name": "20270118-close-out-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "Close-out drill: teach kids to defend the shot",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan19",
+      "scheduled_at": "2027-01-19T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: inbounds play sheet",
+      "caption": "A printable basketball inbounds sheet with two baseline and two sideline courts. Write who throws it in, who stays back as safety and what to look for, so nobody is guessing on game day. Part of the Practice & Playbook Kit. A4 and US Letter, instant download, A$7.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270119-inbounds-play-sheet.png",
+          "type": "image",
+          "name": "20270119-inbounds-play-sheet.png"
+        }
+      ],
+      "pin": {
+        "title": "Basketball inbounds play sheet: baseline and sideline",
+        "link": "https://payhip.com/b/ewhVO"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan20",
+      "scheduled_at": "2027-01-20T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: box out drill",
+      "caption": "A 3-on-3 box out drill for kids who watch the ball instead of rebounding. The coach shoots, each defender finds a body, boxes out, then chases the ball. Three stops in a row to swap. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270120-box-out-drill.png",
+          "type": "image",
+          "name": "20270120-box-out-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "3-on-3 box out drill for junior basketball",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan21",
+      "scheduled_at": "2027-01-21T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: parent welcome letter",
+      "caption": "Starting a junior basketball season? Send families one clear welcome letter: contacts, training, games, what to bring, how you communicate, how playing time works and key dates. The Team Manager Kit has the letter ready with wording you can type over. Fillable PDF, A$9.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270121-parent-welcome-letter.png",
+          "type": "image",
+          "name": "20270121-parent-welcome-letter.png"
+        }
+      ],
+      "pin": {
+        "title": "What to put in a team parent welcome letter",
+        "link": "https://payhip.com/b/q8v6j"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan22",
+      "scheduled_at": "2027-01-22T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: rebound and outlet drill",
+      "caption": "Start your fast break with a clean outlet pass. In this junior basketball drill the rebounder turns to the sideline, passes to the guard, and the guard pushes the ball up the middle. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270122-rebound-and-outlet-drill.png",
+          "type": "image",
+          "name": "20270122-rebound-and-outlet-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "Rebound and outlet drill to start the fast break",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan25",
+      "scheduled_at": "2027-01-25T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: 2 on 1 fast break drill",
+      "caption": "Teach kids to finish a 2-on-1 fast break. Start wide, attack the ring and read the defender: if they step up, pass; if they stay back, finish. Simple and fast with short lines. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270125-2-on-1-fast-break-drill.png",
+          "type": "image",
+          "name": "20270125-2-on-1-fast-break-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "2-on-1 fast break drill for young teams",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan26",
+      "scheduled_at": "2027-01-26T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: player goal cards",
+      "caption": "Printable basketball goal cards for junior players: what I am good at, one skill to improve, how I will practise at home and how I will be a good teammate. Two cards per page. Part of the Evaluation & Awards Kit with player evaluations, report cards and certificates. A4 and US Letter, A$7.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270126-player-goal-cards.png",
+          "type": "image",
+          "name": "20270126-player-goal-cards.png"
+        }
+      ],
+      "pin": {
+        "title": "Basketball goal cards kids fill in themselves",
+        "link": "https://payhip.com/b/xyoTt"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan27",
+      "scheduled_at": "2027-01-27T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: shell drill",
+      "caption": "The 4-on-4 shell drill teaches junior players help defence: pressure on the ball, one pass away in the gap, two passes away in the key. Everyone moves on every pass. From 8 Ready-to-Run Practices: printable 60-minute junior sessions with drills and court diagrams, U10 to U14, A$12.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270127-shell-drill.png",
+          "type": "image",
+          "name": "20270127-shell-drill.png"
+        }
+      ],
+      "pin": {
+        "title": "Shell drill: teach help defence to kids",
+        "link": "https://payhip.com/b/ySbEr"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan28",
+      "scheduled_at": "2027-01-28T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: junior basketball stats",
+      "caption": "You do not need every stat in junior basketball. Start with points, rebounds, assists, steals and blocks, turnovers and fouls. They show effort and what to work on at training. HoopDeck is a game-day app for junior basketball coaches with free tools: hoopdeck.app.",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270128-junior-basketball-stats.png",
+          "type": "image",
+          "name": "20270128-junior-basketball-stats.png"
+        }
+      ],
+      "pin": {
+        "title": "Which stats to keep in junior basketball",
+        "link": "https://hoopdeck.app"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pin-jan29",
+      "scheduled_at": "2027-01-29T12:00:00+11:00",
+      "platforms": [
+        "pinterest"
+      ],
+      "title": "Pin: new season coach checklist",
+      "caption": "A new season checklist for junior basketball coaches: tryouts, parents, an 8-week plan, first training, a few simple plays, fair minutes, player goals and presentation night. The Complete Bundle has printable sheets for all of it: 5 packs, 51 pages, A$25 (A$42 separately).",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/Lygsie/hoopdeck-media/main/pins/20270129-new-season-coach-checklist.png",
+          "type": "image",
+          "name": "20270129-new-season-coach-checklist.png"
+        }
+      ],
+      "pin": {
+        "title": "New basketball season checklist for coaches",
+        "link": "https://payhip.com/b/mwgl0"
+      },
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:30:00Z",
+      "results": {}
     }
   ]
 }
