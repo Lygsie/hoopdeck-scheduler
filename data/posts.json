@@ -1574,6 +1574,615 @@
       "status": "scheduled",
       "created_at": "2026-12-22T03:45:00Z",
       "results": {}
+    },
+    {
+      "id": "pjan02",
+      "scheduled_at": "2027-01-02T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Debate: equal minutes in a grand final",
+      "caption": "U12 grand final. Tied. Two minutes left. Equal minutes or your best five? 🏆\n\nWhatever you pick, tell the parents in round 1, not on the day.\n\nSend this to your team manager 👀 Side A or side B? 👇\n\nPlan your minutes free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270102-equal-minutes-final.mp4",
+          "type": "video",
+          "name": "20270102-equal-minutes-final.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270102-equal-minutes-final.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan03",
+      "scheduled_at": "2027-01-03T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Stats: who is your MVP, A or B?",
+      "caption": "Only one of them gets MVP. A or B? 🏆\n\nA: 18 points, 2 rebounds, 1 assist, 1 steal\nB: 8 points, 9 rebounds, 6 assists, 2 steals\n\nComment before the answer 👇 No changing it.\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270103-mvp-a-or-b.mp4",
+          "type": "video",
+          "name": "20270103-mvp-a-or-b.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270103-mvp-a-or-b.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan05",
+      "scheduled_at": "2027-01-05T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Pro: who actually scored what?",
+      "caption": "Final buzzer. The group chat wants numbers. You've got a scoreline and a guess. 📊\n\nTap the player, tap the stat, and the box score is done before you've packed up.\n\nWho keeps the stats for your team? 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270105-who-scored-what.mp4",
+          "type": "video",
+          "name": "20270105-who-scored-what.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270105-who-scored-what.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan06",
+      "scheduled_at": "2027-01-06T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Challenge: 2 seconds, who is open?",
+      "caption": "Somebody's wide open. You've got 2 seconds ⏱️🏀\n\nComment the number before the reveal 👇\n\nTwo defenders on the ball always means someone's free. Send this to a player who needs to see the floor 👀\n\nDraw your own plays free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270106-2-second-challenge-post.mp4",
+          "type": "video",
+          "name": "20270106-2-second-challenge-post.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270106-2-second-challenge-post.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan07",
+      "scheduled_at": "2027-01-07T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Box out: stop watching the shot",
+      "caption": "Shot goes up. Everyone watches it. Then you wonder where the rebounds went 🏀\n\nHit, turn, hold. Find a body, then the ball.\n\nDrill: coach shoots, 3-on-3, three stops in a row to swap.\n\nDoes your team box out or ball-watch? 👇\n\nDraw your drills free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270107-box-out.mp4",
+          "type": "video",
+          "name": "20270107-box-out.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270107-box-out.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan08",
+      "scheduled_at": "2027-01-08T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Free: 40 minutes for Jake, 10 for Max",
+      "caption": "40 minutes for Jake. 10 for Max. Nobody meant it. Nobody planned it either. 😬\n\nPlan it before tip-off and you've got an answer for every parent.\n\nDo you plan your subs or wing it? 👇\n\nRotation Planner: free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270108-40-minutes-vs-10.mp4",
+          "type": "video",
+          "name": "20270108-40-minutes-vs-10.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270108-40-minutes-vs-10.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan09",
+      "scheduled_at": "2027-01-09T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Debate: 4 fouls in the 3rd, sit them?",
+      "caption": "Best player. 4 fouls. 3rd quarter. You're up by 3. Do you sit them? 🤔\n\nA: save them for the end\nB: leave them on\n\nSend this to your assistant and see if you agree 👀\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270109-4-fouls-debate.mp4",
+          "type": "video",
+          "name": "20270109-4-fouls-debate.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270109-4-fouls-debate.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan10",
+      "scheduled_at": "2027-01-10T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Subbed all five, lost the lead",
+      "caption": "Up by 10. Subbed all five. There goes the lead 😩\n\nSub in pairs. Three stay on, two come in, and someone always knows what's going on.\n\nSend this to the coach who does line changes 🏒 Pairs or all five? 👇\n\nPlan your subs free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270110-subbed-all-five.mp4",
+          "type": "video",
+          "name": "20270110-subbed-all-five.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270110-subbed-all-five.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan11",
+      "scheduled_at": "2027-01-11T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "One pass: how many defenders moved?",
+      "caption": "One pass. How many of your defenders moved? 👀\n\nIf the answer is one, that's why the far side is always open.\n\nMove while the ball is in the air, not after it's caught. Run it in a 4-on-4 shell drill.\n\nHow many of yours move? 👇\n\nDraw your defence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270111-one-pass-who-moved.mp4",
+          "type": "video",
+          "name": "20270111-one-pass-who-moved.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270111-one-pass-who-moved.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan12",
+      "scheduled_at": "2027-01-12T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Pro: the kid nobody claps for",
+      "caption": "Every team has one. No highlights. No claps. 7 rebounds, 2 steals and 3 blocks a game 🛡️\n\nCount it, then tell them. It changes how a kid sees themselves.\n\nTag them, or tell us their number 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270112-nobody-claps-for.mp4",
+          "type": "video",
+          "name": "20270112-nobody-claps-for.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270112-nobody-claps-for.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan13",
+      "scheduled_at": "2027-01-13T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Challenge: spot what is broken",
+      "caption": "This offence is broken. You've got 3 seconds to spot it ⏱️🏀\n\nComment what's wrong before the reveal 👇\n\nTwo attackers in one spot means one defender guards both. Send this to the kid who follows the ball 😅\n\nDraw your spacing free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270113-broken-offence.mp4",
+          "type": "video",
+          "name": "20270113-broken-offence.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270113-broken-offence.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan14",
+      "scheduled_at": "2027-01-14T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Debate: zone in U10s",
+      "caption": "Zone in U10s. Smart or lazy? 🔥\n\nA: it works, we win\nB: nobody learns to guard a player\n\nCheck your comp's rules first, some don't allow it. Then fight it out in the comments 👇\n\nDraw your defence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270114-zone-in-u10s.mp4",
+          "type": "video",
+          "name": "20270114-zone-in-u10s.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270114-zone-in-u10s.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan15",
+      "scheduled_at": "2027-01-15T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Free: nobody knows the play",
+      "caption": "\"Run the play!\" ...which one is that again? 😅\n\nOne play they know beats ten they don't. Show it on a screen, walk it, then run it.\n\nHow many plays does your team really know? Be honest 👇\n\nDraw your plays free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270115-nobody-knows-the-play.mp4",
+          "type": "video",
+          "name": "20270115-nobody-knows-the-play.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270115-nobody-knows-the-play.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan16",
+      "scheduled_at": "2027-01-16T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Stats: who takes the last shot?",
+      "caption": "One shot left. Who takes it? 🎯\n\nA: 12 points on 5/18\nB: 8 points on 4/6\n\nComment A or B before the answer 👇 Then send it to the kid who says they're \"feeling it\" 😅\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270116-last-shot-a-or-b.mp4",
+          "type": "video",
+          "name": "20270116-last-shot-a-or-b.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270116-last-shot-a-or-b.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan17",
+      "scheduled_at": "2027-01-17T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Baseline drive: who helps?",
+      "caption": "Baseline drive. Nobody helps. Layup. Again 😤\n\nThe far-side defender has to leave their player and meet the ball outside the key. The next one drops to cover.\n\nLoud \"help!\" every time. Who helps on your team? 👇\n\nDraw your defence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270117-baseline-drive.mp4",
+          "type": "video",
+          "name": "20270117-baseline-drive.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270117-baseline-drive.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan18",
+      "scheduled_at": "2027-01-18T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "They pass, then stand there",
+      "caption": "They pass. Then they stand there and admire it 🧍\n\nPass, cut, fill. The cutter goes to the corner and the next two move up.\n\nRule at training: five passes before anyone shoots.\n\nCut or stand: which one's your team? 👇\n\nDraw your offence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270118-pass-then-stand.mp4",
+          "type": "video",
+          "name": "20270118-pass-then-stand.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270118-pass-then-stand.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan19",
+      "scheduled_at": "2027-01-19T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Pro: the dad who counts every point",
+      "caption": "\"I had him on 14, not 12.\" Every team has one 😂\n\nDon't argue with him. Hire him. Send one link and he keeps the stats while you coach.\n\nTag that parent 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270119-the-dad-who-counts.mp4",
+          "type": "video",
+          "name": "20270119-the-dad-who-counts.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270119-the-dad-who-counts.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan20",
+      "scheduled_at": "2027-01-20T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Challenge: trapped, who is safe?",
+      "caption": "You're trapped on the sideline. A, B or C? ⏱️🏀\n\nComment your pass before the reveal 👇\n\nWhen the trap comes, someone has to flash to the middle. Send this to your point guard 👀\n\nDraw your press break free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270120-trapped.mp4",
+          "type": "video",
+          "name": "20270120-trapped.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270120-trapped.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan21",
+      "scheduled_at": "2027-01-21T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Debate: skips training, starts Saturday?",
+      "caption": "Skipped training all week. Best player on the team. Do they start Saturday? 😬\n\nA: start them, they're a kid\nB: training earns the start\n\nSend this to your team manager before it comes up 👀 A or B? 👇\n\nPlan your starting five free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270121-skips-training.mp4",
+          "type": "video",
+          "name": "20270121-skips-training.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270121-skips-training.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan22",
+      "scheduled_at": "2027-01-22T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Free: tip-off in 10, no sub plan",
+      "caption": "Tip-off in 10 minutes. Your assistant asks who's on next. You say \"we'll see\" 😅\n\nTap who's on in each block. It checks you've always got 5 and writes the subs out for you.\n\nWhen do you plan yours: night before, car park or never? 👇\n\nRotation Planner: free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270122-no-sub-plan.mp4",
+          "type": "video",
+          "name": "20270122-no-sub-plan.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270122-no-sub-plan.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan23",
+      "scheduled_at": "2027-01-23T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Challenge: down 1, 5 seconds left",
+      "caption": "Down 1. 5 seconds. Sideline ball. A or B? ⏱️\n\nComment before the reveal 👇\n\nYou can't score if you never get it in. Safe catch, then attack. Does your team have a play for this? 👀\n\nDraw your last play free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270123-down-1-5-seconds.mp4",
+          "type": "video",
+          "name": "20270123-down-1-5-seconds.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270123-down-1-5-seconds.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan24",
+      "scheduled_at": "2027-01-24T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Stats: both scored 10",
+      "caption": "Both scored 10. The group chat says they had the same game. They didn't 👀\n\nA: 10 points, 1 rebound\nB: 10 points, 6 rebounds, 4 assists, 3 steals\n\nKids repeat what gets noticed. What stat do you praise most? 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270124-both-scored-10.mp4",
+          "type": "video",
+          "name": "20270124-both-scored-10.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270124-both-scored-10.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan25",
+      "scheduled_at": "2027-01-25T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "You miss, they score: get back",
+      "caption": "You miss. They get a layup. Every single time 😤\n\nFirst back: protect the ring\nSecond back: stop the ball\nThird: find a player\n\nSay it out loud at training until they do. Who's always first back on your team? 👇\n\nDraw your drills free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270125-transition-defence.mp4",
+          "type": "video",
+          "name": "20270125-transition-defence.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270125-transition-defence.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan26",
+      "scheduled_at": "2027-01-26T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Pro: same question, 12 parents",
+      "caption": "\"What was the score?\" x12 📱\n\nPin one link in the chat and let families look it up. You choose what they see.\n\nWhat does your group chat ask the most? 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270126-same-question-12-times.mp4",
+          "type": "video",
+          "name": "20270126-same-question-12-times.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270126-same-question-12-times.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan27",
+      "scheduled_at": "2027-01-27T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Challenge: who is asleep on defence?",
+      "caption": "One defender is asleep 😴 You've got 3 seconds.\n\nComment the number before the reveal 👇\n\nTwo passes away means you're the help. Send this to the kid who guards the far wing 👀\n\nDraw your defence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270127-asleep-on-defence.mp4",
+          "type": "video",
+          "name": "20270127-asleep-on-defence.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270127-asleep-on-defence.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan28",
+      "scheduled_at": "2027-01-28T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Debate: U10s shooting threes",
+      "caption": "U10s launching threes. Let them, or move them in? 🎯\n\nA: confidence first\nB: bad habits stick\n\nWe'd go close range first, then one step back when the form holds. You? 👇\n\nSend this to a coach who'd disagree 👀\n\nDraw your drills free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270128-u10s-shooting-threes.mp4",
+          "type": "video",
+          "name": "20270128-u10s-shooting-threes.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270128-u10s-shooting-threes.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan29",
+      "scheduled_at": "2027-01-29T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Pro: up 20, won by 6",
+      "caption": "Up 28-8. Cruising. Final score 32-26 😳\n\nThat's an 18-4 run against you. Was it the subs? The press? The play-by-play tells you.\n\nBiggest lead you've ever blown? 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270129-up-20-won-by-6.mp4",
+          "type": "video",
+          "name": "20270129-up-20-won-by-6.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270129-up-20-won-by-6.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan30",
+      "scheduled_at": "2027-01-30T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Challenge: good shot or bad shot?",
+      "caption": "Good shot or bad shot? Two rounds, 2 seconds each ⏱️🏀\n\nComment your answers before the reveal 👇\n\nShow your team this before training, then ask them the same question every time someone shoots 👀\n\nDraw your offence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270130-good-shot-bad-shot.mp4",
+          "type": "video",
+          "name": "20270130-good-shot-bad-shot.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270130-good-shot-bad-shot.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
+    },
+    {
+      "id": "pjan31",
+      "scheduled_at": "2027-01-31T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "First training back: your 60 minutes",
+      "caption": "First training back and no plan? Here's your 60 minutes 📋\n\n8 warm-up game\n10 skill 1\n12 skill 2\n12 compete\n14 game\n4 wrap-up\n\nOr print a full layups session, free 👉 hoopdeck.app/shop (or link in bio, then tap Shop)\n\nWhat's your first drill back? 👇\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballdrills",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270131-first-training-back.mp4",
+          "type": "video",
+          "name": "20270131-first-training-back.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270131-first-training-back.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T06:30:00Z",
+      "results": {}
     }
   ]
 }
