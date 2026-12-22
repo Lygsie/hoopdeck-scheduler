@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""HoopDeck scheduler: publishes due posts to Instagram and sends TikTok drafts.
+"""HoopDeck scheduler: publishes due posts to Instagram, TikTok and Pinterest.
 
 Run by GitHub Actions. Standard library only, so nothing to install.
 
@@ -14,6 +14,7 @@ Secrets (set from the web page, stored as GitHub Actions secrets):
   TIKTOK_AUTH_CODE (only during connect), NTFY_TOPIC (optional), GH_PAT,
   ZERNIO_API_KEY + ZERNIO_TIKTOK_ACCOUNT_ID (optional: public TikTok posting via Zernio)
 """
+import base64
 import json
 import os
 import subprocess
@@ -498,6 +499,63 @@ def notify_tiktok(post):
         log(f"phone notification failed: {e}")
 
 
+# ---------------------------------------------------------------- Pinterest
+
+# Pinterest has no login here. It reads https://hoopdeck.app/pins/feed.xml, which the
+# site builds from pins/feed.json in the media repo, and turns each new item into a pin
+# (usually within a day). So "posting" a pin means adding it to that file.
+PIN_REPO = "Lygsie/hoopdeck-media"
+PIN_FEED = "pins/feed.json"
+PIN_HOSTS = ("payhip.com", "hoopdeck.app")   # the only link targets the site forwards to
+PIN_KEEP = 50
+
+
+def pin_item(post):
+    media = post.get("media") or []
+    if len(media) != 1 or media[0]["type"] != "image":
+        raise RuntimeError("A pin needs exactly one image")
+    pin = post.get("pin") or {}
+    title = (pin.get("title") or post.get("title") or "").strip()
+    link = (pin.get("link") or "").strip()
+    if not title:
+        raise RuntimeError("A pin needs a title")
+    u = urllib.parse.urlparse(link)
+    host = (u.hostname or "").lower()
+    if u.scheme != "https" or not any(host == h or host.endswith("." + h) for h in PIN_HOSTS):
+        raise RuntimeError("A pin link must be a https payhip.com or hoopdeck.app page")
+    return {"id": post["id"], "title": title[:100], "description": (post.get("caption") or "")[:500],
+            "link": link, "image": media[0]["url"], "date": iso()}
+
+
+def pin_publish(post):
+    item = pin_item(post)
+    pat = os.environ.get("GH_PAT")
+    if not pat:
+        raise RuntimeError("GH_PAT secret is missing, so the pin feed can't be updated")
+    url = f"https://api.github.com/repos/{PIN_REPO}/contents/{PIN_FEED}"
+    headers = {"Authorization": f"Bearer {pat}", "Accept": "application/vnd.github+json"}
+    for attempt in range(4):
+        cur = http("GET", url + "?ref=main", headers=headers)
+        feed = json.loads(base64.b64decode(cur["content"]))
+        items = feed["items"]   # a missing list should fail loudly, not wipe the feed
+        if any(i.get("id") == item["id"] for i in items):
+            break   # already added by an earlier try
+        items.append(item)
+        items.sort(key=lambda i: datetime.fromisoformat(i["date"]))
+        feed["items"] = items[-PIN_KEEP:]
+        text = json.dumps(feed, indent=2, ensure_ascii=False) + "\n"
+        try:
+            http("PUT", url, headers=headers, json_body={
+                "message": f"Feed: add {item['id']}", "sha": cur["sha"], "branch": "main",
+                "content": base64.b64encode(text.encode()).decode()})
+            break
+        except ApiError as e:
+            if attempt == 3 or not str(e).startswith(("HTTP 409", "HTTP 422")):
+                raise
+            time.sleep(3)   # the file changed at the same moment: read it again
+    return {"status": "done", "note": "sent to Pinterest's feed, shows up within about a day"}
+
+
 # ---------------------------------------------------------------- analytics
 
 def ig_stats():
@@ -668,7 +726,7 @@ def collect_stats(force=False):
 
 # ---------------------------------------------------------------- modes
 
-PLATFORMS = {"instagram": ig_publish_post, "tiktok": tt_publish}
+PLATFORMS = {"instagram": ig_publish_post, "tiktok": tt_publish, "pinterest": pin_publish}
 
 
 def is_due(p, now):

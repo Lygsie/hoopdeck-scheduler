@@ -70,7 +70,7 @@
   code { background:#0d131b; padding:2px 6px; border-radius:5px; word-break:break-all; }
   a { color:var(--accent); }
   .hidden { display:none !important; }
-  :root { --ig:#3b82f6; --tt:#a855f7; }
+  :root { --ig:#3b82f6; --tt:#a855f7; --pin:#e60023; }
   .cal-head { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
   .cal-head h2 { margin:0; flex:1; text-align:center; font-size:18px; }
   .cal-grid { display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); gap:3px; }
@@ -82,15 +82,15 @@
   .cal-day.today .cal-num { color:var(--accent); font-weight:700; }
   .chip { display:flex; align-items:center; gap:3px; font-size:11px; line-height:1.2; color:#fff; border-radius:4px;
           padding:2px 4px; margin-bottom:2px; cursor:pointer; white-space:nowrap; overflow:hidden; }
-  .chip.instagram { background:var(--ig); } .chip.tiktok { background:var(--tt); }
+  .chip.instagram { background:var(--ig); } .chip.tiktok { background:var(--tt); } .chip.pinterest { background:var(--pin); }
   .chip .t { flex:1; overflow:hidden; text-overflow:ellipsis; min-width:0; }
   .chip .s { flex:0 0 auto; font-weight:700; }
   .cal-day { cursor:pointer; } .cal-day.sel { background:#16202c; border-color:#5b6b80; }
   .dayrow { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; margin-top:6px; color:#fff; cursor:pointer; }
-  .dayrow.instagram { background:var(--ig); } .dayrow.tiktok { background:var(--tt); }
+  .dayrow.instagram { background:var(--ig); } .dayrow.tiktok { background:var(--tt); } .dayrow.pinterest { background:var(--pin); }
   .dayrow .tm { font-size:12px; opacity:.9; width:62px; flex:0 0 auto; } .dayrow .t { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .ptag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:20px; color:#fff; margin-right:4px; }
-  .ptag.instagram { background:var(--ig); } .ptag.tiktok { background:var(--tt); }
+  .ptag.instagram { background:var(--ig); } .ptag.tiktok { background:var(--tt); } .ptag.pinterest { background:var(--pin); }
   .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:10px; }
   .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
   .tiles { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
@@ -153,6 +153,14 @@
       <label>Post to</label>
       <span class="chk"><input type="checkbox" id="pIG" checked> Instagram</span>
       <span class="chk"><input type="checkbox" id="pTT" checked> <span id="ttLabel">TikTok</span></span>
+      <span class="chk"><input type="checkbox" id="pPIN"> Pinterest</span>
+      <div id="pinBox" class="hidden">
+        <label for="pinTitle">Pin title (shown on Pinterest)</label>
+        <input type="text" id="pinTitle" maxlength="100" placeholder="e.g. Basketball practice plans, ready to print">
+        <label for="pinLink">Pin link (your Payhip shop or hoopdeck.app)</label>
+        <input type="text" id="pinLink" placeholder="https://payhip.com/b/...">
+        <p class="muted">Use one tall image (1000 x 1500 is best). The caption becomes the description, up to 500 characters. Pins show up within about a day of the time you pick.</p>
+      </div>
 
       <div class="row">
         <div><label for="date">Date</label><input type="date" id="date"></div>
@@ -180,6 +188,7 @@
       <div class="legend">
         <span><i style="background:var(--ig)"></i>Instagram</span>
         <span><i style="background:var(--tt)"></i>TikTok</span>
+        <span><i style="background:var(--pin)"></i>Pinterest</span>
         <span>🕒 waiting</span><span>✔ posted</span><span>✗ failed</span>
         <a href="#" id="calToday">Today</a>
       </div>
@@ -451,9 +460,9 @@ async function openPicker() {
   const box = $('picker');
   if (!box.classList.contains('hidden')) { box.classList.add('hidden'); return; }
   box.innerHTML = '<div class="muted">Loading...</div>'; box.classList.remove('hidden');
-  const lists = await Promise.all(['videos', 'images'].map(d =>
+  const lists = await Promise.all(['videos', 'images', 'pins'].map(d =>
     gh(`/repos/${MEDIA_REPO}/contents/${d}?ref=main`).catch(() => [])));
-  const files = lists.flat().filter(f => /\.(mp4|mov|jpe?g)$/i.test(f.name)).sort((a, b) => b.name.localeCompare(a.name));
+  const files = lists.flat().filter(f => /\.(mp4|mov|jpe?g)$/i.test(f.name) || /^pins\/.*\.png$/i.test(f.path)).sort((a, b) => b.name.localeCompare(a.name));
   box.innerHTML = '';
   if (!files.length) box.innerHTML = '<div class="muted">No videos or JPEGs found</div>';
   for (const f of files) {
@@ -485,18 +494,28 @@ function updateCount() {
   $('capCount').textContent = `${c.length}/2200 · ${tags}/30 hashtags`;
   $('capCount').style.color = c.length > 2200 || tags > 30 ? 'var(--bad)' : '';
 }
+const togglePin = () => $('pinBox').classList.toggle('hidden', !$('pPIN').checked);
+$('pPIN').onchange = togglePin;
+const pinLinkOk = v => { try { const u = new URL(v); return u.protocol === 'https:' && /(^|\.)(payhip\.com|hoopdeck\.app)$/.test(u.hostname); } catch { return false; } };
 let fromJob = null;   // video-maker job that this post came from
 function resetForm() {
   fromJob = null; editingId = null; draftMedia = []; renderMedia(); $('caption').value = ''; $('ptitle').value = ''; updateCount();
-  $('pIG').checked = $('pTT').checked = true;
+  $('pIG').checked = $('pTT').checked = true; $('pPIN').checked = false; $('pinTitle').value = $('pinLink').value = ''; togglePin();
   const t = melbParts(Date.now() + 86400000); $('date').value = t.date; $('time').value = '18:00';
   $('formTitle').textContent = 'New post'; $('cancelEdit').classList.add('hidden'); $('formErr').textContent = '';
 }
 function validate(platforms) {
   if (!draftMedia.length) return 'Add a video or photo first.';
-  if (!platforms.length) return 'Tick Instagram, TikTok or both.';
+  if (!platforms.length) return 'Tick at least one: Instagram, TikTok or Pinterest.';
+  if (platforms.includes('pinterest')) {
+    if (draftMedia.length !== 1 || draftMedia[0].type !== 'image') return 'Pinterest needs exactly one image. Schedule videos separately.';
+    if (!$('pinTitle').value.trim()) return 'Add a pin title.';
+    if (!pinLinkOk($('pinLink').value.trim())) return 'The pin link must be a https payhip.com or hoopdeck.app page.';
+    if ($('caption').value.length > 500) return 'Pinterest descriptions can be at most 500 characters.';
+  }
   if ($('caption').value.length > 2200) return 'Caption is over 2,200 characters.';
   if ((($('caption').value.match(/#[\w]+/g)) || []).length > 30) return 'Instagram allows at most 30 hashtags.';
+  if (platforms.includes('instagram') && draftMedia.some(m => /\.png$/i.test(m.url))) return 'Instagram only takes JPEG photos. Untick Instagram, or upload the image from your device to convert it.';
   if (platforms.includes('instagram') && draftMedia.length > 10) return 'Instagram carousels allow at most 10 items.';
   if (platforms.includes('tiktok') && TT_VIA !== 'zernio' && (draftMedia.length !== 1 || draftMedia[0].type !== 'video'))
     return 'TikTok drafts need exactly one video. Untick TikTok for photos or carousels.';
@@ -505,13 +524,14 @@ function validate(platforms) {
   return '';
 }
 async function submit(now) {
-  const platforms = [$('pIG').checked && 'instagram', $('pTT').checked && 'tiktok'].filter(Boolean);
+  const platforms = [$('pIG').checked && 'instagram', $('pTT').checked && 'tiktok', $('pPIN').checked && 'pinterest'].filter(Boolean);
   const err = validate(platforms); $('formErr').textContent = err; if (err) return;
   const when = now ? new Date().toISOString().replace(/\.\d+Z$/, 'Z') : melbToIso($('date').value, $('time').value);
   if (!now && new Date(when) < new Date(Date.now() - 60000)) { $('formErr').textContent = 'That time has already passed. Use Post now instead.'; return; }
   const post = { id: editingId || `p${Date.now().toString(36)}`, scheduled_at: when, platforms,
     title: $('ptitle').value.trim(), caption: $('caption').value, media: draftMedia.map(({ url, type, name }) => ({ url, type, name })),
     status: 'scheduled', created_at: new Date().toISOString(), results: {} };
+  if (platforms.includes('pinterest')) post.pin = { title: $('pinTitle').value.trim(), link: $('pinLink').value.trim() };
   $('scheduleBtn').disabled = $('nowBtn').disabled = true;
   try {
     await updatePosts(list => {
@@ -529,6 +549,7 @@ function edit(p) {
   editingId = p.id; draftMedia = p.media.map(m => ({ ...m })); renderMedia();
   $('caption').value = p.caption; $('ptitle').value = p.title || ''; updateCount();
   $('pIG').checked = p.platforms.includes('instagram'); $('pTT').checked = p.platforms.includes('tiktok');
+  $('pPIN').checked = p.platforms.includes('pinterest'); $('pinTitle').value = p.pin?.title || ''; $('pinLink').value = p.pin?.link || ''; togglePin();
   const t = melbParts(new Date(p.scheduled_at).getTime()); $('date').value = t.date; $('time').value = t.time;
   $('formTitle').textContent = 'Edit post'; $('cancelEdit').classList.remove('hidden'); show('new');
 }
@@ -543,13 +564,13 @@ function postRow(p, history) {
   if (p.media.length > 1) { const n = document.createElement('span'); n.className = 'n'; n.textContent = `+${p.media.length - 1}`; th.appendChild(n); }
   const body = document.createElement('div'); body.className = 'body';
   let html = `<div><b>${fmt(p.scheduled_at)}</b> `;
-  if (!history) html += p.platforms.map(x => pill(x === 'instagram' ? 'Instagram' : 'TikTok')).join('') + (p.status === 'posting' ? pill('posting now', 'warn') : '');
+  if (!history) html += p.platforms.map(x => pill(PL[x] || x)).join('') + (p.status === 'posting' ? pill('posting now', 'warn') : '');
   else html += pill(p.status, p.status === 'done' ? 'ok' : p.status === 'partial' ? 'warn' : 'bad');
   html += `</div><div class="cap">${esc(p.caption) || '<span class="muted">(no caption)</span>'}</div>`;
   if (history) {
     for (const pl of p.platforms) {
       const r = (p.results || {})[pl] || {};
-      const name = pl === 'instagram' ? 'Instagram' : 'TikTok';
+      const name = PL[pl] || pl;
       if (r.status === 'done') html += `<div>${pill(name, 'ok')} posted ${r.permalink ? `· <a href="${esc(r.permalink)}" target="_blank">view</a>` : ''}${r.note ? ` <span class="muted">(${esc(r.note)})</span>` : ''}</div>`;
       else if (r.status === 'sent') html += `<div>${pill(name, 'ok')} in your TikTok inbox. Open TikTok, paste the caption, tap Post.</div>`;
       else if (r.status === 'failed') html += `<div>${pill(name, 'bad')} <span class="err">${esc(r.error)}</span></div>`;
@@ -594,9 +615,10 @@ async function loadPosts() {
 // ------------------------------------------------------------------ calendar
 let selDay = melbParts(Date.now()).date;
 let calMonth = (() => { const p = melbParts(Date.now()); return p.date.slice(0, 7); })(); // "YYYY-MM"
-const PL = { instagram: 'Instagram', tiktok: 'TikTok' };
+const PL = { instagram: 'Instagram', tiktok: 'TikTok', pinterest: 'Pinterest' };
 function platStatus(p, pl) {
   const r = (p.results || {})[pl] || {};
+  if (pl === 'pinterest' && r.status === 'done') return { icon: '✔', text: 'Sent to Pinterest (shows up within about a day)', cls: 'ok' };
   if (r.status === 'done' || r.status === 'sent') return { icon: '✔', text: r.status === 'sent' ? 'In your TikTok inbox' : 'Posted', cls: 'ok' };
   if (r.status === 'failed' || p.status === 'missed') return { icon: '✗', text: r.error || 'Missed (more than 12 hours late)', cls: 'bad' };
   if (p.status === 'posting') return { icon: '🕒', text: 'Posting now', cls: 'warn' };
@@ -669,6 +691,7 @@ function openPost(id) {
   const mb = document.createElement('div'); mb.className = 'media-big';
   p.media.forEach(m => { const el = mediaEl(m); if (m.type === 'video') { el.controls = true; el.playsInline = true; } mb.appendChild(el); });
   sheet.appendChild(mb);
+  if (p.pin && p.platforms.includes('pinterest')) { const pi = document.createElement('div'); pi.innerHTML = `<b>${esc(p.pin.title)}</b><br><a href="${esc(p.pin.link)}" target="_blank">${esc(p.pin.link)}</a>`; sheet.appendChild(pi); }
   const cap = document.createElement('div'); cap.className = 'cap-full'; cap.textContent = p.caption || '(no caption)'; sheet.appendChild(cap);
   const act = document.createElement('div'); act.className = 'actions';
   const btn = (label, fn, ghost = true) => { const b = document.createElement('button'); b.className = 'btn small' + (ghost ? ' ghost' : ''); b.textContent = label;
