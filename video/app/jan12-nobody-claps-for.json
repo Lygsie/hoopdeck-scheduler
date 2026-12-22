@@ -1,0 +1,103 @@
+{
+ "music_seed": 12,
+ "hook": {
+  "text": "The kid nobody claps for has 7 rebounds a game",
+  "accent": [
+   "7",
+   "rebounds"
+  ],
+  "seconds": 2.6,
+  "bubbles": [
+   {
+    "sender": "From the stands",
+    "msg": "who's number 7 again?"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "img": "parent_view.png",
+   "cam": [
+    [
+     235,
+     620,
+     470
+    ],
+    [
+     235,
+     610,
+     440
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     12,
+     568,
+     470,
+     602,
+     "green"
+    ]
+   ],
+   "text": "7 rebounds. 2 steals. 3 blocks.",
+   "accent": [
+    "7",
+    "2",
+    "3"
+   ],
+   "body": "And 8 points nobody mentioned.",
+   "seconds": 3.0
+  },
+  {
+   "img": "card_def_2x.png",
+   "cam": [
+    [
+     349,
+     436,
+     960
+    ],
+    [
+     349,
+     436,
+     880
+    ]
+   ],
+   "text": "Give them their moment",
+   "accent": [
+    "moment"
+   ],
+   "body": "A card to save and share.",
+   "seconds": 2.8,
+   "chime": true,
+   "enter": true
+  },
+  {
+   "card": true,
+   "text": "Stats see what the crowd misses.",
+   "accent": [
+    "misses."
+   ],
+   "seconds": 2.2
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "Who is that kid on your team?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Every team has one",
+  "title": "The kid nobody claps for",
+  "accent": [
+   "nobody"
+  ],
+  "image": "card_def_2x.png",
+  "tilt": 3
+ }
+}

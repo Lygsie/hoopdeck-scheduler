@@ -1,0 +1,111 @@
+{
+ "hook": "Last shot. Who takes it, A or B?",
+ "accent": [
+  "Last",
+  "A",
+  "B?"
+ ],
+ "meme": true,
+ "music_seed": 16,
+ "scenes": [
+  {
+   "text": "Lock it in",
+   "accent": [
+    "in"
+   ],
+   "seconds": 3.2,
+   "court": false,
+   "timer": 3,
+   "versus": {
+    "a": [
+     [
+      "POINTS",
+      12
+     ],
+     [
+      "SHOTS",
+      "5/18"
+     ]
+    ],
+    "b": [
+     [
+      "POINTS",
+      8
+     ],
+     [
+      "SHOTS",
+      "4/6"
+     ]
+    ]
+   }
+  },
+  {
+   "text": "B. 67% beats 28%",
+   "accent": [
+    "B."
+   ],
+   "seconds": 3.2,
+   "body": "A scored more. A also missed 13.",
+   "court": false,
+   "versus": {
+    "a": [
+     [
+      "POINTS",
+      12
+     ],
+     [
+      "SHOTS",
+      "5/18"
+     ],
+     [
+      "HIT RATE",
+      "28%"
+     ]
+    ],
+    "b": [
+     [
+      "POINTS",
+      8
+     ],
+     [
+      "SHOTS",
+      "4/6"
+     ],
+     [
+      "HIT RATE",
+      "67%"
+     ]
+    ],
+    "win": "b"
+   }
+  },
+  {
+   "text": "Points hide the misses",
+   "accent": [
+    "misses"
+   ],
+   "seconds": 2.2,
+   "body": "Track makes and misses, not just the score.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "A or B for the last shot?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "You decide",
+  "title": "Who takes the last shot?",
+  "accent": [
+   "last"
+  ],
+  "image": "../app/vs-16.png",
+  "tag": "A or B?"
+ }
+}

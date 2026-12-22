@@ -1,0 +1,205 @@
+{
+ "2": {
+  "slug": "equal-minutes-final",
+  "title": "Debate: equal minutes in a grand final",
+  "cap": "U12 grand final. Tied. Two minutes left. Equal minutes or your best five? 🏆\n\nWhatever you pick, tell the parents in round 1, not on the day.\n\nSend this to your team manager 👀 Side A or side B? 👇\n\nPlan your minutes free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan02-equal-minutes-final.json"
+ },
+ "3": {
+  "slug": "mvp-a-or-b",
+  "title": "Stats: who is your MVP, A or B?",
+  "cap": "Only one of them gets MVP. A or B? 🏆\n\nA: 18 points, 2 rebounds, 1 assist, 1 steal\nB: 8 points, 9 rebounds, 6 assists, 2 steals\n\nComment before the answer 👇 No changing it.\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+  "app": false,
+  "path": "specs/jan03-mvp-a-or-b.json"
+ },
+ "5": {
+  "slug": "who-scored-what",
+  "title": "Pro: who actually scored what?",
+  "cap": "Final buzzer. The group chat wants numbers. You've got a scoreline and a guess. 📊\n\nTap the player, tap the stat, and the box score is done before you've packed up.\n\nWho keeps the stats for your team? 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+  "app": true,
+  "path": "app/jan05-who-scored-what.json"
+ },
+ "6": {
+  "slug": "2-second-challenge-post",
+  "title": "Challenge: 2 seconds, who is open?",
+  "cap": "Somebody's wide open. You've got 2 seconds ⏱️🏀\n\nComment the number before the reveal 👇\n\nTwo defenders on the ball always means someone's free. Send this to a player who needs to see the floor 👀\n\nDraw your own plays free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+  "app": false,
+  "path": "specs/jan06-2-second-challenge-post.json"
+ },
+ "7": {
+  "slug": "box-out",
+  "title": "Box out: stop watching the shot",
+  "cap": "Shot goes up. Everyone watches it. Then you wonder where the rebounds went 🏀\n\nHit, turn, hold. Find a body, then the ball.\n\nDrill: coach shoots, 3-on-3, three stops in a row to swap.\n\nDoes your team box out or ball-watch? 👇\n\nDraw your drills free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan07-box-out.json"
+ },
+ "8": {
+  "slug": "40-minutes-vs-10",
+  "title": "Free: 40 minutes for Jake, 10 for Max",
+  "cap": "40 minutes for Jake. 10 for Max. Nobody meant it. Nobody planned it either. 😬\n\nPlan it before tip-off and you've got an answer for every parent.\n\nDo you plan your subs or wing it? 👇\n\nRotation Planner: free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": true,
+  "path": "app/jan08-40-minutes-vs-10.json"
+ },
+ "9": {
+  "slug": "4-fouls-debate",
+  "title": "Debate: 4 fouls in the 3rd, sit them?",
+  "cap": "Best player. 4 fouls. 3rd quarter. You're up by 3. Do you sit them? 🤔\n\nA: save them for the end\nB: leave them on\n\nSend this to your assistant and see if you agree 👀\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan09-4-fouls-debate.json"
+ },
+ "10": {
+  "slug": "subbed-all-five",
+  "title": "Subbed all five, lost the lead",
+  "cap": "Up by 10. Subbed all five. There goes the lead 😩\n\nSub in pairs. Three stay on, two come in, and someone always knows what's going on.\n\nSend this to the coach who does line changes 🏒 Pairs or all five? 👇\n\nPlan your subs free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan10-subbed-all-five.json"
+ },
+ "11": {
+  "slug": "one-pass-who-moved",
+  "title": "One pass: how many defenders moved?",
+  "cap": "One pass. How many of your defenders moved? 👀\n\nIf the answer is one, that's why the far side is always open.\n\nMove while the ball is in the air, not after it's caught. Run it in a 4-on-4 shell drill.\n\nHow many of yours move? 👇\n\nDraw your defence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+  "app": false,
+  "path": "specs/jan11-one-pass-who-moved.json"
+ },
+ "12": {
+  "slug": "nobody-claps-for",
+  "title": "Pro: the kid nobody claps for",
+  "cap": "Every team has one. No highlights. No claps. 7 rebounds, 2 steals and 3 blocks a game 🛡️\n\nCount it, then tell them. It changes how a kid sees themselves.\n\nTag them, or tell us their number 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+  "app": true,
+  "path": "app/jan12-nobody-claps-for.json"
+ },
+ "13": {
+  "slug": "broken-offence",
+  "title": "Challenge: spot what is broken",
+  "cap": "This offence is broken. You've got 3 seconds to spot it ⏱️🏀\n\nComment what's wrong before the reveal 👇\n\nTwo attackers in one spot means one defender guards both. Send this to the kid who follows the ball 😅\n\nDraw your spacing free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+  "app": false,
+  "path": "specs/jan13-broken-offence.json"
+ },
+ "14": {
+  "slug": "zone-in-u10s",
+  "title": "Debate: zone in U10s",
+  "cap": "Zone in U10s. Smart or lazy? 🔥\n\nA: it works, we win\nB: nobody learns to guard a player\n\nCheck your comp's rules first, some don't allow it. Then fight it out in the comments 👇\n\nDraw your defence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan14-zone-in-u10s.json"
+ },
+ "15": {
+  "slug": "nobody-knows-the-play",
+  "title": "Free: nobody knows the play",
+  "cap": "\"Run the play!\" ...which one is that again? 😅\n\nOne play they know beats ten they don't. Show it on a screen, walk it, then run it.\n\nHow many plays does your team really know? Be honest 👇\n\nDraw your plays free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": true,
+  "path": "app/jan15-nobody-knows-the-play.json"
+ },
+ "16": {
+  "slug": "last-shot-a-or-b",
+  "title": "Stats: who takes the last shot?",
+  "cap": "One shot left. Who takes it? 🎯\n\nA: 12 points on 5/18\nB: 8 points on 4/6\n\nComment A or B before the answer 👇 Then send it to the kid who says they're \"feeling it\" 😅\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+  "app": false,
+  "path": "specs/jan16-last-shot-a-or-b.json"
+ },
+ "17": {
+  "slug": "baseline-drive",
+  "title": "Baseline drive: who helps?",
+  "cap": "Baseline drive. Nobody helps. Layup. Again 😤\n\nThe far-side defender has to leave their player and meet the ball outside the key. The next one drops to cover.\n\nLoud \"help!\" every time. Who helps on your team? 👇\n\nDraw your defence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+  "app": false,
+  "path": "specs/jan17-baseline-drive.json"
+ },
+ "18": {
+  "slug": "pass-then-stand",
+  "title": "They pass, then stand there",
+  "cap": "They pass. Then they stand there and admire it 🧍\n\nPass, cut, fill. The cutter goes to the corner and the next two move up.\n\nRule at training: five passes before anyone shoots.\n\nCut or stand: which one's your team? 👇\n\nDraw your offence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan18-pass-then-stand.json"
+ },
+ "19": {
+  "slug": "the-dad-who-counts",
+  "title": "Pro: the dad who counts every point",
+  "cap": "\"I had him on 14, not 12.\" Every team has one 😂\n\nDon't argue with him. Hire him. Send one link and he keeps the stats while you coach.\n\nTag that parent 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+  "app": true,
+  "path": "app/jan19-the-dad-who-counts.json"
+ },
+ "20": {
+  "slug": "trapped",
+  "title": "Challenge: trapped, who is safe?",
+  "cap": "You're trapped on the sideline. A, B or C? ⏱️🏀\n\nComment your pass before the reveal 👇\n\nWhen the trap comes, someone has to flash to the middle. Send this to your point guard 👀\n\nDraw your press break free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+  "app": false,
+  "path": "specs/jan20-trapped.json"
+ },
+ "21": {
+  "slug": "skips-training",
+  "title": "Debate: skips training, starts Saturday?",
+  "cap": "Skipped training all week. Best player on the team. Do they start Saturday? 😬\n\nA: start them, they're a kid\nB: training earns the start\n\nSend this to your team manager before it comes up 👀 A or B? 👇\n\nPlan your starting five free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan21-skips-training.json"
+ },
+ "22": {
+  "slug": "no-sub-plan",
+  "title": "Free: tip-off in 10, no sub plan",
+  "cap": "Tip-off in 10 minutes. Your assistant asks who's on next. You say \"we'll see\" 😅\n\nTap who's on in each block. It checks you've always got 5 and writes the subs out for you.\n\nWhen do you plan yours: night before, car park or never? 👇\n\nRotation Planner: free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": true,
+  "path": "app/jan22-no-sub-plan.json"
+ },
+ "23": {
+  "slug": "down-1-5-seconds",
+  "title": "Challenge: down 1, 5 seconds left",
+  "cap": "Down 1. 5 seconds. Sideline ball. A or B? ⏱️\n\nComment before the reveal 👇\n\nYou can't score if you never get it in. Safe catch, then attack. Does your team have a play for this? 👀\n\nDraw your last play free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+  "app": false,
+  "path": "specs/jan23-down-1-5-seconds.json"
+ },
+ "24": {
+  "slug": "both-scored-10",
+  "title": "Stats: both scored 10",
+  "cap": "Both scored 10. The group chat says they had the same game. They didn't 👀\n\nA: 10 points, 1 rebound\nB: 10 points, 6 rebounds, 4 assists, 3 steals\n\nKids repeat what gets noticed. What stat do you praise most? 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+  "app": false,
+  "path": "specs/jan24-both-scored-10.json"
+ },
+ "25": {
+  "slug": "transition-defence",
+  "title": "You miss, they score: get back",
+  "cap": "You miss. They get a layup. Every single time 😤\n\nFirst back: protect the ring\nSecond back: stop the ball\nThird: find a player\n\nSay it out loud at training until they do. Who's always first back on your team? 👇\n\nDraw your drills free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan25-transition-defence.json"
+ },
+ "26": {
+  "slug": "same-question-12-times",
+  "title": "Pro: same question, 12 parents",
+  "cap": "\"What was the score?\" x12 📱\n\nPin one link in the chat and let families look it up. You choose what they see.\n\nWhat does your group chat ask the most? 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": true,
+  "path": "app/jan26-same-question-12-times.json"
+ },
+ "27": {
+  "slug": "asleep-on-defence",
+  "title": "Challenge: who is asleep on defence?",
+  "cap": "One defender is asleep 😴 You've got 3 seconds.\n\nComment the number before the reveal 👇\n\nTwo passes away means you're the help. Send this to the kid who guards the far wing 👀\n\nDraw your defence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+  "app": false,
+  "path": "specs/jan27-asleep-on-defence.json"
+ },
+ "28": {
+  "slug": "u10s-shooting-threes",
+  "title": "Debate: U10s shooting threes",
+  "cap": "U10s launching threes. Let them, or move them in? 🎯\n\nA: confidence first\nB: bad habits stick\n\nWe'd go close range first, then one step back when the form holds. You? 👇\n\nSend this to a coach who'd disagree 👀\n\nDraw your drills free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck",
+  "app": false,
+  "path": "specs/jan28-u10s-shooting-threes.json"
+ },
+ "29": {
+  "slug": "up-20-won-by-6",
+  "title": "Pro: up 20, won by 6",
+  "cap": "Up 28-8. Cruising. Final score 32-26 😳\n\nThat's an 18-4 run against you. Was it the subs? The press? The play-by-play tells you.\n\nBiggest lead you've ever blown? 👇\n\nTry Pro free for 7 days, cancel anytime 👉 hoopdeck.app/upgrade (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballstats",
+  "app": true,
+  "path": "app/jan29-up-20-won-by-6.json"
+ },
+ "30": {
+  "slug": "good-shot-bad-shot",
+  "title": "Challenge: good shot or bad shot?",
+  "cap": "Good shot or bad shot? Two rounds, 2 seconds each ⏱️🏀\n\nComment your answers before the reveal 👇\n\nShow your team this before training, then ask them the same question every time someone shoots 👀\n\nDraw your offence free 👉 hoopdeck.app (link in bio)\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballiq",
+  "app": false,
+  "path": "specs/jan30-good-shot-bad-shot.json"
+ },
+ "31": {
+  "slug": "first-training-back",
+  "title": "First training back: your 60 minutes",
+  "cap": "First training back and no plan? Here's your 60 minutes 📋\n\n8 warm-up game\n10 skill 1\n12 skill 2\n12 compete\n14 game\n4 wrap-up\n\nOr print a full layups session, free 👉 hoopdeck.app/shop (or link in bio, then tap Shop)\n\nWhat's your first drill back? 👇\n\n#juniorbasketball #basketballcoach #youthbasketball #basketballaustralia #hoopdeck #basketballdrills",
+  "app": false,
+  "path": "specs/jan31-first-training-back.json"
+ }
+}

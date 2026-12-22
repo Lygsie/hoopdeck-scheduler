@@ -1,0 +1,159 @@
+{
+ "hook": "Shot goes up. Your whole team just watches.",
+ "accent": [
+  "watches."
+ ],
+ "meme": true,
+ "music_seed": 7,
+ "scenes": [
+  {
+   "text": "Three watchers",
+   "accent": [
+    "Three"
+   ],
+   "seconds": 1.4,
+   "body": "Everyone is looking at the ball.",
+   "offense": {
+    "1": [
+     3.9,
+     5.2
+    ],
+    "2": [
+     7.5,
+     7.4
+    ],
+    "3": [
+     11.1,
+     5.2
+    ]
+   },
+   "defense": {
+    "1": [
+     5.6,
+     3.2
+    ],
+    "2": [
+     7.5,
+     4.6
+    ],
+    "3": [
+     9.4,
+     3.2
+    ]
+   },
+   "ball": "2"
+  },
+  {
+   "text": "The offence doesn't watch",
+   "accent": [
+    "doesn't"
+   ],
+   "seconds": 2.6,
+   "body": "Two free runs to the ring.",
+   "ball": null,
+   "offense": {
+    "1": [
+     6.0,
+     1.6
+    ],
+    "3": [
+     9.0,
+     1.6
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      3.9,
+      5.2
+     ],
+     "to": [
+      6.0,
+      1.6
+     ],
+     "type": "cut"
+    },
+    {
+     "from": [
+      11.1,
+      5.2
+     ],
+     "to": [
+      9.0,
+      1.6
+     ],
+     "type": "cut"
+    }
+   ]
+  },
+  {
+   "text": "Fixed: hit, turn, hold",
+   "accent": [
+    "Fixed:"
+   ],
+   "seconds": 3.0,
+   "body": "Find a body first. Then find the ball.",
+   "offense": {
+    "1": [
+     4.2,
+     4.6
+    ],
+    "2": [
+     7.5,
+     6.8
+    ],
+    "3": [
+     10.8,
+     4.6
+    ]
+   },
+   "defense": {
+    "1": [
+     5.2,
+     3.7
+    ],
+    "2": [
+     7.5,
+     5.4
+    ],
+    "3": [
+     9.8,
+     3.7
+    ]
+   }
+  },
+  {
+   "text": "Three stops, then swap",
+   "accent": [
+    "Three"
+   ],
+   "seconds": 2.6,
+   "body": "Coach shoots, 3-on-3. Defence needs three rebounds in a row.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Draw your drills free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Does your team box out or ball-watch?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Rebounding",
+  "title": "Stop watching the shot",
+  "accent": [
+   "watching"
+  ],
+  "court_at": 3.4,
+  "court_box": [
+   1.5,
+   0,
+   13.5,
+   8.5
+  ],
+  "tag": "3v3"
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "hook": "Skipped training all week. Starts on Saturday?",
+ "accent": [
+  "Skipped",
+  "Starts"
+ ],
+ "meme": true,
+ "music_seed": 21,
+ "scenes": [
+  {
+   "text": "They're your best player",
+   "accent": [
+    "best"
+   ],
+   "seconds": 1.6,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.0,
+     2.0
+    ]
+   },
+   "ball": "1",
+   "highlight": "1"
+  },
+  {
+   "text": "Friday night, 9pm",
+   "accent": [
+    "9pm"
+   ],
+   "seconds": 5.4,
+   "court": false,
+   "chat": [
+    {
+     "who": "Assistant coach",
+     "text": "Start them. Kids don't drive themselves to training.",
+     "at": 0.15,
+     "me": false
+    },
+    {
+     "who": "Assistant coach",
+     "text": "The other nine turned up. What do I tell them?",
+     "at": 1.7,
+     "me": true
+    },
+    {
+     "who": "Assistant coach",
+     "text": "Tell them we want to win?",
+     "at": 3.4,
+     "me": false
+    }
+   ]
+  },
+  {
+   "text": "One rule for everyone",
+   "accent": [
+    "One"
+   ],
+   "seconds": 2.6,
+   "body": "Even your best player. Send this to your team manager.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Plan your starting five free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Miss training: start or bench?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "Coaches debate",
+  "title": "Skips training. Still starts?",
+  "accent": [
+   "starts?"
+  ],
+  "court_at": 3.3,
+  "tag": "A or B?",
+  "court_box": [
+   0,
+   1,
+   15,
+   10.5
+  ]
+ }
+}

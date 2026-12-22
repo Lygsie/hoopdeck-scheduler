@@ -1,0 +1,120 @@
+{
+ "hook": "Somebody's wide open. You've got 2 seconds.",
+ "accent": [
+  "open.",
+  "2"
+ ],
+ "meme": true,
+ "music_seed": 6,
+ "scenes": [
+  {
+   "text": "Who's open?",
+   "accent": [
+    "open?"
+   ],
+   "seconds": 2.4,
+   "body": "The ball is with player 5.",
+   "timer": 2,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     10.9,
+     4.2
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.0,
+     2.0
+    ]
+   },
+   "ball": "5"
+  },
+  {
+   "text": "3. All alone.",
+   "accent": [
+    "3."
+   ],
+   "seconds": 2.4,
+   "body": "Two defenders on the ball means someone is free.",
+   "highlight": "3"
+  },
+  {
+   "text": "Skip it across",
+   "accent": [
+    "Skip"
+   ],
+   "seconds": 2.6,
+   "body": "Teach your big: feel the double, look far side.",
+   "ball": "3",
+   "arrows": [
+    {
+     "from": [
+      10.4,
+      2.6
+     ],
+     "to": [
+      1.9,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "line1": "Draw your own plays free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Did you get it in 2 seconds?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "2-second challenge",
+  "title": "Who's open?",
+  "accent": [
+   "open?"
+  ],
+  "court_at": 3.0,
+  "tag": "2s",
+  "court_box": [
+   0,
+   0,
+   15,
+   10
+  ]
+ }
+}

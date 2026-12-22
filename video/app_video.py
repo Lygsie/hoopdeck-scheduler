@@ -96,7 +96,7 @@ def frame(ctx, t):
             y = pop_words(base, sc["text"], 700, a0, t, 130, sc.get("accent", []), per=0.08)
             if sc.get("body"):
                 al = int(255*eo(seg(lt, 0.5, 0.8))); d = ImageDraw.Draw(base); f = F(INTB, 52)
-                for j, line in enumerate(wrap(d, sc["body"], f, 900)):
+                for j, line in enumerate(wrap(d, sc["body"], f, 900) if al > 90 else []):
                     d.text((W/2 - tw(d, line, f)/2, y + 50 + j*70), line, font=f, fill=(230, 230, 230, al))
         else:
             name = sc["img"]
@@ -141,7 +141,7 @@ def frame(ctx, t):
 def check(spec, spec_dir):
     errs = []
     total = spec["hook"].get("seconds", 3.0) + sum(s.get("seconds", 3.0) for s in spec["scenes"]) + 3.2
-    if not 15 <= total <= 26: errs.append(f"length {total:.1f}s")
+    if not 12 <= total <= 26: errs.append(f"length {total:.1f}s")
     for i, s in enumerate(spec["scenes"]):
         for nm in [s.get("img")] + [x[1] for x in s.get("swap", [])]:
             if nm and not os.path.exists(os.path.join(spec_dir, nm)): errs.append(f"scene {i+1}: missing {nm}")

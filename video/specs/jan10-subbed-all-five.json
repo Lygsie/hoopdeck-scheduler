@@ -1,0 +1,139 @@
+{
+ "hook": "Subbed all five. There goes the lead.",
+ "accent": [
+  "five.",
+  "lead."
+ ],
+ "meme": true,
+ "music_seed": 10,
+ "scenes": [
+  {
+   "text": "Up by 10, all in rhythm",
+   "accent": [
+    "10,"
+   ],
+   "seconds": 1.4,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "Five cold players",
+   "accent": [
+    "cold"
+   ],
+   "seconds": 2.8,
+   "body": "Nobody has found their matchup. Nobody has touched the ball.",
+   "remove": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "offense": {
+    "6": [
+     7.5,
+     8.9
+    ],
+    "7": [
+     13.1,
+     6.3
+    ],
+    "8": [
+     1.9,
+     6.3
+    ],
+    "9": [
+     0.5,
+     1.0
+    ],
+    "10": [
+     10.4,
+     2.6
+    ]
+   },
+   "ball": "6"
+  },
+  {
+   "text": "Two in, three stay",
+   "accent": [
+    "Two"
+   ],
+   "seconds": 3.0,
+   "body": "Someone on court always knows what is going on.",
+   "remove": [
+    "8",
+    "9",
+    "10"
+   ],
+   "offense": {
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   }
+  },
+  {
+   "text": "Sub in pairs",
+   "accent": [
+    "pairs"
+   ],
+   "seconds": 2.6,
+   "body": "Next two sit beside you a minute early, watching their matchup.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Plan your subs free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Sub in pairs or all five?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Subs",
+  "title": "Never sub all five",
+  "accent": [
+   "five"
+  ],
+  "court_at": 6.0,
+  "court_box": [
+   0,
+   0,
+   15,
+   10
+  ],
+  "tag": "5 out"
+ }
+}

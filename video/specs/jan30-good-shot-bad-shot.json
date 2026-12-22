@@ -1,0 +1,159 @@
+{
+ "hook": "Good shot or bad shot? Two rounds.",
+ "accent": [
+  "Good",
+  "bad"
+ ],
+ "meme": true,
+ "music_seed": 30,
+ "scenes": [
+  {
+   "text": "Round 1: player 2 shoots",
+   "accent": [
+    "1:"
+   ],
+   "seconds": 2.3,
+   "timer": 2,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     9.8,
+     5.0
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.0,
+     2.0
+    ]
+   },
+   "ball": "2"
+  },
+  {
+   "text": "Good shot",
+   "accent": [
+    "Good"
+   ],
+   "seconds": 2.0,
+   "body": "Feet set. Nearest defender miles away.",
+   "highlight": "2"
+  },
+  {
+   "text": "Round 2: player 1 shoots",
+   "accent": [
+    "2:"
+   ],
+   "seconds": 2.3,
+   "timer": 2,
+   "offense": {
+    "1": [
+     7.5,
+     4.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     3.2
+    ],
+    "3": [
+     6.0,
+     5.0
+    ],
+    "2": [
+     9.0,
+     5.0
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "Bad shot",
+   "accent": [
+    "Bad"
+   ],
+   "seconds": 2.0,
+   "body": "Three defenders on one player.",
+   "highlight": "1",
+   "highlight_color": "red"
+  },
+  {
+   "text": "Two teammates wide open",
+   "accent": [
+    "open"
+   ],
+   "seconds": 2.6,
+   "body": "Stop, pivot, kick it out.",
+   "ball": "2",
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      4.6
+     ],
+     "to": [
+      13.1,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ],
+   "highlight": "2"
+  }
+ ],
+ "cta": {
+  "line1": "Draw your offence free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Did you get both?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "2 rounds",
+  "title": "Good shot or bad shot?",
+  "accent": [
+   "bad"
+  ],
+  "court_at": 3.2,
+  "tag": "2s",
+  "court_box": [
+   0,
+   0,
+   15,
+   10
+  ]
+ }
+}

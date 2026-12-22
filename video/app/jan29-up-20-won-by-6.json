@@ -1,0 +1,138 @@
+{
+ "music_seed": 29,
+ "hook": {
+  "text": "Up by 20. Won by 6. What happened?",
+  "accent": [
+   "20.",
+   "6."
+  ],
+  "seconds": 2.6,
+  "bubbles": [
+   {
+    "sender": "Assistant coach",
+    "msg": "how did that get so close??"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "img": "live_mid.jpg",
+   "cam": [
+    [
+     415,
+     338,
+     720
+    ],
+    [
+     415,
+     325,
+     690
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     82,
+     62,
+     748,
+     210,
+     "green"
+    ]
+   ],
+   "text": "28-8. Cruising.",
+   "accent": [
+    "28-8."
+   ],
+   "seconds": 2.4
+  },
+  {
+   "img": "live_final.jpg",
+   "cam": [
+    [
+     415,
+     325,
+     690
+    ],
+    [
+     415,
+     338,
+     720
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     82,
+     62,
+     748,
+     210,
+     "red"
+    ]
+   ],
+   "text": "32-26. Lucky.",
+   "accent": [
+    "32-26."
+   ],
+   "body": "That's an 18-4 run against you.",
+   "seconds": 2.8
+  },
+  {
+   "img": "live_final.jpg",
+   "cam": [
+    [
+     415,
+     561,
+     720
+    ],
+    [
+     415,
+     570,
+     690
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     415,
+     590,
+     748,
+     628,
+     "green"
+    ]
+   ],
+   "text": "Go back and find out why",
+   "accent": [
+    "why"
+   ],
+   "body": "Every basket is in the play-by-play.",
+   "seconds": 2.6
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "Biggest lead you have ever blown?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "What happened?",
+  "title": "Up 20. Won by 6.",
+  "accent": [
+   "6."
+  ],
+  "image": "live_final.jpg",
+  "image_crop": [
+   70,
+   40,
+   760,
+   240
+  ]
+ }
+}

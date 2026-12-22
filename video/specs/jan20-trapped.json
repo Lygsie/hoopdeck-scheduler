@@ -1,0 +1,160 @@
+{
+ "hook": "You're trapped. Who's the safe pass?",
+ "accent": [
+  "trapped.",
+  "safe"
+ ],
+ "meme": true,
+ "music_seed": 20,
+ "scenes": [
+  {
+   "text": "A, B or C?",
+   "accent": [
+    "A,",
+    "B",
+    "C?"
+   ],
+   "seconds": 3.2,
+   "timer": 3,
+   "offense": {
+    "1": [
+     1.8,
+     9.6
+    ],
+    "2": [
+     7.8,
+     10.0
+    ],
+    "3": [
+     0.5,
+     1.0
+    ],
+    "4": [
+     13.1,
+     6.3
+    ],
+    "5": [
+     5.8,
+     6.4
+    ]
+   },
+   "defense": {
+    "1": [
+     2.6,
+     11.0
+    ],
+    "2": [
+     1.1,
+     8.3
+    ],
+    "3": [
+     6.3,
+     9.9
+    ],
+    "4": [
+     1.8,
+     2.0
+    ],
+    "5": [
+     8.6,
+     3.8
+    ]
+   },
+   "ball": "1",
+   "arrows": [
+    {
+     "from": [
+      1.8,
+      9.6
+     ],
+     "to": [
+      7.8,
+      10.0
+     ],
+     "type": "pass",
+     "label": "A"
+    },
+    {
+     "from": [
+      1.8,
+      9.6
+     ],
+     "to": [
+      5.8,
+      6.4
+     ],
+     "type": "pass",
+     "label": "B",
+     "label_off": -52
+    },
+    {
+     "from": [
+      1.8,
+      9.6
+     ],
+     "to": [
+      0.5,
+      1.0
+     ],
+     "type": "pass",
+     "label": "C"
+    }
+   ]
+  },
+  {
+   "text": "B. The middle.",
+   "accent": [
+    "B."
+   ],
+   "seconds": 2.6,
+   "body": "A and C both go straight past a defender.",
+   "highlight": "5"
+  },
+  {
+   "text": "Flash to the ball",
+   "accent": [
+    "Flash"
+   ],
+   "seconds": 2.8,
+   "body": "Trap comes? Nearest big runs to the middle, hands up.",
+   "ball": "5",
+   "arrows": [
+    {
+     "from": [
+      1.8,
+      9.6
+     ],
+     "to": [
+      5.8,
+      6.4
+     ],
+     "type": "pass"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "line1": "Draw your press break free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "A, B or C?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "3-second challenge",
+  "title": "You're trapped. Now what?",
+  "accent": [
+   "trapped."
+  ],
+  "court_at": 3.6,
+  "tag": "A B C",
+  "court_box": [
+   0,
+   1,
+   11,
+   12
+  ]
+ }
+}

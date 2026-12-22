@@ -1,0 +1,114 @@
+{
+ "music_seed": 15,
+ "hook": {
+  "text": "\"Run the play!\" Nobody knows the play.",
+  "accent": [
+   "Nobody"
+  ],
+  "seconds": 2.6,
+  "bubbles": [
+   {
+    "sender": "Your point guard",
+    "msg": "which one is that again"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "img": "plays.jpg",
+   "cam": [
+    [
+     415,
+     430,
+     720
+    ],
+    [
+     562,
+     425,
+     400
+    ]
+   ],
+   "boxes": [
+    [
+     1.0,
+     9,
+     424,
+     246,
+     748,
+     606,
+     "green"
+    ]
+   ],
+   "text": "Show them. Don't shout it.",
+   "accent": [
+    "Show"
+   ],
+   "body": "Example plays, ready to open.",
+   "seconds": 2.8
+  },
+  {
+   "img": "board.jpg",
+   "taps": [
+    [
+     0.4,
+     451,
+     502
+    ],
+    [
+     1.2,
+     601,
+     585
+    ]
+   ],
+   "cam": [
+    [
+     415,
+     500,
+     740
+    ],
+    [
+     415,
+     520,
+     660
+    ]
+   ],
+   "text": "Or draw your own",
+   "accent": [
+    "own"
+   ],
+   "body": "Drag the players. Draw the lines.",
+   "seconds": 2.8
+  },
+  {
+   "card": true,
+   "text": "One play they know beats ten they don't.",
+   "accent": [
+    "One"
+   ],
+   "seconds": 2.4
+  }
+ ],
+ "cta": {
+  "line1": "Draw your plays free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "How many plays does your team really know?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "Coach board",
+  "title": "Nobody knows the play",
+  "accent": [
+   "Nobody"
+  ],
+  "image": "plays.jpg",
+  "image_crop": [
+   424,
+   246,
+   750,
+   606
+  ]
+ }
+}

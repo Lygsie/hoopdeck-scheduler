@@ -1,0 +1,169 @@
+{
+ "hook": "They pass. Then they just stand there.",
+ "accent": [
+  "stand"
+ ],
+ "meme": true,
+ "music_seed": 18,
+ "scenes": [
+  {
+   "text": "Pass and watch",
+   "accent": [
+    "watch"
+   ],
+   "seconds": 1.2,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     14.5,
+     1.0
+    ],
+    "5": [
+     0.5,
+     1.0
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "Pass, then cut",
+   "accent": [
+    "cut"
+   ],
+   "seconds": 2.8,
+   "body": "Hard to the ring, hands ready.",
+   "ball": "2",
+   "offense": {
+    "1": [
+     7.5,
+     3.4
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      13.1,
+      6.3
+     ],
+     "type": "pass"
+    },
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      7.5,
+      3.4
+     ],
+     "type": "cut"
+    }
+   ]
+  },
+  {
+   "text": "Everyone fills the gap",
+   "accent": [
+    "fills"
+   ],
+   "seconds": 3.2,
+   "body": "Cutter to the corner. The next two move up a spot.",
+   "offense": {
+    "1": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     1.9,
+     6.3
+    ],
+    "3": [
+     7.5,
+     8.9
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      3.4
+     ],
+     "to": [
+      0.5,
+      1.0
+     ],
+     "type": "cut"
+    },
+    {
+     "from": [
+      0.5,
+      1.0
+     ],
+     "to": [
+      1.9,
+      6.3
+     ],
+     "type": "cut"
+    },
+    {
+     "from": [
+      1.9,
+      6.3
+     ],
+     "to": [
+      7.5,
+      8.9
+     ],
+     "type": "cut"
+    }
+   ]
+  },
+  {
+   "text": "Same shape. New cutter.",
+   "accent": [
+    "New"
+   ],
+   "seconds": 2.6,
+   "body": "Swing it back and go again. Five passes before you shoot.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Draw your offence free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Does your team cut or stand?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Team offence",
+  "title": "Pass. Then move.",
+  "accent": [
+   "move."
+  ],
+  "court_at": 5.4,
+  "court_box": [
+   0,
+   0,
+   15,
+   10
+  ],
+  "tag": "5-out"
+ }
+}

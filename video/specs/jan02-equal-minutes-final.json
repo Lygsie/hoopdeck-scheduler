@@ -1,0 +1,125 @@
+{
+ "hook": "U12 grand final. Equal minutes or best five?",
+ "accent": [
+  "final.",
+  "five?"
+ ],
+ "meme": true,
+ "music_seed": 2,
+ "scenes": [
+  {
+   "text": "Tied. Two minutes left.",
+   "accent": [
+    "Tied."
+   ],
+   "seconds": 1.6,
+   "body": "Your best five, or whoever is next?",
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.0,
+     2.0
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "Two coaches. One bench.",
+   "accent": [
+    "One"
+   ],
+   "seconds": 5.4,
+   "court": false,
+   "chat": [
+    {
+     "who": "Assistant coach",
+     "text": "We played fair all season. We don't stop now.",
+     "at": 0.15,
+     "me": false
+    },
+    {
+     "who": "Assistant coach",
+     "text": "Everyone got minutes to GET here. It's a final.",
+     "at": 1.7,
+     "me": true
+    },
+    {
+     "who": "Assistant coach",
+     "text": "So the kids on the bench can just watch?",
+     "at": 3.4,
+     "me": false
+    }
+   ]
+  },
+  {
+   "text": "Decide in round 1",
+   "accent": [
+    "1"
+   ],
+   "seconds": 2.9,
+   "body": "Tell the parents before the season, not in the final. Send this to your team manager.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Plan your minutes free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Grand final: equal minutes or best five?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Coaches debate",
+  "title": "Equal minutes in a final?",
+  "accent": [
+   "final?"
+  ],
+  "court_at": 3.2,
+  "tag": "A or B?",
+  "court_box": [
+   0,
+   1,
+   15,
+   10.5
+  ]
+ }
+}

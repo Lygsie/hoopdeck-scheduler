@@ -1,0 +1,108 @@
+{
+ "hook": "U10s launching threes. Let them?",
+ "accent": [
+  "threes.",
+  "Let"
+ ],
+ "meme": true,
+ "music_seed": 28,
+ "scenes": [
+  {
+   "text": "From way out here",
+   "accent": [
+    "way"
+   ],
+   "seconds": 1.6,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.0
+    ],
+    "2": [
+     11.8,
+     5.4
+    ],
+    "3": [
+     3.2,
+     5.4
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "Let them or not?",
+   "accent": [
+    "not?"
+   ],
+   "seconds": 5.4,
+   "court": false,
+   "chat": [
+    {
+     "who": "Assistant coach",
+     "text": "Confidence first. Let them shoot.",
+     "at": 0.15,
+     "me": false
+    },
+    {
+     "who": "Assistant coach",
+     "text": "That's a throw, not a shot. The habit sticks.",
+     "at": 1.7,
+     "me": true
+    },
+    {
+     "who": "Assistant coach",
+     "text": "Nobody got better by not shooting.",
+     "at": 3.4,
+     "me": false
+    }
+   ]
+  },
+  {
+   "text": "Or try this",
+   "accent": [
+    "this"
+   ],
+   "seconds": 2.6,
+   "body": "Good form up close first. Same form? One step back.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Draw your drills free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "U10s shooting threes: yes or no?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Coaches debate",
+  "title": "U10s shooting threes?",
+  "accent": [
+   "threes?"
+  ],
+  "court_at": 3.2,
+  "tag": "A or B?",
+  "court_box": [
+   0,
+   0,
+   15,
+   10
+  ]
+ }
+}

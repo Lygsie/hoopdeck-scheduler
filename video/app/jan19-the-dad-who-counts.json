@@ -1,0 +1,127 @@
+{
+ "music_seed": 19,
+ "hook": {
+  "text": "That dad who counts every point? Give him a job.",
+  "accent": [
+   "job."
+  ],
+  "seconds": 2.6,
+  "bubbles": [
+   {
+    "sender": "Tom's Dad",
+    "msg": "I had him on 14, not 12"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "img": "keeper_link.png",
+   "cam": [
+    [
+     415,
+     571,
+     700
+    ],
+    [
+     415,
+     590,
+     660
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     145,
+     752,
+     686,
+     899,
+     "green"
+    ]
+   ],
+   "text": "Send him one link",
+   "accent": [
+    "one"
+   ],
+   "body": "No login needed.",
+   "seconds": 2.6
+  },
+  {
+   "img": "live_select.png",
+   "taps": [
+    [
+     0.3,
+     160,
+     183
+    ],
+    [
+     1.1,
+     330,
+     327
+    ]
+   ],
+   "cam": [
+    [
+     415,
+     330,
+     720
+    ],
+    [
+     415,
+     330,
+     680
+    ]
+   ],
+   "text": "He taps. You coach.",
+   "accent": [
+    "You"
+   ],
+   "seconds": 2.6
+  },
+  {
+   "img": "live_final.jpg",
+   "cam": [
+    [
+     415,
+     338,
+     720
+    ],
+    [
+     415,
+     561,
+     720
+    ]
+   ],
+   "text": "Everyone's happy",
+   "accent": [
+    "happy"
+   ],
+   "body": "Live score and a full box score.",
+   "seconds": 2.4
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "Who is that parent on your team?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Every team has one",
+  "title": "The dad who counts every point",
+  "accent": [
+   "every"
+  ],
+  "image": "live_final.jpg",
+  "image_crop": [
+   70,
+   0,
+   780,
+   450
+  ]
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "music_seed": 5,
+ "hook": {
+  "text": "Final buzzer. Who actually scored what?",
+  "accent": [
+   "Who"
+  ],
+  "seconds": 2.6,
+  "bubbles": [
+   {
+    "sender": "Team group chat",
+    "msg": "How many did Tom get??"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "img": "live_select.png",
+   "taps": [
+    [
+     0.3,
+     160,
+     183
+    ],
+    [
+     1.1,
+     330,
+     327
+    ]
+   ],
+   "cam": [
+    [
+     415,
+     330,
+     720
+    ],
+    [
+     415,
+     330,
+     680
+    ]
+   ],
+   "text": "Tap a player. Tap a stat.",
+   "accent": [
+    "Tap"
+   ],
+   "seconds": 2.4
+  },
+  {
+   "img": "live_final.jpg",
+   "cam": [
+    [
+     415,
+     338,
+     720
+    ],
+    [
+     415,
+     561,
+     720
+    ]
+   ],
+   "boxes": [
+    [
+     1.5,
+     9,
+     84,
+     586,
+     746,
+     890,
+     "green"
+    ]
+   ],
+   "text": "The box score is already done",
+   "accent": [
+    "already",
+    "done"
+   ],
+   "body": "Points, rebounds, assists, steals, blocks.",
+   "seconds": 3.0
+  },
+  {
+   "card": true,
+   "text": "No more guessing.",
+   "accent": [
+    "guessing."
+   ],
+   "seconds": 1.6
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "Who keeps the stats for your team?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "Game day",
+  "title": "Who scored what?",
+  "accent": [
+   "what?"
+  ],
+  "image": "live_final.jpg",
+  "image_crop": [
+   70,
+   0,
+   780,
+   450
+  ]
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "hook": "One pass. How many of your defenders moved?",
+ "accent": [
+  "How",
+  "many"
+ ],
+ "meme": true,
+ "music_seed": 11,
+ "scenes": [
+  {
+   "text": "Watch the defence",
+   "accent": [
+    "defence"
+   ],
+   "seconds": 1.2,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.0,
+     2.0
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "Zero. They watched it.",
+   "accent": [
+    "Zero."
+   ],
+   "seconds": 2.6,
+   "body": "X3 and X4 are guarding nobody useful.",
+   "ball": "2",
+   "arrows": [
+    {
+     "from": [
+      7.5,
+      8.9
+     ],
+     "to": [
+      13.1,
+      6.3
+     ],
+     "type": "pass"
+    }
+   ],
+   "highlight": "X3",
+   "highlight_color": "red"
+  },
+  {
+   "text": "Fixed: everyone moves",
+   "accent": [
+    "Fixed:"
+   ],
+   "seconds": 3.2,
+   "body": "Pressure the ball. Far side drops into the key.",
+   "defense": {
+    "1": [
+     8.9,
+     7.3
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     5.4,
+     4.6
+    ],
+    "4": [
+     5.0,
+     2.2
+    ],
+    "5": [
+     10.9,
+     3.9
+    ]
+   },
+   "highlight": "X3"
+  },
+  {
+   "text": "Move while it's in the air",
+   "accent": [
+    "air"
+   ],
+   "seconds": 2.6,
+   "body": "Shell drill, 4-on-4. If a defender is late, start again.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Draw your defence free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "How many of yours move?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "Team defence",
+  "title": "One pass. Who moved?",
+  "accent": [
+   "moved?"
+  ],
+  "court_at": 5.6,
+  "court_box": [
+   0,
+   0,
+   15,
+   10
+  ],
+  "tag": "0/5"
+ }
+}

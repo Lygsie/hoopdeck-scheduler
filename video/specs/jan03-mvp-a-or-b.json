@@ -1,0 +1,135 @@
+{
+ "hook": "Only one gets MVP. A or B?",
+ "accent": [
+  "MVP.",
+  "A",
+  "B?"
+ ],
+ "meme": true,
+ "music_seed": 3,
+ "scenes": [
+  {
+   "text": "Lock it in",
+   "accent": [
+    "in"
+   ],
+   "seconds": 3.2,
+   "court": false,
+   "timer": 3,
+   "versus": {
+    "a": [
+     [
+      "POINTS",
+      18
+     ],
+     [
+      "REBOUNDS",
+      2
+     ],
+     [
+      "ASSISTS",
+      1
+     ],
+     [
+      "STEALS",
+      1
+     ]
+    ],
+    "b": [
+     [
+      "POINTS",
+      8
+     ],
+     [
+      "REBOUNDS",
+      9
+     ],
+     [
+      "ASSISTS",
+      6
+     ],
+     [
+      "STEALS",
+      2
+     ]
+    ]
+   }
+  },
+  {
+   "text": "B. 30 to 23.5",
+   "accent": [
+    "B."
+   ],
+   "seconds": 3.6,
+   "body": "That's the MVP score in HoopDeck. Rebounds, assists and steals all count.",
+   "court": false,
+   "versus": {
+    "a": [
+     [
+      "POINTS",
+      18
+     ],
+     [
+      "REBOUNDS",
+      2
+     ],
+     [
+      "ASSISTS",
+      1
+     ],
+     [
+      "STEALS",
+      1
+     ]
+    ],
+    "b": [
+     [
+      "POINTS",
+      8
+     ],
+     [
+      "REBOUNDS",
+      9
+     ],
+     [
+      "ASSISTS",
+      6
+     ],
+     [
+      "STEALS",
+      2
+     ]
+    ],
+    "win": "b"
+   }
+  },
+  {
+   "text": "Points are the loud stat",
+   "accent": [
+    "loud"
+   ],
+   "seconds": 2.2,
+   "body": "The other three win you games.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "Did you pick A or B?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "You decide",
+  "title": "Who is your MVP?",
+  "accent": [
+   "MVP?"
+  ],
+  "image": "../app/vs-3.png",
+  "tag": "A or B?"
+ }
+}

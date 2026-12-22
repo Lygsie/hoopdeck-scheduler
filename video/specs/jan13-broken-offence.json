@@ -1,0 +1,137 @@
+{
+ "hook": "This offence is broken. Spot it in 3 seconds.",
+ "accent": [
+  "broken.",
+  "3"
+ ],
+ "meme": true,
+ "music_seed": 13,
+ "scenes": [
+  {
+   "text": "What's wrong here?",
+   "accent": [
+    "wrong"
+   ],
+   "seconds": 3.2,
+   "body": "Look left.",
+   "timer": 3,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     2.6,
+     5.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.7,
+     6.3
+    ],
+    "4": [
+     5.6,
+     2.8
+    ],
+    "5": [
+     9.0,
+     2.0
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "3 and 4. Same spot.",
+   "accent": [
+    "Same"
+   ],
+   "seconds": 2.6,
+   "body": "One defender is guarding both of them.",
+   "highlight": "4",
+   "highlight_color": "red"
+  },
+  {
+   "text": "Fixed: go to the corner",
+   "accent": [
+    "Fixed:"
+   ],
+   "seconds": 2.8,
+   "body": "Now it takes two defenders.",
+   "offense": {
+    "4": [
+     0.5,
+     1.0
+    ]
+   },
+   "defense": {
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      2.6,
+      5.0
+     ],
+     "to": [
+      0.5,
+      1.0
+     ],
+     "type": "cut"
+    }
+   ],
+   "highlight": "4"
+  }
+ ],
+ "cta": {
+  "line1": "Draw your spacing free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Did you spot it?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "3-second challenge",
+  "title": "What's broken here?",
+  "accent": [
+   "broken"
+  ],
+  "court_at": 3.2,
+  "tag": "3s",
+  "court_box": [
+   0,
+   0,
+   15,
+   10
+  ]
+ }
+}

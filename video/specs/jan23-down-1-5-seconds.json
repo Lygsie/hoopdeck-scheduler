@@ -1,0 +1,149 @@
+{
+ "hook": "Down 1. 5 seconds. Who gets the ball?",
+ "accent": [
+  "1.",
+  "5"
+ ],
+ "meme": true,
+ "music_seed": 23,
+ "scenes": [
+  {
+   "text": "A or B?",
+   "accent": [
+    "A",
+    "B?"
+   ],
+   "seconds": 3.2,
+   "body": "Sideline ball.",
+   "timer": 3,
+   "offense": {
+    "1": [
+     14.5,
+     8.6
+    ],
+    "2": [
+     10.0,
+     11.0
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     3.2
+    ]
+   },
+   "defense": {
+    "1": [
+     13.0,
+     8.4
+    ],
+    "2": [
+     8.6,
+     10.4
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     11.2,
+     4.5
+    ]
+   },
+   "ball": "1",
+   "arrows": [
+    {
+     "from": [
+      14.5,
+      8.6
+     ],
+     "to": [
+      10.0,
+      11.0
+     ],
+     "type": "pass",
+     "label": "A",
+     "label_off": -52
+    },
+    {
+     "from": [
+      14.5,
+      8.6
+     ],
+     "to": [
+      10.4,
+      3.2
+     ],
+     "type": "pass",
+     "label": "B"
+    }
+   ]
+  },
+  {
+   "text": "A. Get it in first.",
+   "accent": [
+    "A."
+   ],
+   "seconds": 2.8,
+   "body": "B looks better, but X5 is standing in the lane.",
+   "highlight": "X5",
+   "highlight_color": "red"
+  },
+  {
+   "text": "5 seconds is plenty",
+   "accent": [
+    "plenty"
+   ],
+   "seconds": 2.8,
+   "body": "Catch, turn, attack the ring.",
+   "ball": "2",
+   "arrows": [
+    {
+     "from": [
+      14.5,
+      8.6
+     ],
+     "to": [
+      10.0,
+      11.0
+     ],
+     "type": "pass"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "line1": "Draw your last play free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "A or B?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Last play",
+  "title": "Down 1. 5 seconds.",
+  "accent": [
+   "5"
+  ],
+  "court_at": 3.6,
+  "tag": "A or B?",
+  "court_box": [
+   4,
+   1,
+   15,
+   12.5
+  ]
+ }
+}

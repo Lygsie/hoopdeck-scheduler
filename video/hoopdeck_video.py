@@ -15,6 +15,7 @@ Spec (court coords in metres, FIBA half court: x 0..15 across, y 0 = baseline at
      "seconds": 3.2, "court": true},
     ...                                                   # positions carry forward; list only who moves
     {"text": "Deflect it? Swap in", "body": "...", "court": false}     # text card
+    {"text": "Pick one", "court": false, "timer": 3, "versus": {"a": [["PTS", 18]], "b": [["PTS", 8]], "win": "b"}}  # A or B stat cards, OK as scene 1
     {"text": "Here's the full 60", "court": false, "page": {"image": "app/page.png", "tilt": -3}}  # printable page
   ],
   "cta": {"line1": "Draw your own plays free", "line2": "hoopdeck.app", "question": "optional comment bait"},
@@ -71,7 +72,7 @@ def check(spec):
     total = 2.6 + sum(s.get("seconds", 3.2) for s in sc)
     lo = 8 if spec.get("meme") else 14  # memes are short loops
     if not lo <= total <= 26: errs.append(f"length {total:.1f}s (want {lo+1}-25s)")
-    if not sc or not sc[0].get("court", True): errs.append("scene 1 must be a court scene (hook goes over it)")
+    if not sc or not (sc[0].get("court", True) or sc[0].get("versus")): errs.append("scene 1 must be a court scene (hook goes over it)")
     for i, (st, en) in enumerate(resolve(spec)):
         if not sc[i].get("court", True): continue
         o, d, b = en
@@ -419,21 +420,21 @@ def render_frame(spec, ctx, t):
                     d.text((W/2 - tw(d, line, f)/2, CY0 + CH + 40 + j*58), line, font=f, fill=(235, 235, 235, al))
     elif sc.get("chat"):  # group chat: [{"who", "text", "at", "me": bool}]
         y = pop_words(base, sc.get("text", ""), 200, a0, t, 96, sc.get("accent", []), per=0.06)
-        d = ImageDraw.Draw(base); y = max(y, 330) + 40; fb = F(INTB, 54); fn = F(INTX, 34)
+        d = ImageDraw.Draw(base); y = max(y, 330) + 110; fb = F(INTB, 60); fn = F(INTX, 36)
         for m in sc["chat"]:
             u = seg(t - a0, m["at"], m["at"] + 0.25)
-            lines = wrap(d, m["text"], fb, 700); bw = max(tw(d, l, fb) for l in lines) + 60
-            bh = 66*len(lines) + 34 + (40 if not m.get("me") else 0)
+            lines = wrap(d, m["text"], fb, 760); bw = max(tw(d, l, fb) for l in lines) + 60
+            bh = 72*len(lines) + 34 + (40 if not m.get("me") else 0)
             if u > 0:
                 k = back(u); x0 = W - 60 - bw if m.get("me") else 60
                 lay = Image.new("RGBA", (int(bw) + 8, int(bh) + 8), (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
                 ld.rounded_rectangle((0, 0, bw, bh), 34, fill=(RED if m.get("me") else (44, 44, 46)) + (255,))
                 ty = 18
                 if not m.get("me"): ld.text((30, 14), m["who"], font=fn, fill=(255, 150, 150, 255)); ty = 56
-                for j, l in enumerate(lines): ld.text((30, ty + j*66), l, font=fb, fill=WHITE + (255,))
+                for j, l in enumerate(lines): ld.text((30, ty + j*72), l, font=fb, fill=WHITE + (255,))
                 if k != 1: lay = lay.resize((max(1, int(lay.width*k)), max(1, int(lay.height*k))), Image.BICUBIC)
                 base.alpha_composite(lay, (int(x0 + (0 if not m.get("me") else bw - lay.width)), int(y)))
-            y += bh + 26
+            y += bh + 40
     elif sc.get("stats"):  # stat card: {"title", "rows": [[label, value], ...]}
         st = sc["stats"]; d = ImageDraw.Draw(base)
         y = pop_words(base, sc.get("text", ""), 200, a0, t, 96, sc.get("accent", []), per=0.06)
@@ -450,6 +451,32 @@ def render_frame(spec, ctx, t):
                 cnt = int(round(val * eo(seg(t - a0, rt, rt + 0.5)))) if isinstance(val, (int, float)) else val
                 fv = F(ANTON, 80); sv = str(cnt); d.text((W - 130 - tw(d, sv, fv), ry), sv, font=fv, fill=RED)
                 if j < len(rows) - 1: d.line((130, ry + 106, W - 130, ry + 106), fill=(225, 220, 210), width=3)
+    elif sc.get("versus"):  # A or B stat lines: {"a": [[label, value], ...], "b": [...], "win": "a"|"b" (optional)}
+        v_ = sc["versus"]; d = ImageDraw.Draw(base); lt0 = t - a0
+        for q, (side, cx_) in enumerate((("a", 290), ("b", W - 290))):
+            rows = v_[side]; top = 640; ch_ = 190 + 150*len(rows); win = v_.get("win") == side
+            lose = v_.get("win") and not win
+            d.rounded_rectangle((cx_-240, top, cx_+240, top+ch_), 36, fill=(250, 247, 240) if not lose else (150, 146, 140))
+            hc = RED if not v_.get("win") else ((30, 150, 95) if win else (90, 90, 90))
+            d.rounded_rectangle((cx_-240, top, cx_+240, top+150), 36, fill=hc); d.rectangle((cx_-240, top+90, cx_+240, top+150), fill=hc)
+            f = F(ANTON, 110); d.text((cx_ - tw(d, side.upper(), f)/2, top + 2), side.upper(), font=f, fill=WHITE)
+            for j, (lab, val) in enumerate(rows):
+                ry = top + 172 + j*150; fv = F(ANTON, 92 if len(str(val)) < 4 else 76); fl = F(INTX, 34)
+                d.text((cx_ - tw(d, str(val), fv)/2, ry), str(val), font=fv, fill=RED if not lose else (70, 70, 70))
+                d.text((cx_ - tw(d, lab, fl)/2, ry + 108), lab, font=fl, fill=INK)
+            if win:
+                o = 14 + 6*math.sin(lt0*7); d.rounded_rectangle((cx_-240-o, top-o, cx_+240+o, top+ch_+o), 44, outline=GREEN, width=10)
+        hooking = si == 0 and lt0 < HOOK_T; tt0 = a0 + (HOOK_T if si == 0 else 0)
+        if hooking: pop_words(base, spec["hook"], 170, 0.0, t, 112, spec.get("accent", []))
+        else: pop_words(base, sc.get("text", ""), 190, tt0, t, 100, sc.get("accent", []))
+        d = ImageDraw.Draw(base)
+        if sc.get("timer") and not hooking:
+            tt = t - tt0; n = int(sc["timer"]) - int(tt)
+            if 0 <= tt < sc["timer"] and n > 0:
+                rr_ = 84; cy = 520; f = F(ANTON, 104); d.ellipse((W/2-rr_, cy-rr_, W/2+rr_, cy+rr_), fill=WHITE, outline=RED, width=10); d.text((W/2 - tw(d, str(n), f)/2, cy-76), str(n), font=f, fill=RED)
+        if sc.get("body") and not hooking:
+            f = F(INTB, 44)
+            for j, line in enumerate(wrap(d, sc["body"], f, 960)[:3]): d.text((W/2 - tw(d, line, f)/2, 1490 + j*58), line, font=f, fill=(235, 235, 235))
     elif sc.get("page"):  # printable page sliding in: {"image": path from video/, "tilt": degrees}
         pg_ = sc["page"]; key = ("page", pg_["image"])
         if key not in _f:
@@ -465,7 +492,7 @@ def render_frame(spec, ctx, t):
         y = pop_words(base, sc.get("text", ""), 640, tt0, t, 130, sc.get("accent", []), per=0.08)
         if sc.get("body"):
             al = int(255*eo(seg(t, tt0 + 0.5, tt0 + 0.8))); d = ImageDraw.Draw(base); f = F(INTB, 52)
-            for j, line in enumerate(wrap(d, sc["body"], f, 900)):
+            for j, line in enumerate(wrap(d, sc["body"], f, 900) if al > 90 else []):
                 d.text((W/2 - tw(d, line, f)/2, y + 50 + j*70), line, font=f, fill=(230, 230, 230, al))
     brand(base)
     ImageDraw.Draw(base).rectangle((0, H-10, int(W*t/total), H), fill=RED)
@@ -537,6 +564,7 @@ def render(spec, out):
 
 if __name__ == "__main__":
     cmd, sp = sys.argv[1], json.load(open(sys.argv[2]))
+    if sp.get("cover"): sp["cover"]["_dir"] = os.path.dirname(os.path.abspath(sys.argv[2]))  # cover images sit relative to the spec
     errs, warns = check(sp)
     for w_ in warns: print("WARN", w_)
     for e in errs: print("ERROR", e)

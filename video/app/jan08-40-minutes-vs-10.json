@@ -1,0 +1,137 @@
+{
+ "music_seed": 8,
+ "hook": {
+  "text": "40 minutes for Jake. 10 for Max.",
+  "accent": [
+   "40",
+   "10"
+  ],
+  "seconds": 2.6,
+  "bubbles": [
+   {
+    "sender": "Max's Mum",
+    "msg": "Is Max ok? He barely played"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "img": "rot_before.jpg",
+   "cam": [
+    [
+     415,
+     430,
+     720
+    ],
+    [
+     415,
+     440,
+     690
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     690,
+     320,
+     748,
+     575,
+     "red"
+    ]
+   ],
+   "text": "Nobody planned it. It just happens.",
+   "accent": [
+    "just",
+    "happens."
+   ],
+   "seconds": 2.8
+  },
+  {
+   "img": "rot_after.jpg",
+   "cam": [
+    [
+     415,
+     440,
+     690
+    ],
+    [
+     415,
+     430,
+     720
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     690,
+     320,
+     748,
+     575,
+     "green"
+    ]
+   ],
+   "text": "Same 7 kids. Fair minutes.",
+   "accent": [
+    "Fair"
+   ],
+   "body": "30 or 25 each. Always 5 on court.",
+   "seconds": 3.0
+  },
+  {
+   "img": "rot_after.jpg",
+   "cam": [
+    [
+     320,
+     630,
+     560
+    ],
+    [
+     310,
+     640,
+     540
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     86,
+     730,
+     545,
+     812,
+     "green"
+    ]
+   ],
+   "text": "And your subs, by the minute",
+   "accent": [
+    "subs,"
+   ],
+   "seconds": 2.4
+  }
+ ],
+ "cta": {
+  "line1": "Plan fair minutes free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Do you plan your subs, or wing it?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "Fair minutes",
+  "title": "40 minutes vs 10",
+  "accent": [
+   "10"
+  ],
+  "image": "rot_before.jpg",
+  "image_crop": [
+   80,
+   262,
+   752,
+   612
+  ]
+ }
+}

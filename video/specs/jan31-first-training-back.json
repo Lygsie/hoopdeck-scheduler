@@ -1,0 +1,111 @@
+{
+ "hook": "First training back. Your 60 minutes, sorted.",
+ "accent": [
+  "60",
+  "sorted."
+ ],
+ "meme": true,
+ "music_seed": 31,
+ "scenes": [
+  {
+   "text": "No plan? Take this one.",
+   "accent": [
+    "Take"
+   ],
+   "seconds": 1.4,
+   "offense": {
+    "1": [
+     11.8,
+     10.4
+    ],
+    "2": [
+     3.2,
+     10.4
+    ],
+    "3": [
+     12.6,
+     11.8
+    ],
+    "4": [
+     2.4,
+     11.8
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "Split it like this",
+   "accent": [
+    "this"
+   ],
+   "seconds": 4.2,
+   "court": false,
+   "stats": {
+    "title": "60 minutes",
+    "rows": [
+     [
+      "Warm-up game",
+      8
+     ],
+     [
+      "Skill 1",
+      10
+     ],
+     [
+      "Skill 2",
+      12
+     ],
+     [
+      "Compete",
+      12
+     ],
+     [
+      "Game",
+      14
+     ],
+     [
+      "Wrap-up",
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "text": "Or print one, done for you",
+   "accent": [
+    "print"
+   ],
+   "seconds": 3.2,
+   "court": false,
+   "page": {
+    "image": "app/free-layups-page.png",
+    "tilt": -3
+   }
+  }
+ ],
+ "cta": {
+  "line1": "Free 60-minute session",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/shop",
+  "sub": "One page. Print it tonight.",
+  "question": "What's your first drill back?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "First training back",
+  "title": "60 minutes, sorted",
+  "accent": [
+   "sorted"
+  ],
+  "image": "../app/free-layups-page.png",
+  "image_crop": [
+   0,
+   0,
+   1323,
+   1000
+  ],
+  "tag": "60 min"
+ }
+}

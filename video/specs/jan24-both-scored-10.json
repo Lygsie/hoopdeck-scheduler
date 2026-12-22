@@ -1,0 +1,133 @@
+{
+ "hook": "Both scored 10. Only one had a big game.",
+ "accent": [
+  "10.",
+  "one"
+ ],
+ "meme": true,
+ "music_seed": 24,
+ "scenes": [
+  {
+   "text": "Same points. Look again.",
+   "accent": [
+    "again."
+   ],
+   "seconds": 2.6,
+   "court": false,
+   "versus": {
+    "a": [
+     [
+      "POINTS",
+      10
+     ],
+     [
+      "REBOUNDS",
+      1
+     ],
+     [
+      "ASSISTS",
+      0
+     ],
+     [
+      "STEALS",
+      0
+     ]
+    ],
+    "b": [
+     [
+      "POINTS",
+      10
+     ],
+     [
+      "REBOUNDS",
+      6
+     ],
+     [
+      "ASSISTS",
+      4
+     ],
+     [
+      "STEALS",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "text": "B: 13 extra plays. A: 1.",
+   "accent": [
+    "13"
+   ],
+   "seconds": 3.2,
+   "body": "Rebounds, assists and steals never make the group chat.",
+   "court": false,
+   "versus": {
+    "a": [
+     [
+      "POINTS",
+      10
+     ],
+     [
+      "REBOUNDS",
+      1
+     ],
+     [
+      "ASSISTS",
+      0
+     ],
+     [
+      "STEALS",
+      0
+     ]
+    ],
+    "b": [
+     [
+      "POINTS",
+      10
+     ],
+     [
+      "REBOUNDS",
+      6
+     ],
+     [
+      "ASSISTS",
+      4
+     ],
+     [
+      "STEALS",
+      3
+     ]
+    ],
+    "win": "b"
+   }
+  },
+  {
+   "text": "What do you praise?",
+   "accent": [
+    "praise?"
+   ],
+   "seconds": 2.2,
+   "body": "Kids repeat what gets noticed.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "What stat do you praise most?"
+ },
+ "cover": {
+  "bg": "white",
+  "kicker": "Same points",
+  "title": "Both scored 10",
+  "accent": [
+   "10"
+  ],
+  "image": "../app/vs-24.png",
+  "tag": "A or B?"
+ }
+}

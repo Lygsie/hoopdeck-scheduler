@@ -1,0 +1,163 @@
+{
+ "hook": "Baseline drive. Nobody helps. Layup.",
+ "accent": [
+  "Nobody"
+ ],
+ "meme": true,
+ "music_seed": 17,
+ "scenes": [
+  {
+   "text": "Beaten on the wing",
+   "accent": [
+    "Beaten"
+   ],
+   "seconds": 1.2,
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ]
+   },
+   "ball": "2"
+  },
+  {
+   "text": "X4 never moved",
+   "accent": [
+    "X4"
+   ],
+   "seconds": 2.6,
+   "body": "Glued to a kid in the far corner.",
+   "offense": {
+    "2": [
+     9.4,
+     1.8
+    ]
+   },
+   "defense": {
+    "2": [
+     10.9,
+     3.0
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      13.1,
+      6.3
+     ],
+     "to": [
+      9.4,
+      1.8
+     ],
+     "type": "dribble"
+    }
+   ],
+   "highlight": "X4",
+   "highlight_color": "red"
+  },
+  {
+   "text": "Fixed: X4 meets the drive",
+   "accent": [
+    "Fixed:"
+   ],
+   "seconds": 3.2,
+   "body": "Step across early. X3 drops to cover the corner.",
+   "offense": {
+    "2": [
+     11.6,
+     2.0
+    ]
+   },
+   "defense": {
+    "2": [
+     12.5,
+     3.6
+    ],
+    "4": [
+     9.9,
+     1.8
+    ],
+    "3": [
+     3.4,
+     2.8
+    ]
+   },
+   "highlight": "X4",
+   "arrows": [
+    {
+     "from": [
+      3.0,
+      5.6
+     ],
+     "to": [
+      3.4,
+      2.8
+     ],
+     "type": "cut"
+    }
+   ]
+  },
+  {
+   "text": "Shout \"help!\"",
+   "accent": [
+    "\"help!\""
+   ],
+   "seconds": 2.2,
+   "body": "If they can't hear you, you didn't help.",
+   "court": false
+  }
+ ],
+ "cta": {
+  "line1": "Draw your defence free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Who helps on your team?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Help defence",
+  "title": "Baseline drive. Who helps?",
+  "accent": [
+   "helps?"
+  ],
+  "court_at": 5.8,
+  "court_box": [
+   0,
+   0,
+   15,
+   9.5
+  ]
+ }
+}

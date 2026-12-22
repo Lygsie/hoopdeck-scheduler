@@ -1,0 +1,158 @@
+{
+ "hook": "You miss. They get a layup. Every time.",
+ "accent": [
+  "Every"
+ ],
+ "meme": true,
+ "music_seed": 25,
+ "scenes": [
+  {
+   "text": "Everyone chased the rebound",
+   "accent": [
+    "chased"
+   ],
+   "seconds": 1.2,
+   "offense": {
+    "1": [
+     4.6,
+     12.4
+    ],
+    "2": [
+     11.8,
+     12.4
+    ]
+   },
+   "defense": {
+    "1": [
+     7.4,
+     12.6
+    ],
+    "2": [
+     9.2,
+     11.4
+    ],
+    "3": [
+     9.6,
+     13.2
+    ]
+   },
+   "ball": "1"
+  },
+  {
+   "text": "First back: the ring",
+   "accent": [
+    "ring"
+   ],
+   "seconds": 2.6,
+   "body": "Run to the key, then turn around.",
+   "offense": {
+    "1": [
+     4.8,
+     10.4
+    ],
+    "2": [
+     12.4,
+     9.4
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     3.4
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      7.4,
+      12.6
+     ],
+     "to": [
+      7.5,
+      3.4
+     ],
+     "type": "cut"
+    }
+   ]
+  },
+  {
+   "text": "Second back: stop the ball",
+   "accent": [
+    "ball"
+   ],
+   "seconds": 2.6,
+   "body": "Slow it down. No reaching.",
+   "defense": {
+    "2": [
+     5.6,
+     8.8
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      9.2,
+      11.4
+     ],
+     "to": [
+      5.6,
+      8.8
+     ],
+     "type": "cut"
+    }
+   ],
+   "highlight": "X2"
+  },
+  {
+   "text": "Third: find a player",
+   "accent": [
+    "player"
+   ],
+   "seconds": 2.6,
+   "body": "Now it is 3 against 2.",
+   "defense": {
+    "3": [
+     11.2,
+     7.4
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      9.6,
+      13.2
+     ],
+     "to": [
+      11.2,
+      7.4
+     ],
+     "type": "cut"
+    }
+   ]
+  }
+ ],
+ "cta": {
+  "line1": "Draw your drills free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "Who is first back on your team?"
+ },
+ "cover": {
+  "bg": "dark",
+  "kicker": "Get back",
+  "title": "Ring. Ball. Player.",
+  "accent": [
+   "Ball."
+  ],
+  "court_at": 8.6,
+  "court_box": [
+   2,
+   1.5,
+   15,
+   13
+  ],
+  "tag": "1 2 3"
+ }
+}

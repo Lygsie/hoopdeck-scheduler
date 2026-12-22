@@ -1,0 +1,132 @@
+{
+ "hook": "Best player. 4 fouls. 3rd quarter. Sit them?",
+ "accent": [
+  "4",
+  "Sit"
+ ],
+ "meme": true,
+ "music_seed": 9,
+ "scenes": [
+  {
+   "text": "One more and they're gone",
+   "accent": [
+    "gone"
+   ],
+   "seconds": 1.6,
+   "body": "You're up by 3.",
+   "offense": {
+    "1": [
+     7.5,
+     8.9
+    ],
+    "2": [
+     13.1,
+     6.3
+    ],
+    "3": [
+     1.9,
+     6.3
+    ],
+    "4": [
+     0.5,
+     1.0
+    ],
+    "5": [
+     10.4,
+     2.6
+    ]
+   },
+   "defense": {
+    "1": [
+     7.5,
+     7.6
+    ],
+    "2": [
+     12.0,
+     5.6
+    ],
+    "3": [
+     3.0,
+     5.6
+    ],
+    "4": [
+     1.9,
+     1.9
+    ],
+    "5": [
+     9.0,
+     2.0
+    ]
+   },
+   "ball": "2"
+  },
+  {
+   "text": "The bench is split",
+   "accent": [
+    "split"
+   ],
+   "seconds": 5.4,
+   "court": false,
+   "chat": [
+    {
+     "who": "Assistant coach",
+     "text": "Sit them. We need them for the last five.",
+     "at": 0.15,
+     "me": false
+    },
+    {
+     "who": "Assistant coach",
+     "text": "Those minutes are gone too. Leave them on.",
+     "at": 1.7,
+     "me": true
+    },
+    {
+     "who": "Assistant coach",
+     "text": "And when they foul out?",
+     "at": 3.4,
+     "me": false
+    }
+   ]
+  },
+  {
+   "text": "Or hide them",
+   "accent": [
+    "hide"
+   ],
+   "seconds": 2.8,
+   "body": "Swap them onto the quietest scorer. No reaching.",
+   "highlight": "X4",
+   "defense": {
+    "4": [
+     1.9,
+     1.9
+    ]
+   }
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "4 fouls in the 3rd: sit or play?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Coaches debate",
+  "title": "4 fouls. Sit them?",
+  "accent": [
+   "Sit"
+  ],
+  "court_at": 3.2,
+  "tag": "A or B?",
+  "court_box": [
+   0,
+   1,
+   15,
+   10.5
+  ]
+ }
+}

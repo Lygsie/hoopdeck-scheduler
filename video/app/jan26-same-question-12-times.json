@@ -1,0 +1,104 @@
+{
+ "music_seed": 26,
+ "hook": {
+  "text": "12 parents. Same question. Every week.",
+  "accent": [
+   "12",
+   "Same"
+  ],
+  "seconds": 2.6,
+  "bubbles": [
+   {
+    "sender": "Parents group chat",
+    "msg": "What was the score? Who do we play next?"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "img": "parent_view.png",
+   "cam": [
+    [
+     250,
+     170,
+     500
+    ],
+    [
+     235,
+     330,
+     470
+    ]
+   ],
+   "text": "Pin one link in the chat",
+   "accent": [
+    "one"
+   ],
+   "body": "No app. No login for families.",
+   "seconds": 2.8
+  },
+  {
+   "img": "parent_view.png",
+   "cam": [
+    [
+     235,
+     560,
+     470
+    ],
+    [
+     235,
+     620,
+     450
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     10,
+     500,
+     474,
+     800,
+     "green"
+    ]
+   ],
+   "text": "They look it up. You don't.",
+   "accent": [
+    "You"
+   ],
+   "body": "You choose what families can see.",
+   "seconds": 2.8
+  },
+  {
+   "card": true,
+   "text": "Your phone goes quiet.",
+   "accent": [
+    "quiet."
+   ],
+   "seconds": 1.8
+  }
+ ],
+ "cta": {
+  "line1": "Try Pro free for 7 days",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/upgrade",
+  "sub": "Cancel anytime. A$6 a month after that.",
+  "question": "What does your group chat ask most?"
+ },
+ "cover": {
+  "bg": "wood",
+  "kicker": "Group chat",
+  "title": "12 parents. Same question.",
+  "accent": [
+   "Same"
+  ],
+  "image": "parent_view.png",
+  "image_crop": [
+   0,
+   0,
+   482,
+   360
+  ]
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "music_seed": 22,
+ "hook": {
+  "text": "Tip-off in 10 minutes. No sub plan?",
+  "accent": [
+   "10",
+   "No"
+  ],
+  "seconds": 2.6,
+  "bubbles": [
+   {
+    "sender": "Assistant coach",
+    "msg": "who's on after 5 mins?"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "img": "rot_after.jpg",
+   "taps": [
+    [
+     0.4,
+     323,
+     336
+    ],
+    [
+     0.9,
+     323,
+     373
+    ],
+    [
+     1.4,
+     323,
+     410
+    ]
+   ],
+   "cam": [
+    [
+     415,
+     430,
+     720
+    ],
+    [
+     415,
+     430,
+     640
+    ]
+   ],
+   "text": "Tap who's on in each block",
+   "accent": [
+    "Tap"
+   ],
+   "seconds": 2.6
+  },
+  {
+   "img": "rot_after.jpg",
+   "cam": [
+    [
+     415,
+     540,
+     720
+    ],
+    [
+     415,
+     560,
+     690
+    ]
+   ],
+   "boxes": [
+    [
+     0.4,
+     9,
+     82,
+     578,
+     748,
+     656,
+     "green"
+    ]
+   ],
+   "text": "It checks you've got 5",
+   "accent": [
+    "5"
+   ],
+   "body": "Every block, every time.",
+   "seconds": 2.4
+  },
+  {
+   "img": "rot_after.jpg",
+   "cam": [
+    [
+     320,
+     630,
+     560
+    ],
+    [
+     310,
+     640,
+     540
+    ]
+   ],
+   "text": "Read it out on the bench",
+   "accent": [
+    "bench"
+   ],
+   "body": "Who's in, who's out, and when.",
+   "seconds": 2.6
+  }
+ ],
+ "cta": {
+  "line1": "Make your sub plan free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app",
+  "question": "When do you plan your subs?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "Game day",
+  "title": "No sub plan? 10 minutes.",
+  "accent": [
+   "10"
+  ],
+  "image": "rot_after.jpg",
+  "image_crop": [
+   80,
+   262,
+   752,
+   612
+  ]
+ }
+}
