@@ -15,6 +15,7 @@ Spec (court coords in metres, FIBA half court: x 0..15 across, y 0 = baseline at
      "seconds": 3.2, "court": true},
     ...                                                   # positions carry forward; list only who moves
     {"text": "Deflect it? Swap in", "body": "...", "court": false}     # text card
+    {"text": "Here's the full 60", "court": false, "page": {"image": "app/page.png", "tilt": -3}}  # printable page
   ],
   "cta": {"line1": "Draw your own plays free", "line2": "hoopdeck.app", "question": "optional comment bait"},
   "music_seed": 3
@@ -449,6 +450,16 @@ def render_frame(spec, ctx, t):
                 cnt = int(round(val * eo(seg(t - a0, rt, rt + 0.5)))) if isinstance(val, (int, float)) else val
                 fv = F(ANTON, 80); sv = str(cnt); d.text((W - 130 - tw(d, sv, fv), ry), sv, font=fv, fill=RED)
                 if j < len(rows) - 1: d.line((130, ry + 106, W - 130, ry + 106), fill=(225, 220, 210), width=3)
+    elif sc.get("page"):  # printable page sliding in: {"image": path from video/, "tilt": degrees}
+        pg_ = sc["page"]; key = ("page", pg_["image"])
+        if key not in _f:
+            im_ = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), pg_["image"])).convert("RGBA")
+            w_ = pg_.get("width", 860); _f[key] = im_.resize((w_, int(im_.height*w_/im_.width)), Image.LANCZOS)
+        im_ = _f[key]; u = eo(seg(t - a0, 0.1, 0.7)); z = 1 + 0.05*seg(t - a0, 0.7, b0 - a0)
+        im_ = im_.resize((int(im_.width*z), int(im_.height*z)), Image.BICUBIC).rotate(pg_.get("tilt", -3)*u, resample=Image.BICUBIC, expand=True)
+        base.alpha_composite(im_, (int(W/2 - im_.width/2), int(lerp(H + 20, 540, u)))) if u > 0.02 else None
+        pop_words(base, sc.get("text", ""), 150, a0, t, 120, sc.get("accent", []))
+        d = ImageDraw.Draw(base); d.rectangle((0, 1790, W, H), fill=BG)
     else:
         tt0 = a0
         y = pop_words(base, sc.get("text", ""), 640, tt0, t, 130, sc.get("accent", []), per=0.08)
