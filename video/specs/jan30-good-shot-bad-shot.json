@@ -142,7 +142,7 @@
  },
  "cover": {
   "bg": "white",
-  "kicker": "2 rounds",
+  "kicker": "Court IQ Challenge #9",
   "title": "Good shot or bad shot?",
   "accent": [
    "bad"
@@ -155,5 +155,7 @@
    15,
    10
   ]
- }
+ },
+ "follow": "Follow for challenge #10",
+ "series": "Court IQ Challenge #9"
 }

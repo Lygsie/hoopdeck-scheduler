@@ -134,6 +134,7 @@ def frame(ctx, t):
                     d = ImageDraw.Draw(base); f = F(INTB, 44)
                     for j, line in enumerate(wrap(d, sc["body"], f, 960)[:2]):
                         d.text((W/2 - tw(d, line, f)/2, PY + PH + 36 + j*56), line, font=f, fill=(235, 235, 235, al))
+    hv.overlays(base, sp, ctx.tl, t)
     hv.brand(base)
     ImageDraw.Draw(base).rectangle((0, H-10, int(W*t/ctx.total), H), fill=RED)
     return base
@@ -168,6 +169,7 @@ def render(spec, spec_dir, out):
         ev += [(a0 + tp[0], "click") for tp in sc.get("taps", [])]
         if sc.get("chime"): ev.append((a0 + 0.3, "chime"))
     ev += [(ctx.end, "whoosh"), (ctx.end + 0.8, "pop")]
+    if spec.get("follow"): ev.append((hv.follow_from(spec, ctx.tl), "pop"))
     hv.write_audio(aud, hv.make_music(ctx.total, spec.get("music_seed", 0)), ev)
     tmp = out[:-4] + ".tmp.mp4"
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy",

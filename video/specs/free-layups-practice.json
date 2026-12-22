@@ -1,18 +1,207 @@
 {
  "hook": "They make every layup until someone chases them",
- "accent": ["chases"],
- "scenes": [
-  {"text": "Defender starts one step behind", "accent": ["behind"], "body": "Attacker on the wing with the ball.", "offense": {"1": [11.5, 9.0]}, "defense": {"1": [12.8, 10.2]}, "ball": "1",
-   "arrows": [{"from": [11.5, 9.0], "to": [8.8, 2.9], "type": "dribble"}], "seconds": 2.4},
-  {"text": "Go! Full speed to the ring", "accent": ["Go"], "body": "Chase hard. Hands up, no foul.", "offense": {"1": [8.8, 2.9]}, "defense": {"1": [10.1, 4.2]},
-   "arrows": [{"from": [11.5, 9.0], "to": [8.8, 2.9], "type": "dribble"}, {"from": [12.8, 10.2], "to": [10.1, 4.2], "type": "cut"}], "seconds": 3.0},
-  {"text": "Next pair, other side", "accent": ["other"], "body": "Rebound and pass to the next attacker.", "remove": ["1"], "offense": {"2": [3.5, 9.0]}, "defense": {"2": [2.2, 10.2]}, "ball": "2",
-   "arrows": [{"from": [8.8, 2.9], "to": [3.5, 9.0], "type": "pass"}], "seconds": 2.6},
-  {"text": "Left side, left hand", "accent": ["left"], "body": "Swap roles every turn.", "offense": {"2": [6.2, 2.9]}, "defense": {"2": [4.9, 4.2]},
-   "arrows": [{"from": [3.5, 9.0], "to": [6.2, 2.9], "type": "dribble"}, {"from": [2.2, 10.2], "to": [4.9, 4.2], "type": "cut"}], "seconds": 2.8},
-  {"text": "That's 12 minutes. Here's the full 60", "accent": ["full", "60"], "court": false, "page": {"image": "app/free-layups-page.png", "tilt": -3}, "seconds": 3.6}
+ "accent": [
+  "chases"
  ],
- "cta": {"line1": "Full session free", "accent": ["free"], "line2": "hoopdeck.app/shop", "sub": "One page. Print it tonight.", "question": "What do your kids do when they get chased?"},
- "cover": {"bg": "red", "kicker": "FREE PRACTICE PLAN", "title": "Layups under pressure", "accent": ["pressure"], "court_at": 7.6, "court_box": [3.5, 0, 14.5, 8], "tag": "60 min"},
- "music_seed": 5
+ "scenes": [
+  {
+   "text": "Defender starts one step behind",
+   "accent": [
+    "behind"
+   ],
+   "body": "Attacker on the wing with the ball.",
+   "offense": {
+    "1": [
+     11.5,
+     9.0
+    ]
+   },
+   "defense": {
+    "1": [
+     12.8,
+     10.2
+    ]
+   },
+   "ball": "1",
+   "arrows": [
+    {
+     "from": [
+      11.5,
+      9.0
+     ],
+     "to": [
+      8.8,
+      2.9
+     ],
+     "type": "dribble"
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "text": "Go! Full speed to the ring",
+   "accent": [
+    "Go"
+   ],
+   "body": "Chase hard. Hands up, no foul.",
+   "offense": {
+    "1": [
+     8.8,
+     2.9
+    ]
+   },
+   "defense": {
+    "1": [
+     10.1,
+     4.2
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      11.5,
+      9.0
+     ],
+     "to": [
+      8.8,
+      2.9
+     ],
+     "type": "dribble"
+    },
+    {
+     "from": [
+      12.8,
+      10.2
+     ],
+     "to": [
+      10.1,
+      4.2
+     ],
+     "type": "cut"
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "text": "Next pair, other side",
+   "accent": [
+    "other"
+   ],
+   "body": "Rebound and pass to the next attacker.",
+   "remove": [
+    "1"
+   ],
+   "offense": {
+    "2": [
+     3.5,
+     9.0
+    ]
+   },
+   "defense": {
+    "2": [
+     2.2,
+     10.2
+    ]
+   },
+   "ball": "2",
+   "arrows": [
+    {
+     "from": [
+      8.8,
+      2.9
+     ],
+     "to": [
+      3.5,
+      9.0
+     ],
+     "type": "pass"
+    }
+   ],
+   "seconds": 2.6
+  },
+  {
+   "text": "Left side, left hand",
+   "accent": [
+    "left"
+   ],
+   "body": "Swap roles every turn.",
+   "offense": {
+    "2": [
+     6.2,
+     2.9
+    ]
+   },
+   "defense": {
+    "2": [
+     4.9,
+     4.2
+    ]
+   },
+   "arrows": [
+    {
+     "from": [
+      3.5,
+      9.0
+     ],
+     "to": [
+      6.2,
+      2.9
+     ],
+     "type": "dribble"
+    },
+    {
+     "from": [
+      2.2,
+      10.2
+     ],
+     "to": [
+      4.9,
+      4.2
+     ],
+     "type": "cut"
+    }
+   ],
+   "seconds": 2.8
+  },
+  {
+   "text": "That's 12 minutes. Here's the full 60",
+   "accent": [
+    "full",
+    "60"
+   ],
+   "court": false,
+   "page": {
+    "image": "app/free-layups-page.png",
+    "tilt": -3
+   },
+   "seconds": 3.6
+  }
+ ],
+ "cta": {
+  "line1": "Full session free",
+  "accent": [
+   "free"
+  ],
+  "line2": "hoopdeck.app/shop",
+  "sub": "One page. Print it tonight.",
+  "question": "What do your kids do when they get chased?"
+ },
+ "cover": {
+  "bg": "red",
+  "kicker": "FREE PRACTICE PLAN",
+  "title": "Layups under pressure",
+  "accent": [
+   "pressure"
+  ],
+  "court_at": 7.6,
+  "court_box": [
+   3.5,
+   0,
+   14.5,
+   8
+  ],
+  "tag": "60 min"
+ },
+ "music_seed": 5,
+ "follow": "Follow: new drill every week"
 }

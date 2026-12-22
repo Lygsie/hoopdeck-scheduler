@@ -107,7 +107,7 @@
  },
  "cover": {
   "bg": "red",
-  "kicker": "Coaches debate",
+  "kicker": "Coaches Debate #4",
   "title": "Zone in U10s?",
   "accent": [
    "Zone"
@@ -120,5 +120,7 @@
    15,
    10
   ]
- }
+ },
+ "follow": "Follow for debate #5",
+ "series": "Coaches Debate #4"
 }

@@ -1,4 +1,5 @@
-"""Builds the January 2027 specs. Run from video/: python3 jan/build.py"""
+"""Builds the January 2027 specs. Run from video/: python3 jan/build.py
+Then stamp follow lines and series numbers with follow_plan.stamp(spec, post_id), or they are lost."""
 import json,os
 T1,RW,LW,RC,LC=[7.5,8.9],[13.1,6.3],[1.9,6.3],[14.5,1.0],[0.5,1.0]
 O5={"1":T1,"2":RW,"3":LW,"4":LC,"5":[10.4,2.6]}; D5={"1":[7.5,7.6],"2":[12.0,5.6],"3":[3.0,5.6],"4":[1.9,1.9],"5":[9.0,2.0]}

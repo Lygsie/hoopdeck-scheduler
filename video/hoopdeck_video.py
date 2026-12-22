@@ -255,6 +255,35 @@ def brand(base, dark=True):
 
 # court geometry
 CW = 1000; CS = CW / 15.0; CH = int(14*CS); CX0 = (W - CW)//2; CY0 = 600
+def pill(base, text, y, u, bg=RED, fg=WHITE, size=52, plus=False):
+    """Centred rounded label. u = 0..1 pop-in."""
+    if u <= 0: return
+    d0 = ImageDraw.Draw(base); f = F(ANTON, size); txt = text.upper(); h = int(size*1.62); px = int(size*0.75) if plus else 0
+    w = int(tw(d0, txt, f)) + h + px; L = Image.new("RGBA", (w + 8, h + 8), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.rounded_rectangle((4, 4, w + 4, h + 4), h//2, fill=bg + (255,), outline=WHITE + (255,), width=4); x = 4 + h//2
+    if plus:
+        r_ = size*0.24; cx, cy = x + r_, 4 + h/2; d.line((cx - r_, cy, cx + r_, cy), fill=fg, width=8); d.line((cx, cy - r_, cx, cy + r_), fill=fg, width=8)
+    bb = f.getbbox(txt); d.text((x + px, 4 + h/2 - (bb[1] + bb[3])/2), txt, font=f, fill=fg + (255,))
+    k = back(u)
+    if k != 1: L = L.resize((max(1, int(L.width*k)), max(1, int(L.height*k))), Image.BICUBIC)
+    base.alpha_composite(L, (int(W/2 - L.width/2), int(y + h/2 - L.height/2)))
+
+SERIES_DY = 30  # headlines sit this much lower when a series badge is above them
+def dy(spec): return SERIES_DY if spec.get("series") else 0
+
+def follow_from(spec, tl):
+    """The follow pill comes in on the second-last scene (after any reveal) and stays until the end card."""
+    ok = lambda sc: not (sc.get("timer") or sc.get("chat") or sc.get("stats"))
+    n = len(tl); k = n - 2 if n >= 3 and ok(spec["scenes"][n-2]) else n - 1
+    return tl[k][0] + 0.7
+
+def overlays(base, spec, tl, t):
+    """Series badge (whole video) and follow pill, set by "series": "Coaches Debate #2" and "follow": "Follow for debate #3"."""
+    if spec.get("series"): pill(base, spec["series"], 98, 1, bg=WHITE, fg=RED, size=46)
+    if spec.get("follow"):
+        t0 = follow_from(spec, tl); u = seg(t, t0, t0 + 0.35)
+        pill(base, spec["follow"], 486, u, plus=True)
+
 def P(x, y): return CX0 + x*CS, CY0 + y*CS
 def court_layer():
     im = make_wood(CW, CH).convert("RGBA"); d = ImageDraw.Draw(im); lw = 6
@@ -408,10 +437,10 @@ def render_frame(spec, ctx, t):
                 f = F(ANTON, int(100*sc2)); txt = str(n); d.text((cx - tw(d, txt, f)/2, cy - int(72*sc2)), txt, font=f, fill=RED)
         # headline
         if si == 0 and lt < HOOK_T:
-            pop_words(base, spec["hook"], 170, 0.0, t, 112, spec.get("accent", []))
+            pop_words(base, spec["hook"], 170 + dy(spec), 0.0, t, 112, spec.get("accent", []))
         else:
             tt0 = a0 + (HOOK_T if si == 0 else 0)
-            pop_words(base, sc.get("text", ""), 190, tt0, t, 100, sc.get("accent", []))
+            pop_words(base, sc.get("text", ""), 190 + dy(spec), tt0, t, 100, sc.get("accent", []))
         if sc.get("body") and (si != 0 or lt >= HOOK_T):
             tt0 = a0 + (HOOK_T if si == 0 else 0) + 0.45; al = int(255*eo(seg(t, tt0, tt0 + 0.3)))
             if al > 0:
@@ -419,7 +448,7 @@ def render_frame(spec, ctx, t):
                 for j, line in enumerate(wrap(d, sc["body"], f, 960)[:2]):
                     d.text((W/2 - tw(d, line, f)/2, CY0 + CH + 40 + j*58), line, font=f, fill=(235, 235, 235, al))
     elif sc.get("chat"):  # group chat: [{"who", "text", "at", "me": bool}]
-        y = pop_words(base, sc.get("text", ""), 200, a0, t, 96, sc.get("accent", []), per=0.06)
+        y = pop_words(base, sc.get("text", ""), 200 + dy(spec), a0, t, 96, sc.get("accent", []), per=0.06)
         d = ImageDraw.Draw(base); y = max(y, 330) + 110; fb = F(INTB, 60); fn = F(INTX, 36)
         for m in sc["chat"]:
             u = seg(t - a0, m["at"], m["at"] + 0.25)
@@ -437,7 +466,7 @@ def render_frame(spec, ctx, t):
             y += bh + 40
     elif sc.get("stats"):  # stat card: {"title", "rows": [[label, value], ...]}
         st = sc["stats"]; d = ImageDraw.Draw(base)
-        y = pop_words(base, sc.get("text", ""), 200, a0, t, 96, sc.get("accent", []), per=0.06)
+        y = pop_words(base, sc.get("text", ""), 200 + dy(spec), a0, t, 96, sc.get("accent", []), per=0.06)
         top = max(y, 330) + 40; rows = st["rows"]; ch_ = 150 + 112*len(rows)
         u = back(seg(t - a0, 0.2, 0.6))
         if u > 0:
@@ -467,8 +496,8 @@ def render_frame(spec, ctx, t):
             if win:
                 o = 14 + 6*math.sin(lt0*7); d.rounded_rectangle((cx_-240-o, top-o, cx_+240+o, top+ch_+o), 44, outline=GREEN, width=10)
         hooking = si == 0 and lt0 < HOOK_T; tt0 = a0 + (HOOK_T if si == 0 else 0)
-        if hooking: pop_words(base, spec["hook"], 170, 0.0, t, 112, spec.get("accent", []))
-        else: pop_words(base, sc.get("text", ""), 190, tt0, t, 100, sc.get("accent", []))
+        if hooking: pop_words(base, spec["hook"], 170 + dy(spec), 0.0, t, 112, spec.get("accent", []))
+        else: pop_words(base, sc.get("text", ""), 190 + dy(spec), tt0, t, 100, sc.get("accent", []))
         d = ImageDraw.Draw(base)
         if sc.get("timer") and not hooking:
             tt = t - tt0; n = int(sc["timer"]) - int(tt)
@@ -494,6 +523,7 @@ def render_frame(spec, ctx, t):
             al = int(255*eo(seg(t, tt0 + 0.5, tt0 + 0.8))); d = ImageDraw.Draw(base); f = F(INTB, 52)
             for j, line in enumerate(wrap(d, sc["body"], f, 900) if al > 90 else []):
                 d.text((W/2 - tw(d, line, f)/2, y + 50 + j*70), line, font=f, fill=(230, 230, 230, al))
+    overlays(base, spec, tl, t)
     brand(base)
     ImageDraw.Draw(base).rectangle((0, H-10, int(W*t/total), H), fill=RED)
     return base
@@ -521,6 +551,9 @@ def endcard(spec, t, WOODBG, total, T):
         al = int(255*eo(seg(t, 1.5, 1.9))); f = F(INTX, 46)
         for j, line in enumerate(wrap(d, cta["question"], f, 900)):
             d.text((W/2 - tw(d, line, f)/2, qy + j*62), line, font=f, fill=INK + (al,))
+    if spec.get("follow"):
+        nq = len(wrap(d, cta["question"], F(INTX, 46), 900)) if cta.get("question") else 0
+        pill(base, spec["follow"], qy + 62*nq + 44, seg(t, 1.2, 1.55), plus=True)
     brand(base, dark=False)
     ImageDraw.Draw(base).rectangle((0, H-10, int(W*T/total), H), fill=RED)
     return base
@@ -555,6 +588,7 @@ def render(spec, out):
         ev += [(a + (HOOK_T if i == 0 else 0)*0 + sh["at"], "pop") for sh in sc.get("shouts", []) if sh["at"] >= 0]
         ev += [(a + m["at"], "pop") for m in sc.get("chat", [])]
         ev += [(a + 0.6 + j*0.35, "click") for j, _ in enumerate((sc.get("stats") or {}).get("rows", []))]
+    if spec.get("follow"): ev.append((follow_from(spec, ctx[1]), "pop"))
     write_audio(aud, make_music(total, spec.get("music_seed", 0)), ev)
     tmp = out[:-4] + ".tmp.mp4"
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", aud, "-map", "0:v", "-map", "1:a", "-c:v", "copy",

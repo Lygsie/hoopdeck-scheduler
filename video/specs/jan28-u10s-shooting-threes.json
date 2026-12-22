@@ -91,7 +91,7 @@
  },
  "cover": {
   "bg": "wood",
-  "kicker": "Coaches debate",
+  "kicker": "Coaches Debate #6",
   "title": "U10s shooting threes?",
   "accent": [
    "threes?"
@@ -104,5 +104,7 @@
    15,
    10
   ]
- }
+ },
+ "follow": "Follow for debate #7",
+ "series": "Coaches Debate #6"
 }

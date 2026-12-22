@@ -110,7 +110,7 @@
  },
  "cover": {
   "bg": "red",
-  "kicker": "3-second challenge",
+  "kicker": "Court IQ Challenge #8",
   "title": "Who's asleep?",
   "accent": [
    "asleep?"
@@ -123,5 +123,7 @@
    15,
    10
   ]
- }
+ },
+ "follow": "Follow for challenge #9",
+ "series": "Court IQ Challenge #8"
 }

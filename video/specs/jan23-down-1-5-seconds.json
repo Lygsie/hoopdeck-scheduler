@@ -132,7 +132,7 @@
  },
  "cover": {
   "bg": "red",
-  "kicker": "Last play",
+  "kicker": "Court IQ Challenge #7",
   "title": "Down 1. 5 seconds.",
   "accent": [
    "5"
@@ -145,5 +145,7 @@
    15,
    12.5
   ]
- }
+ },
+ "follow": "Follow for challenge #8",
+ "series": "Court IQ Challenge #7"
 }

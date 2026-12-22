@@ -108,7 +108,7 @@
  },
  "cover": {
   "bg": "red",
-  "kicker": "Coaches debate",
+  "kicker": "Coaches Debate #2",
   "title": "Equal minutes in a final?",
   "accent": [
    "final?"
@@ -121,5 +121,7 @@
    15,
    10.5
   ]
- }
+ },
+ "follow": "Follow for debate #3",
+ "series": "Coaches Debate #2"
 }

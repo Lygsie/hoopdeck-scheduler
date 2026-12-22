@@ -53,3 +53,13 @@ def caption(pid, cap):
     ps.insert(k, line)
     out = "\n\n".join(ps)
     return f"{series} #{n} 🏀\n{out}" if series else out
+
+
+def stamp(spec, pid):
+    """Put the follow line and series number into a video spec."""
+    text, _, series, n = PLAN[pid]
+    spec["follow"] = text
+    if series:
+        spec["series"] = f"{series} #{n}"
+        if spec.get("cover"): spec["cover"]["kicker"] = f"{series} #{n}"
+    return spec

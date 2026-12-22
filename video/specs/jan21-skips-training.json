@@ -108,7 +108,7 @@
  },
  "cover": {
   "bg": "dark",
-  "kicker": "Coaches debate",
+  "kicker": "Coaches Debate #5",
   "title": "Skips training. Still starts?",
   "accent": [
    "starts?"
@@ -121,5 +121,7 @@
    15,
    10.5
   ]
- }
+ },
+ "follow": "Follow for debate #6",
+ "series": "Coaches Debate #5"
 }

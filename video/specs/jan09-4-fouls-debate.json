@@ -115,7 +115,7 @@
  },
  "cover": {
   "bg": "wood",
-  "kicker": "Coaches debate",
+  "kicker": "Coaches Debate #3",
   "title": "4 fouls. Sit them?",
   "accent": [
    "Sit"
@@ -128,5 +128,7 @@
    15,
    10.5
   ]
- }
+ },
+ "follow": "Follow for debate #4",
+ "series": "Coaches Debate #3"
 }

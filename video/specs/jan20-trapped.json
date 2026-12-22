@@ -143,7 +143,7 @@
  },
  "cover": {
   "bg": "white",
-  "kicker": "3-second challenge",
+  "kicker": "Court IQ Challenge #6",
   "title": "You're trapped. Now what?",
   "accent": [
    "trapped."
@@ -156,5 +156,7 @@
    11,
    12
   ]
- }
+ },
+ "follow": "Follow for challenge #7",
+ "series": "Court IQ Challenge #6"
 }

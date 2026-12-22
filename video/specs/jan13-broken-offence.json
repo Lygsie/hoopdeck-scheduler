@@ -120,7 +120,7 @@
  },
  "cover": {
   "bg": "wood",
-  "kicker": "3-second challenge",
+  "kicker": "Court IQ Challenge #5",
   "title": "What's broken here?",
   "accent": [
    "broken"
@@ -133,5 +133,7 @@
    15,
    10
   ]
- }
+ },
+ "follow": "Follow for challenge #6",
+ "series": "Court IQ Challenge #5"
 }

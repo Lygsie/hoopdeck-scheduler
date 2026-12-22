@@ -103,7 +103,7 @@
  },
  "cover": {
   "bg": "white",
-  "kicker": "2-second challenge",
+  "kicker": "Court IQ Challenge #4",
   "title": "Who's open?",
   "accent": [
    "open?"
@@ -116,5 +116,7 @@
    15,
    10
   ]
- }
+ },
+ "follow": "Follow for challenge #5",
+ "series": "Court IQ Challenge #4"
 }
