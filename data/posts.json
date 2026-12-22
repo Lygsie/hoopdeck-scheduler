@@ -1553,6 +1553,27 @@
       "status": "scheduled",
       "created_at": "2026-12-22T03:30:00Z",
       "results": {}
+    },
+    {
+      "id": "pjan04",
+      "scheduled_at": "2027-01-04T18:00:00+11:00",
+      "platforms": [
+        "instagram",
+        "tiktok"
+      ],
+      "title": "Free layups practice",
+      "caption": "They make every layup... until someone chases them. 🏀\n\nTry chase-down layups at your next training:\nAttacker on the wing with the ball. Defender one step behind.\nGo! Attacker drives full speed, defender chases hard with no foul.\nSwap roles, then swap sides. Left side, left hand.\n\nThat's 12 minutes. The full 60-minute layups session is FREE to print: warm-up, drills, game and two court diagrams.\n\nGrab it 👉 hoopdeck.app/shop (or link in bio, then tap Shop)\n\nSend this to the coach who plans training in the car park 😅\n\nWhat do your kids do when they get chased? 👇\n\n#juniorbasketball #basketballcoach #basketballdrills #youthbasketball #basketballaustralia #hoopdeck",
+      "media": [
+        {
+          "url": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/videos/20270104-free-layups-practice.mp4",
+          "type": "video",
+          "name": "20270104-free-layups-practice.mp4",
+          "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270104-free-layups-practice.jpg"
+        }
+      ],
+      "status": "scheduled",
+      "created_at": "2026-12-22T03:45:00Z",
+      "results": {}
     }
   ]
 }
