@@ -788,7 +788,7 @@
           "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20261225-in-and-out.jpg"
         }
       ],
-      "status": "posting",
+      "status": "done",
       "created_at": "2026-12-08T23:55:00Z",
       "results": {
         "instagram": {
@@ -804,7 +804,8 @@
           "at": "2026-12-25T07:02:19+00:00"
         }
       },
-      "posting_started": "2026-12-25T07:00:57+00:00"
+      "posting_started": "2026-12-25T07:00:57+00:00",
+      "finished_at": "2026-12-25T07:02:21+00:00"
     },
     {
       "id": "pdec26",
