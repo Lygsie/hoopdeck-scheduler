@@ -1004,7 +1004,7 @@
           "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20261231-warm-up-plan.jpg"
         }
       ],
-      "status": "posting",
+      "status": "done",
       "created_at": "2026-12-08T23:55:00Z",
       "results": {
         "instagram": {
@@ -1020,7 +1020,8 @@
           "at": "2026-12-31T07:02:01+00:00"
         }
       },
-      "posting_started": "2026-12-31T07:00:59+00:00"
+      "posting_started": "2026-12-31T07:00:59+00:00",
+      "finished_at": "2026-12-31T07:02:03+00:00"
     },
     {
       "id": "pdec21m",
