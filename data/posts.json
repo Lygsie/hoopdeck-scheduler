@@ -1344,7 +1344,13 @@
       },
       "status": "posting",
       "created_at": "2026-12-22T03:30:00Z",
-      "results": {},
+      "results": {
+        "pinterest": {
+          "status": "done",
+          "note": "sent to Pinterest's feed, shows up within about a day",
+          "at": "2027-01-01T01:00:56+00:00"
+        }
+      },
       "posting_started": "2027-01-01T01:00:52+00:00"
     },
     {
