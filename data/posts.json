@@ -1867,7 +1867,7 @@
           "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270102-equal-minutes-final-v2.jpg"
         }
       ],
-      "status": "posting",
+      "status": "done",
       "created_at": "2026-12-22T06:30:00Z",
       "results": {
         "instagram": {
@@ -1883,7 +1883,8 @@
           "at": "2027-01-02T07:05:50+00:00"
         }
       },
-      "posting_started": "2027-01-02T07:01:08+00:00"
+      "posting_started": "2027-01-02T07:01:08+00:00",
+      "finished_at": "2027-01-02T07:05:51+00:00"
     },
     {
       "id": "pjan03",
