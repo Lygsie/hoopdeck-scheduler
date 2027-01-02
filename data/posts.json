@@ -1867,9 +1867,10 @@
           "cover": "https://raw.githubusercontent.com/lygsie/hoopdeck-media/main/covers/20270102-equal-minutes-final-v2.jpg"
         }
       ],
-      "status": "scheduled",
+      "status": "posting",
       "created_at": "2026-12-22T06:30:00Z",
-      "results": {}
+      "results": {},
+      "posting_started": "2027-01-02T07:01:08+00:00"
     },
     {
       "id": "pjan03",
